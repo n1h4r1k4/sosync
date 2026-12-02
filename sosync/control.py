@@ -284,7 +284,7 @@ class ControlRoom:
                  summary[:200])
         self.cases[cid] = c
         self._attach(c, mids)
-        self.log("case", f"Opened {cid}: {c.people} people at {p.label}" + (f" ({', '.join(c.vulnerable)})" if c.vulnerable else ""), cid)
+        self.log("case", f"Opened {cid}: {_people(c.people)} at {p.label}" + (f" ({', '.join(c.vulnerable)})" if c.vulnerable else ""), cid)
         out = {"case_id": cid, "place": p.label, "precision": p.precision}
         if p.precision == "area":
             out["note"] = "Location is only a ward: ask the sender for an address or landmark before dispatching."
@@ -319,7 +319,7 @@ class ControlRoom:
         changes = []
         if people and int(people) > 0 and int(people) != c.people:
             c.people = int(people)
-            changes.append(f"{c.people} people")
+            changes.append(f"{_people(c.people)}")
         new_v = [v for v in (vulnerable or []) if v in VULNERABLE and v not in c.vulnerable]
         if new_v:
             c.vulnerable += new_v
@@ -421,7 +421,7 @@ class ControlRoom:
             seats_en_route = sum(self.w.resources[x].seats for x in c.assigned)
             if c.assigned and seats_en_route >= c.people:
                 return self._block("dispatch", f"{c.id} already has {', '.join(c.assigned)} on the way with enough seats "
-                                               f"({seats_en_route} for {c.people} people)")
+                                               f"({seats_en_route} for {_people(c.people)})")
         res = self.w.dispatch(rid, c.id, c.place["x"], c.place["y"], self.expect(c))
         if "error" in res:
             self.log("dispatch", f"{rid} could not take {c.id}: {res['error']}", c.id)
@@ -447,7 +447,7 @@ class ControlRoom:
         aid = self._id("ap", "AP")
         self.approvals.append({"id": aid, "kind": "helicopter", "case_id": c.id, "reason": reason[:300], "status": "pending",
                                "t": self.t, "time": city.clock(self.t), "resource": heli.id,
-                               "title": f"Send the helicopter to {c.id} ({c.people} people, {c.place['label']})"})
+                               "title": f"Send the helicopter to {c.id} ({_people(c.people)}, {c.place['label']})"})
         self.log("approval", f"Asked the commander to approve the helicopter for {c.id}: {reason[:150]}", c.id, approval=aid)
         return {"approval_id": aid, "status": "pending", "note": "The commander decides; you will see the result next turn."}
 
@@ -662,3 +662,7 @@ def _core(text: str) -> str:
     t = re.sub(r"^(@\w+\s+)+pls help!!\s*", "", t, flags=re.I)
     t = re.sub(r"^\[helpline call, transcribed\]\s*", "", t, flags=re.I)
     return re.sub(r"\W+", " ", t.lower()).strip()[:180]
+
+
+def _people(n: int) -> str:
+    return "1 person" if n == 1 else f"{n} people"

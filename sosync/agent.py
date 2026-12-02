@@ -10,7 +10,7 @@ import json
 from pydantic import BaseModel, Field, ValidationError
 
 from . import city, config, llm
-from .control import ControlRoom, VULNERABLE
+from .control import ControlRoom, VULNERABLE, _people
 
 SYSTEM_PROMPT = """You are SOSync, the AI dispatcher in the flood-rescue control room of Neerpur, a city in India.
 Thousands of messages arrive in English, Hinglish and Tanglish. Your job: turn them into rescue cases, find where
@@ -202,7 +202,7 @@ def _crew_line(room: ControlRoom, r) -> str:
 def _case_line(room: ControlRoom, c) -> str:
     p = c.place
     loc = f"{p['label']} [{p['precision']}" + (f", {p['note']}" if p.get("note") else "") + "]"
-    parts = [f"{c.id} score {c.score(room.t)} {c.priority.upper()}", f"{c.people} people"
+    parts = [f"{c.id} score {c.score(room.t)} {c.priority.upper()}", f"{_people(c.people)}"
              + (f" ({', '.join(c.vulnerable)})" if c.vulnerable else ""), loc]
     if c.water:
         parts.append(f"water {c.water}")
@@ -285,7 +285,7 @@ def _possible_duplicates(room: ControlRoom, places, read) -> list[str]:
                 why.append(f"same ward {p.ward}")
                 break
         if why:
-            out.append(f"{c.id} ({c.people} people{', ' + ', '.join(c.vulnerable) if c.vulnerable else ''}; {why[0]})")
+            out.append(f"{c.id} ({_people(c.people)}{', ' + ', '.join(c.vulnerable) if c.vulnerable else ''}; {why[0]})")
     return out[:4]
 
 
