@@ -61,7 +61,7 @@ REQUEST_TIMEOUT = 180  # seconds
 MAX_TOKENS = 12000
 
 # --- Agent limits ------------------------------------------------------------------
-MAX_AGENT_STEPS = _env("MAX_STEPS", 4)     # model calls per control-room turn
+MAX_AGENT_STEPS = _env("MAX_STEPS", 3)     # model calls per control-room turn, at most
 READ_BATCH_SIZE = _env("READ_BATCH", 25)   # messages per reading call
 
 # --- Simulation --------------------------------------------------------------------

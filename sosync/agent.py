@@ -16,8 +16,9 @@ SYSTEM_PROMPT = """You are SOSync, the AI dispatcher in the flood-rescue control
 Thousands of messages arrive in English, Hinglish and Tanglish. Your job: turn them into rescue cases, find where
 people are, and send the right crews first, so the most vulnerable people are reached before it is too late.
 
-Each turn you get a situation report. Act on it with tools, then call end_turn with a 1-2 sentence summary.
-Call several tools in one response when you can; the run has a small budget of model calls.
+Each turn you get a situation report. Act on it with tools and finish with end_turn (a 1-2 sentence summary).
+Make ALL of this turn's tool calls in ONE response, with end_turn as the last call. Only take a second step if
+you must read a tool result first (for example locate). The whole flood has a small budget of model calls.
 
 How to work:
 1. File every new SOS-type message (sos, relative_report, update, reply, neighbour reports):
@@ -302,8 +303,32 @@ def build_report(room: ControlRoom, new_ids: list[str], turn: int, total: int) -
 
 # --- one turn ---------------------------------------------------------------------------------------------
 
+def needs_attention(room: ControlRoom, new_ids: list[str]) -> str:
+    """Why this turn needs the model, or '' when nothing changed (saves a free-tier call)."""
+    w = room.w
+    unfiled = [m for m in new_ids if m not in room.msg_case]
+    if unfiled:
+        return f"{len(unfiled)} new messages"
+    since = w.t - config.TICK_MINUTES
+    if any(e["kind"] == "radio" and e["t"] > since and e.get("radio") not in ("dropped",) for e in room.events):
+        return "crew reports"
+    if any(a.get("decided_at") == city.clock(w.t) or (a["status"] != "pending" and a["t"] >= since) for a in room.approvals):
+        return "approval decided"
+    waiting = [c for c in room.cases.values() if c.status == "open" and c.dispatchable]
+    if waiting and room.free_resources():
+        return "free crews and waiting cases"
+    if any(q.get("answer_id") in new_ids for q in room.questions.values()):
+        return "answers arrived"
+    return ""
+
+
 def run_turn(room: ControlRoom, new_ids: list[str], turn: int, total: int) -> str:
     """Run the agent for one control-room turn. Returns its summary. Raises llm.LLMError if the API fails."""
+    why = needs_attention(room, new_ids)
+    if not why:
+        room.trace.append({"t": room.t, "time": city.clock(room.t), "turn": turn, "kind": "note",
+                           "text": "Nothing new this turn (no messages, reports or free crews with work): no model call."})
+        return ""
     report = build_report(room, new_ids, turn, total)
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": report}]
     tools = tool_defs()
