@@ -57,3 +57,15 @@ def test_tool_schemas_are_portable():
     for t in agent.tool_defs():
         params = t["function"]["parameters"]
         assert params["type"] == "object" and "$defs" not in str(params) and "anyOf" not in str(params)
+
+
+def test_the_autopilot_sends_idle_crews_the_agent_left_waiting():
+    from sosync.sim import Simulation
+    sim = Simulation(1, "ai")
+    sim.room.commander = "auto"
+    for _ in range(6):
+        sim.step()
+    f = sim.frames[-1]
+    waiting = [c for c in f["cases"] if c["status"] == "open" and c["place"]["precision"] != "area"]
+    idle = [r for r in f["resources"] if r["status"] == "idle" and r["kind"] != "helicopter"]
+    assert not (waiting and idle)

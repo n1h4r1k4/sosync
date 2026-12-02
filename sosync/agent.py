@@ -238,6 +238,8 @@ def _message_block(room: ControlRoom, mid: str) -> str:
         lines[0] += " -> registered as crew " + next(r for r, m in room.volunteers.items() if m == mid)
     elif mid in room.flags:
         lines[0] += f" -> flagged {room.flags[mid]['label']}"
+    elif mid in room.refusals:
+        lines[0] += f" -> {room.refusals[mid]}; open its own case"
     lines.append(f'  "{m["text"]}"')
     if read:
         facts = [read.get("kind", "?")]

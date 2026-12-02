@@ -243,6 +243,7 @@ function drawAgent() {
       if (e.kind === "report") return `<details><summary>Situation report the agent read</summary><pre>${esc(e.text)}</pre></details>`;
       if (e.kind === "model") return `<div class="tr model">💭 ${esc(e.text || e.reasoning)}</div>`;
       if (e.kind === "fallback" || e.kind === "note") return `<div class="tr fallback">⚠ ${esc(e.text)}</div>`;
+      if (e.kind === "autopilot") return `<div class="tr autopilot">⚙ ${esc(e.text)}</div>`;
       const r = e.result || {};
       const blocked = r.blocked_by_safety_check, err = r.error;
       return `<div class="tr${blocked ? " blocked" : err ? " err" : ""}"><span class="tool">${esc(e.name)}</span> <span class="args">${fmtArgs(e.args)}</span>

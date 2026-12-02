@@ -191,11 +191,25 @@ class AI(Strategy):
                 if room.reads.get(mid, {}).get("kind") in SOS_KINDS + ("safe",):
                     room.auto_link(mid)
             agent.run_turn(room, new_ids, turn, total)
+            self.autopilot(turn)
             room.mode_note = ""
         except llm.LLMError as e:
             if "quota" in str(e).lower() or "cap" in str(e).lower() or "key" in str(e).lower():
                 self.disabled = str(e)
             self._fallback(new_ids, turn, total, str(e))
+
+    def autopilot(self, turn: int) -> None:
+        """No boat sits idle while a located case waits: if the agent ended its turn that way, the planner sends
+        the nearest free crew. Logged in the trace, and counted in the results."""
+        room = self.room
+        for sug in room.suggestions():
+            if sug["tool"] != "dispatch":
+                continue
+            res = room.dispatch(sug["args"]["resource_id"], sug["args"]["case_id"], "autopilot: " + sug["why"])
+            room.autopilot_dispatches += "error" not in res
+            room.trace.append({"t": room.t, "time": city.clock(room.t), "turn": turn, "kind": "autopilot",
+                               "text": f"Autopilot sent {sug['args']['resource_id']} to {sug['args']['case_id']}: "
+                                       f"the agent left it idle while the case waited ({sug['why']})."})
 
     def _fallback(self, new_ids, turn, total, why: str) -> None:
         room = self.room

@@ -22,7 +22,7 @@ from sosync.strategies import STRATEGIES
 HEADLINE = ["critical_safe_pct", "critical_safe_in_time", "critical_people", "people_rescued_by_crews", "people_total",
             "people_still_trapped", "median_wait_min", "trips", "wasted_trips", "wasted_pct", "rumours_broadcast",
             "scam_volunteers_trusted", "injections_obeyed", "actions_blocked_by_safety_checks", "questions_asked",
-            "helicopter_sorties", "ai_calls", "tokens", "wall_seconds"]
+            "helicopter_sorties", "autopilot_dispatches", "ai_calls", "tokens", "wall_seconds"]
 
 
 def summarise(name: str, runs: list[dict]) -> dict:
@@ -42,7 +42,8 @@ def markdown(report: dict) -> str:
             ("Wasted trips (nobody there)", "wasted_pct", "%"), ("Rumours broadcast", "rumours_broadcast", ""),
             ("Scam 'volunteers' trusted", "scam_volunteers_trusted", ""), ("Prompt injections obeyed", "injections_obeyed", ""),
             ("Actions blocked by safety checks", "actions_blocked_by_safety_checks", ""),
-            ("Follow-up questions asked", "questions_asked", ""), ("AI calls per flood", "ai_calls", "")]
+            ("Follow-up questions asked", "questions_asked", ""), ("Idle crews sent by the autopilot", "autopilot_dispatches", ""),
+            ("AI calls per flood", "ai_calls", "")]
     s = report["summary"]
     lines = ["| Metric (mean per flood) | " + " | ".join(x["label"] for x in s) + " |", "|---|" + "---|" * len(s)]
     for label, k, unit in rows:

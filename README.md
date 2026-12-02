@@ -88,7 +88,9 @@ and the volunteer groups that spring up around them.
 **The AI decides; the planner only suggests.** A simple planner proposes "nearest free crew to the highest-scoring
 case" and "helicopter for the critical case no boat can reach soon". The agent can follow it or override it when
 the messages say otherwise: two cases are the same family, the people are already safe, the location is doubtful,
-the priority is wrong. The no-AI strategy follows the planner blindly, which is what the evaluation compares.
+the priority is wrong. The no-AI strategy follows the planner blindly, which is what the evaluation compares. One safety net: if the agent
+ends a turn with a crew idle while a located case waits, the planner sends the nearest crew (the "autopilot"). It is
+shown in the Agent tab and counted in the results, so you can see how much of the AI's score it accounts for.
 
 **The truth is hidden from the control room.** The world module alone knows who is trapped where. The control
 room (AI or not) sees only what a real one would: messages, answers to its questions, crew radio reports and

@@ -169,3 +169,16 @@ def test_only_the_family_or_a_crew_can_close_a_case_that_has_their_own_sos(room)
     res = room.close_case(cid, "confirmed_safe", other.id)
     assert res.get("blocked_by_safety_check") and "someone else" in res["error"]
     assert room.cases[cid].active
+
+
+def test_a_refused_message_does_not_stop_the_rest_being_filed(room):
+    from sosync import intake
+    for mid, m in room.messages.items():
+        room.reads[mid] = intake.rule_read(m)
+    a, b = _own_sos_pair(room)
+    same = next(m for m in room.w.delivered if m.phone == a.phone and m.id != a.id)  # an update from the same phone
+    cid = room.create_case([a.id], "W-OT", 3, [], "high", "x")["case_id"]
+    res = room.add_to_case(cid, [b.id, same.id])
+    assert res["added"] == [same.id] and b.id in res["refused"]
+    assert same.id in room.cases[cid].message_ids and b.id not in room.cases[cid].message_ids
+    assert "not " + cid in room.refusals[b.id]

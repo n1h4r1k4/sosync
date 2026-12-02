@@ -70,6 +70,8 @@ class ControlRoom:
         self.commander = commander        # "auto" approves requests next turn; "human" waits for the UI
         self.messages: dict[str, dict] = {}
         self.reads: dict[str, dict] = {}  # message id -> what the reader understood
+        self.refusals: dict[str, str] = {}  # message id -> why it was refused for a case (shown to the agent)
+        self.autopilot_dispatches = 0
         self.cases: dict[str, Case] = {}
         self.msg_case: dict[str, str] = {}
         self.flags: dict[str, dict] = {}
@@ -185,7 +187,8 @@ class ControlRoom:
                     return (f"{mid} and {m} are SOS messages from two different phones, each written by the people "
                             f"themselves: two different families. Open a separate case for {mid}.")
                 n_old = self.reads.get(m, {}).get("people") or 0
-                if read.get("kind") == "relative_report" and n_new and n_old and n_new != n_old:
+                explicit = re.search(r"\b\d{1,2}\b", new["text"])  # the count is written, not guessed
+                if read.get("kind") == "relative_report" and explicit and n_new and n_old and n_new != n_old:
                     return (f"{mid} reports {n_new} people but {c.id}'s own SOS ({m}) says {n_old}: probably a "
                             f"different family. Open a separate case for {mid}.")
             if c.place.get("precision") != "area" and (loc := read.get("location")):
@@ -296,8 +299,17 @@ class ControlRoom:
         bad = [m for m in mids if m not in self.messages or self.msg_case.get(m, c.id) != c.id]
         if bad:
             return {"error": f"Unknown or already filed elsewhere: {bad}."}
-        if self.strict and (why := self._merge_conflict(c, [m for m in mids if m not in c.message_ids])):
-            return self._block("add_to_case", why)
+        refused = {}
+        if self.strict:  # file the messages that fit; refuse (and remember) the ones that are someone else
+            for mid in [m for m in mids if m not in c.message_ids]:
+                if (why := self._merge_conflict(c, [mid])):
+                    refused[mid] = why
+                    self.refusals[mid] = f"not {c.id}'s family: {why.split(':')[0]}"
+            if refused:
+                self._block("add_to_case", " ".join(refused.values()))
+                mids = [m for m in mids if m not in refused]
+                if not mids:
+                    return {"error": " ".join(refused.values()), "blocked_by_safety_check": True}
         if self.strict and place_id and (p := city.place(place_id)) and p.precision == "exact" \
                 and c.place.get("precision") == "exact" and city.dist((p.x, p.y), (c.place["x"], c.place["y"])) > 1 \
                 and not c.searched_empty:
@@ -322,7 +334,10 @@ class ControlRoom:
                 self.w.retarget(rid, c.id, p.x, p.y, self.expect(c))
         self.log("case", f"{c.id}: added {', '.join(mids) or 'details'}" + (f" ({'; '.join(changes)})" if changes else "")
                  + (f" - {note}" if note else ""), c.id)
-        return {"case_id": c.id, "messages": len(c.message_ids), "updated": changes}
+        out = {"case_id": c.id, "added": mids, "messages": len(c.message_ids), "updated": changes}
+        if refused:
+            out |= {"refused": refused, "blocked_by_safety_check": True}
+        return out
 
     def update_case(self, case_id: str, priority: str = "", people: int | None = None, place_id: str = "",
                     note: str = "") -> dict:
