@@ -477,6 +477,49 @@ class ControlRoom:
     def pending_approvals(self) -> list[dict]:
         return [a for a in self.approvals if a["status"] == "pending"]
 
+    # --- the dispatch planner -----------------------------------------------------------------------
+    def suggestions(self) -> list[dict]:
+        """A simple, explainable plan for this turn: nearest free crew to the highest-scoring located case,
+        the helicopter for critical cases boats can't reach soon, and questions for cases with no usable
+        location. The AI agent may follow or override it; the no-AI strategy follows it blindly."""
+        out: list[dict] = []
+        w = self.w
+        waiting = [c for c in self.open_cases() if c.status == "open" and c.dispatchable]
+        free = self.free_resources()
+        heli = next((r for r in w.resources.values() if r.kind == "helicopter"), None)
+        heli_ok = heli is not None and heli.status == "idle" and (heli.sorties or 0) > 0
+        pending_heli = {a["case_id"] for a in self.approvals if a["kind"] == "helicopter" and a["status"] == "pending"}
+        for c in waiting:
+            px, py = c.place["x"], c.place["y"]
+            boats = [r for r in w.resources.values() if r.kind != "helicopter" and r.status != "offline" and not r.phantom]
+            best_eta = min((w.eta(r, px, py) for r in boats), default=999)
+            wait = self.t - c.created
+            if (heli_ok and c.priority == "critical" and c.id not in pending_heli and not pending_heli
+                    and (best_eta > 30 or wait > 60)):
+                out.append({"tool": "request_helicopter", "args": {"case_id": c.id, "reason": f"critical, best boat ETA {best_eta} min, waiting {wait} min"},
+                            "why": f"critical and the nearest boat is {best_eta} min away"})
+                heli_ok = False
+                continue
+            if free:
+                r = min(free, key=lambda r: w.eta(r, px, py))
+                free.remove(r)
+                out.append({"tool": "dispatch", "args": {"resource_id": r.id, "case_id": c.id, "reason": f"score {c.score(self.t)}, ETA {w.eta(r, px, py)} min"},
+                            "why": f"highest score waiting, {r.id} is the nearest free crew ({w.eta(r, px, py)} min)"})
+        for c in self.open_cases():
+            if c.dispatchable and not c.searched_empty:
+                continue
+            open_q = [q for q in self.questions.values() if q.get("case_id") == c.id and "answer" not in q]
+            if open_q and self.t - open_q[-1]["t"] < 30:
+                continue
+            asked = {self.messages[q["message_id"]]["phone"] for q in self.questions.values() if q.get("case_id") == c.id}
+            target = next((m for m in reversed(c.message_ids) if m in self.messages and self.messages[m]["phone"] not in asked
+                           and self.reads.get(m, {}).get("kind") not in ("rumour", "scam", "injection")), None)
+            if target:
+                why = "crew found nobody there" if c.searched_empty else "location is only a ward"
+                out.append({"tool": "ask_sender", "args": {"message_id": target, "question": "Please send your exact address (house number and street) or the nearest landmark."},
+                            "why": why})
+        return out
+
     # --- views ---------------------------------------------------------------------------------------
     def free_resources(self) -> list:
         return [r for r in self.w.resources.values() if r.status == "idle" and r.kind != "helicopter" and not r.phantom

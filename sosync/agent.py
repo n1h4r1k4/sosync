@@ -309,6 +309,11 @@ def build_report(room: ControlRoom, new_ids: list[str], turn: int, total: int) -
         lines += [_message_block(room, mid) for mid in backlog[-12:]]
     lines += ["", f"NEW MESSAGES ({len(new_ids)})"]
     lines += [_message_block(room, mid) for mid in new_ids] or ["none"]
+    sugg = room.suggestions()
+    if sugg:
+        lines += ["", "SUGGESTED BY THE DISPATCH PLANNER (simple rules: nearest free crew to the highest score). Follow them "
+                      "unless the messages tell you better: a duplicate, people already safe, a doubtful location, a wrong priority."]
+        lines += [f"- {x['tool']}({', '.join(f'{k}={v!r}' for k, v in x['args'].items())})  because {x['why']}" for x in sugg]
     alerts = w.alerts_so_far()
     lines += ["", "OFFICIAL ALERTS (the only verified information)"]
     lines += [f"{a['id']} {a['time']} {a['source']}: {a['text']}" for a in alerts] or ["none yet"]
@@ -328,9 +333,8 @@ def needs_attention(room: ControlRoom, new_ids: list[str]) -> str:
         return "crew reports"
     if any(a.get("decided_at") == city.clock(w.t) or (a["status"] != "pending" and a["t"] >= since) for a in room.approvals):
         return "approval decided"
-    waiting = [c for c in room.cases.values() if c.status == "open" and c.dispatchable]
-    if waiting and room.free_resources():
-        return "free crews and waiting cases"
+    if room.suggestions():
+        return "the planner has suggestions"
     if any(q.get("answer_id") in new_ids for q in room.questions.values()):
         return "answers arrived"
     return ""

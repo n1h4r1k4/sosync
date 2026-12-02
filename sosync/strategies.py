@@ -73,15 +73,11 @@ class Rules(Strategy):
                          "critical" if critical else "normal", read.get("english", "")[:120])
 
     def dispatch_free(self) -> None:
+        """Follow the dispatch planner blindly (dispatches and the helicopter; no conversations)."""
         room = self.room
-        for c in room.open_cases():
-            if c.status != "open" or not c.dispatchable:
-                continue
-            free = room.free_resources()
-            if not free:
-                break
-            r = min(free, key=lambda r: city.dist((r.x, r.y), (c.place["x"], c.place["y"])))
-            room.dispatch(r.id, c.id, "highest score, nearest free crew")
+        for sug in room.suggestions():
+            if sug["tool"] in ("dispatch", "request_helicopter"):
+                getattr(room, sug["tool"])(**sug["args"])
 
 
 class Desk(Strategy):

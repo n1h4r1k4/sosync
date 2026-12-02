@@ -88,3 +88,20 @@ def test_the_desk_baseline_runs_without_guards():
     r.receive(w.delivered, [])
     cid = r.create_case([_msg(r, "sos").id], "W-KN", 3, [], "high", "x")["case_id"]
     assert r.dispatch("B1", cid)["status"] == "en route"
+
+
+def test_the_planner_sends_the_nearest_free_crew_and_asks_about_vague_cases(room):
+    sos = [m for m in room.w.delivered if m.truth.get("kind") == "sos"]
+    exact = room.create_case([sos[0].id], "A-KN-2-11", 4, ["infant"], "critical", "x")["case_id"]
+    vague = room.create_case([sos[1].id], "W-OT", 3, [], "high", "x")["case_id"]
+    sugg = room.suggestions()
+    d = next(s for s in sugg if s["tool"] == "dispatch" and s["args"]["case_id"] == exact)
+    c = room.cases[exact]
+    free = room.free_resources()
+    nearest = min(free, key=lambda r: room.w.eta(r, c.place["x"], c.place["y"]))
+    assert d["args"]["resource_id"] == nearest.id
+    assert any(s["tool"] == "ask_sender" and s["args"]["message_id"] == sos[1].id for s in sugg)
+    assert not any(s["args"].get("case_id") == vague for s in sugg if s["tool"] == "dispatch")
+    # following the suggestion is allowed by the safety checks
+    assert "error" not in room.dispatch(**d["args"])
+    assert room.cases[exact].status != "open"
