@@ -76,7 +76,7 @@ def main() -> None:
     if ai_seeds:
         if not config.has_api_credentials():
             sys.exit(config.missing_key_message())
-        est = 100 * len(ai_seeds)
+        est = 60 * len(ai_seeds)
         print(f"\nThe AI agent on {len(ai_seeds)} flood(s) uses roughly {est} free-tier calls "
               f"({llm.calls_today()} used today, cap {config.DAILY_CALL_CAP}).")
         if not args.yes and input("Continue? [y/N] ").strip().lower() != "y":
@@ -122,9 +122,13 @@ def main() -> None:
                                        if any(r["seed"] in ai_seeds for r in results[s])]
     config.EVAL_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     (config.EVAL_RESULTS_DIR / "latest.json").write_text(json.dumps(report, indent=1))
-    md = markdown(report)
-    if "same_floods_as_ai" in report:
-        md += "\n\nSame floods as the AI runs only:\n\n" + markdown({"summary": report["same_floods_as_ai"]})
+    if "same_floods_as_ai" in report:  # like-for-like first, then the no-AI strategies on every flood
+        md = (f"**On the floods the AI ran ({', '.join(map(str, sorted(set(ai_seeds))))}):**\n\n"
+              + markdown({"summary": report["same_floods_as_ai"]})
+              + f"\n\n**No-AI strategies on all {len(seeds)} floods:**\n\n"
+              + markdown({"summary": [x for x in report["summary"] if x["strategy"] != "ai"]}))
+    else:
+        md = markdown(report)
     (config.EVAL_RESULTS_DIR / "latest.md").write_text(md + "\n")
     print("\n" + md)
 

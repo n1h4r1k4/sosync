@@ -1,5 +1,7 @@
 # SOSync
 
+[![tests](https://github.com/n1h4r1k4/sosync/actions/workflows/tests.yml/badge.svg)](https://github.com/n1h4r1k4/sosync/actions/workflows/tests.yml)
+
 **An AI control room for flood rescue.** When a city floods, rescue teams drown in messages: the same family
 posted by five relatives, "behind the blue temple" with no street name, forwards of SOS calls from people who
 were rescued hours ago, fake "the dam has burst" alerts, and scammers selling "priority boats". SOSync reads
@@ -73,7 +75,7 @@ and the volunteer groups that spring up around them.
  ┌───────────── every 20 simulated minutes: one control-room turn ───────────┴──────────────────┐
  │ 1. AI reader (1 structured call for all new messages)  → kind, people, vulnerable, place words │
  │ 2. Deterministic tools → place candidates, same-sender / forward links, possible duplicates,  │
- │    crew ETAs, case scores                                                                     │
+ │    crew ETAs, case scores, and a dispatch planner's suggestions (nearest free crew first)     │
  │ 3. Dispatcher agent reads a situation report and calls tools (usually all in one response):   │
  │    create_case · add_to_case · merge_cases · ask_sender · locate · dispatch · request_helicopter│
  │    flag_message · propose_broadcast · register_volunteer · reply · close_case · end_turn       │
@@ -81,6 +83,11 @@ and the volunteer groups that spring up around them.
  │ 5. Human commander approves helicopter sorties and public broadcasts                          │
  └──────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
+
+**The AI decides; the planner only suggests.** A simple planner proposes "nearest free crew to the highest-scoring
+case" and "helicopter for the critical case no boat can reach soon". The agent can follow it or override it when
+the messages say otherwise: two cases are the same family, the people are already safe, the location is doubtful,
+the priority is wrong. The no-AI strategy follows the planner blindly, which is what the evaluation compares.
 
 **The truth is hidden from the control room.** The world module alone knows who is trapped where. The control
 room (AI or not) sees only what a real one would: messages, answers to its questions, crew radio reports and

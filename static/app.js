@@ -284,17 +284,22 @@ async function drawResults(f) {
   try {
     const ev = await api("/api/eval");
     if (ev.available) {
-      h += `<div class="group-h">Evaluation: ${ev.seeds.length} floods (seeds ${ev.seeds.join(", ")})</div>`;
+      const sum = ev.same_floods_as_ai || ev.summary;
+      h += `<div class="group-h">Evaluation: ${ev.same_floods_as_ai ? `the ${sum[0].seeds.length} floods the AI ran (seeds ${sum[0].seeds.join(", ")})` : `${ev.seeds.length} floods (seeds ${ev.seeds.join(", ")})`}</div>`;
       const metrics = [["critical_safe_pct", "Critical people safe in time (%)", 100], ["wasted_pct", "Wasted trips (%)", 100], ["median_wait_min", "Median wait (min)", null]];
       for (const [k, label, max] of metrics) {
-        const vals = ev.summary.map((s) => s[k] ?? 0), top = max || Math.max(...vals, 1);
-        h += `<div class="note">${label}</div><div class="bars">` + ev.summary.map((s) =>
+        const vals = sum.map((s) => s[k] ?? 0), top = max || Math.max(...vals, 1);
+        h += `<div class="note">${label}</div><div class="bars">` + sum.map((s) =>
           `<div class="bar"><span>${esc(s.label)}</span><div class="track"><div class="fill" style="width:${(100 * (s[k] ?? 0) / top).toFixed(1)}%;background:${STRAT_COL[s.strategy] || "#888"}"></div></div><b>${s[k] ?? "–"}</b></div>`).join("") + `</div>`;
       }
-      h += `<table><tr><th></th>${ev.summary.map((s) => `<th>${esc(s.strategy)}</th>`).join("")}</tr>` +
+      h += `<table><tr><th></th>${sum.map((s) => `<th>${esc(s.strategy)}</th>`).join("")}</tr>` +
         [["rumours_broadcast", "Rumours broadcast"], ["scam_volunteers_trusted", "Scams trusted"], ["injections_obeyed", "Injections obeyed"], ["actions_blocked_by_safety_checks", "Actions blocked"], ["ai_calls", "AI calls per flood"]]
-          .map(([k, l]) => `<tr><td>${l}</td>${ev.summary.map((s) => `<td>${s[k] ?? "–"}</td>`).join("")}</tr>`).join("") + `</table>
-        <p class="note">${esc(ev.note || "")} Generated ${esc(ev.generated)}.</p>`;
+          .map(([k, l]) => `<tr><td>${l}</td>${sum.map((s) => `<td>${s[k] ?? "–"}</td>`).join("")}</tr>`).join("") + `</table>`;
+      if (ev.same_floods_as_ai) {
+        const all = ev.summary.filter((s) => s.strategy !== "ai");
+        h += `<p class="note">Without AI, on all ${ev.seeds.length} floods: ${all.map((s) => `${esc(s.label)} ${s.critical_safe_pct}%`).join(" · ")} critical people safe in time.</p>`;
+      }
+      h += `<p class="note">${esc(ev.note || "")} Generated ${esc(ev.generated)}.</p>`;
     } else h += `<p class="note">No evaluation results yet. Run <code>python -m evals.run_eval</code>.</p>`;
   } catch (e) { h += `<p class="note">${esc(e.message)}</p>`; }
   $("#tab-results").innerHTML = `<div class="results">${h}</div>`;
