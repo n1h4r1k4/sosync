@@ -156,3 +156,8 @@ details pre { white-space: pre-wrap; font-size: 11px; background: #0a1220; paddi
   .side { grid-column: 1 / -1; height: 520px; }
   .stats { grid-template-columns: repeat(4, 1fr); }
 }
+
+.inject { display: flex; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.inject input { flex: 1; min-width: 0; background: #0a1220; border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; }
+.inject input:focus { outline: none; border-color: var(--teal); }
+body.replaying .inject { display: none; }

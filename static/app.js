@@ -349,10 +349,11 @@ async function loadReplayList() {
 
 async function startReplay(id) {
   stopReplayTimer();
-  if (!id) { S.mode = "live"; $("#scrubber").classList.add("hidden"); $("#live-controls").classList.remove("hidden"); S.frame = null; poll(); return; }
+  if (!id) { S.mode = "live"; document.body.classList.remove("replaying"); $("#scrubber").classList.add("hidden"); $("#live-controls").classList.remove("hidden"); S.frame = null; poll(); return; }
   banner("Loading replay…");
   S.replay = await api(`/api/runs/${encodeURIComponent(id)}`);
   S.mode = "replay";
+  document.body.classList.add("replaying");
   $("#scrubber").classList.remove("hidden");
   $("#live-controls").classList.add("hidden");
   const rng = $("#rp-range");
@@ -400,6 +401,12 @@ function bind() {
     if (c) { S.selCase = S.selCase === c.dataset.case ? null : c.dataset.case; if (S.tab !== "cases") $('#tabs button[data-tab="cases"]').click(); render(); return; }
     const m = e.target.closest("[data-msg]");
     if (m) { S.selMsg = m.dataset.msg; const cid = S.frame && S.frame.links[m.dataset.msg]; if (cid) S.selCase = cid; render(); }
+  });
+  $("#inject").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const t = $("#inject-text").value.trim(); if (!t) return;
+    try { const r = await api("/api/inject", { text: t }); $("#inject-text").value = ""; banner(`Sent as ${r.id}. ${r.note}`); }
+    catch (err) { banner(err.message, true); }
   });
   $("#god").addEventListener("change", () => { document.body.classList.toggle("god", $("#god").checked); render(); });
   $("#btn-new").addEventListener("click", async () => {

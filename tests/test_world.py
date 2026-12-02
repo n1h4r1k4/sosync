@@ -46,3 +46,18 @@ def test_asking_the_sender_gets_an_answer_with_the_address():
     reply = next((m for m in msgs if m.reply_to == "Q01"), None)
     if reply:  # 90% answer
         assert "Cross" in reply.text
+
+
+def test_a_typed_message_puts_someone_on_the_map_that_a_crew_can_rescue():
+    w = World(scenario.generate(1))
+    w.advance(100)
+    m = w.inject("Help!! 4 people stuck behind Jama Masjid, nani ko sugar hai")
+    hid = m.truth["household"]
+    assert hid and w.state[hid]["status"] == "trapped" and w.s.household(hid).people == 4
+    msgs, _ = w.advance(20)
+    assert m in msgs
+    h = w.s.household(hid)
+    w.dispatch("B1", "C-01", h.x, h.y, {hid})
+    w.advance(120)
+    assert w.state[hid]["rescues"]
+    assert w.inject("hello is anyone there").truth["household"] is None

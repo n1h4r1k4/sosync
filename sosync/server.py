@@ -182,6 +182,24 @@ def step():
     return {"ok": True}
 
 
+class Inject(BaseModel):
+    text: str
+
+
+@app.post("/api/inject")
+def inject(body: Inject):
+    """Type your own SOS (any language). It arrives with the next turn; if it names a place on the map,
+    someone really is trapped there in the simulation."""
+    text = body.text.strip()
+    if not 3 <= len(text) <= 500:
+        raise ActionError("Write a message between 3 and 500 characters.")
+    if runner.sim is None or runner.sim.finished:
+        raise ActionError("Start a run first.")
+    with runner.lock:
+        m = runner.sim.world.inject(text)
+    return {"id": m.id, "note": "It arrives at the control room with the next turn."}
+
+
 class Decision(BaseModel):
     approve: bool
 

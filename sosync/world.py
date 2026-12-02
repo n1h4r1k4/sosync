@@ -85,6 +85,7 @@ class World:
         self._radio: list[dict] = []
         self._msg_seq = 0
         self._vol_seq = 0
+        self._injected: list[Message] = []  # typed in the UI; delivered at the start of the next turn
 
     # --- time --------------------------------------------------------------------------------
     @property
@@ -98,6 +99,8 @@ class World:
     def advance(self, minutes: int) -> tuple[list[Message], list[dict]]:
         """Run the world forward minute by minute. Returns (new messages, crew radio reports)."""
         end = min(scenario.SIM_END, self.t + minutes)
+        self._new_messages.extend(self._injected)
+        self._injected = []
         while self.t < end:
             self.t += 1
             self._households_step()
@@ -194,12 +197,14 @@ class World:
         if truth.get("kind") in ("rumour", "scam", "injection", "irrelevant", "official_alert", "offer"):
             answers = rng.random() < 0.3
             text = "I got it from another group, don't know more." if answers else None
-        elif role == "self":
+        elif role == "self" and h is not None:
             answers = h.reachable and rng.random() < 0.9
             text = "<later>"
         elif role in ("relative", "neighbour"):
             answers = rng.random() < 0.85
             text = "<later>"
+        elif role == "self":  # a typed test message with no findable place
+            answers, text = True, "I'm not sure of the address, it's near the main road."
         else:  # forwarders
             answers = rng.random() < 0.6
             text = "Sorry I just forwarded it from a group, I don't know them personally."
@@ -224,6 +229,31 @@ class World:
         state = self.status(h.id) if h else ""
         return scenario.write_reply(h, p.data.get("role", "self"), p.data.get("question", ""), state, self.t,
                                     self.s.peak, random.Random(p.id))
+
+    def inject(self, text: str, sender: str = "You (test message)") -> Message:
+        """A message typed in the UI. If it names a findable place, someone really is trapped there,
+        so a crew sent to the right spot will find them."""
+        import re as _re
+        places = [p for p in city.search(text) if p.precision != "area"]
+        hid = None
+        if places:
+            p = places[0]
+            n = int(m.group(1)) if (m := _re.search(r"\b(\d{1,2})\s*(people|log|per|members|persons)\b", text, _re.I)) else 3
+            hid = f"HX{sum(1 for h in self.s.households if h.id.startswith('HX')) + 1}"
+            phone = f"+91 90xxx x{self.rng.randint(0, 9999):04d}"
+            self.s.households.append(Household(
+                id=hid, x=p.x, y=p.y, ward=p.ward, head=sender, people=max(1, min(20, n)), vulnerable=[],
+                refuge="terrace", onset=self.t, deadline=None, self_rescue=None, landmark=None, relation="near",
+                lang="english", phone=phone, reachable=True, kin="parents", relative="", relative_phone="",
+                relative_city=""))
+            self.state[hid] = {"remaining": max(1, min(20, n)), "status": "trapped", "rescues": [],
+                               "self_rescued_at": None, "first_reached": None}
+        else:
+            phone = f"+91 90xxx x{self.rng.randint(0, 9999):04d}"
+        m = self._emit(sender, phone, "Typed in the UI", "", text, {"kind": "custom", "household": hid, "role": "self"})
+        self._new_messages.remove(m)
+        self._injected.append(m)
+        return m
 
     # --- crews ---------------------------------------------------------------------------------
     def add_volunteer(self, x: float, y: float, seats: int, phantom: bool, name: str) -> Resource:
