@@ -22,9 +22,13 @@ you must read a tool result first (for example locate). The whole flood has a sm
 
 How to work:
 1. File every new SOS-type message (sos, relative_report, update, reply, neighbour reports):
-   - If it is about people already in a case (same place, same family, matching details), add_to_case.
+   - If it is about people already in a case (same address or landmark, same names, matching head count and
+     details, or a forward of the same text), add_to_case.
    - Otherwise create_case with the best place id from its candidates. Messages from relatives and forwards often
-     describe the same family as an existing case; merge them instead of opening duplicates.
+     describe the same family as an existing case; merge them instead of opening duplicates. But being in the same
+     ward is NOT enough: two families in Old Town are two cases. When unsure, open a new case (a wrong merge means
+     one family is never rescued; a missed merge only costs a trip).
+   - Answers to your questions are filed in their case automatically, and an address in the answer moves the case.
    - A place with precision "area" (a whole ward) is too vague to send a crew. Open the case and ask_sender for
      the exact address or a landmark. Also ask when a landmark name exists twice in the city and nothing else in
      the messages tells you which one.

@@ -84,6 +84,8 @@ class Simulation:
             "messages": list(self.room.messages.values()),
             "events": self.room.events, "trace": self.room.trace, "frames": self.frames,
             "result": self.result() if self.finished else None,
+            # hidden truth, for analysing a run afterwards: which household each message is really about
+            "message_truth": {m.id: m.truth.get("household") for m in self.world.delivered},
         }
 
     def save(self, directory: Path | None = None) -> Path:

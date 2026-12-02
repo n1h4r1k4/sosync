@@ -132,10 +132,51 @@ class ControlRoom:
                 q["answer"], q["answer_id"] = m.text, m.id
                 self.messages[m.id]["question"] = q["question"]
                 if q.get("case_id") and q["case_id"] in self.cases and self.cases[q["case_id"]].active:
-                    self._attach(self.cases[q["case_id"]], [m.id])
-                    self.log("reply", f"{m.sender} answered: {m.text[:120]}", q["case_id"])
+                    c = self.cases[q["case_id"]]
+                    self._attach(c, [m.id])
+                    self.log("reply", f"{m.sender} answered: {m.text[:120]}", c.id)
+                    self._place_from_reply(c, m.id)
         for r in radio:
             self._radio(r)
+
+    def _place_from_reply(self, c: Case, mid: str) -> None:
+        """An answer to "where exactly are you?" that names an address (or one unambiguous landmark when the case
+        only had a ward) moves the case there at once, and any crew on the way is redirected."""
+        found = [p for p in city.search(self.messages[mid]["text"], c.place.get("ward", "")) if p.precision != "area"]
+        if not found:
+            return
+        best = found[0]
+        rank = {"area": 0, "landmark": 1, "exact": 2}
+        better = rank[best.precision] > rank.get(c.place.get("precision"), 0)
+        if best.precision == "landmark" and (len([p for p in found if p.precision == "landmark"]) > 1 or best.note):
+            return  # still ambiguous: leave it to the dispatcher
+        if not better and not c.searched_empty:
+            return
+        c.place = best.public()
+        for rid in c.assigned:
+            self.w.retarget(rid, c.id, best.x, best.y, self.expect(c))
+        self.log("case", f"{c.id}: location set to {best.label} from the answer in {mid}", c.id)
+
+    def _families_differ(self, c: Case, mids: list[str]) -> str:
+        """Two first-person SOS messages from different phones, with different head counts, are two families.
+        Forwards (same text) and relatives' reports are not affected. Returns why, or ''."""
+        def own_sos(m):
+            r = self.reads.get(m, {})
+            return r.get("kind") == "sos" and not r.get("is_forward")
+        mine = [m for m in c.message_ids if m in self.messages and own_sos(m) and not self.flags.get(m)]
+        for mid in mids:
+            if not own_sos(mid):
+                continue
+            new = self.messages[mid]
+            n_new = self.reads[mid].get("people") or 0
+            for m in mine:
+                old = self.messages[m]
+                n_old = self.reads[m].get("people") or 0
+                if (old["phone"] != new["phone"] and n_new and n_old and n_new != n_old
+                        and _core(old["text"]) not in _core(new["text"]) and _core(new["text"]) not in _core(old["text"])):
+                    return (f"{mid} ({n_new} people) and {m} ({n_old} people) are SOS messages from different phones "
+                            f"with different head counts: two different families. Open a separate case for {mid}.")
+        return ""
 
     def _radio(self, r: dict) -> None:
         c = self.case(r.get("case_id") or "")
@@ -235,6 +276,13 @@ class ControlRoom:
         bad = [m for m in mids if m not in self.messages or self.msg_case.get(m, c.id) != c.id]
         if bad:
             return {"error": f"Unknown or already filed elsewhere: {bad}."}
+        if self.strict and (why := self._families_differ(c, [m for m in mids if m not in c.message_ids])):
+            return self._block("add_to_case", why)
+        if self.strict and place_id and (p := city.place(place_id)) and p.precision == "exact" \
+                and c.place.get("precision") == "exact" and city.dist((p.x, p.y), (c.place["x"], c.place["y"])) > 1 \
+                and not c.searched_empty:
+            return self._block("add_to_case", f"{c.id} is already at {c.place['label']}; {p.label} is a different house, "
+                                              "so probably a different family. Open a separate case.")
         self._attach(c, mids)
         changes = []
         if people and int(people) > 0 and int(people) != c.people:
@@ -271,6 +319,8 @@ class ControlRoom:
             return {"error": "Give two different existing case ids."}
         if not keep.active or not dup.active:
             return {"error": "Both cases must still be open."}
+        if self.strict and (why := self._families_differ(keep, dup.message_ids)):
+            return self._block("merge_cases", why)
         self._attach(keep, dup.message_ids)
         keep.people = max(keep.people, dup.people)
         keep.vulnerable += [v for v in dup.vulnerable if v not in keep.vulnerable]
@@ -433,7 +483,9 @@ class ControlRoom:
         if self.strict:
             if reason == "confirmed_safe":
                 if ev not in c.message_ids:
-                    return self._block("close_case", f"the evidence message must be part of {c.id} (got '{ev or 'none'}')")
+                    return self._block("close_case", f"'{ev or 'none'}' is not in {c.id}, so it isn't evidence that {c.id}'s "
+                                                     "people are safe. Only add it to the case if it clearly comes from the same "
+                                                     "people (same sender, address or names); otherwise leave the case open.")
                 if not guards.says_safe(self.messages[ev]["text"]):
                     return self._block("close_case", f"{ev} does not say the people are safe")
                 if self.flags.get(ev, {}).get("label") in ("rumour", "scam", "injection"):

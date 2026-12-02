@@ -65,6 +65,16 @@
     </div>
     <div class="map-box">
       <svg id="map" viewBox="0 0 960 600" preserveAspectRatio="xMidYMin meet"></svg>
+      <div class="map-tools" aria-label="Map controls">
+        <button id="zoom-in" title="Zoom in (+)">+</button>
+        <button id="zoom-out" title="Zoom out (−)">−</button>
+        <button id="zoom-reset" title="Show the whole city (0)">⤢</button>
+        <button id="map-full" title="Full screen (F)">⛶</button>
+      </div>
+      <div id="zoom-level" class="zoom-level hidden"></div>
+      <div id="map-hud" class="map-hud">
+        <b id="hud-clock">--:--</b><span id="hud-sub"></span>
+      </div>
       <div id="approval-pop" class="approval-pop hidden"></div>
       <div id="empty" class="empty">
         <h3>Start a flood</h3>

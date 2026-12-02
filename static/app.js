@@ -37,12 +37,12 @@ function buildMap() {
   for (const w of c.wards) {
     const [x0, y0, x1, y1] = w.rect;
     h += `<rect x="${x0 * CS}" y="${y0 * CS}" width="${(x1 - x0 + 1) * CS}" height="${(y1 - y0 + 1) * CS}" fill="none" stroke="#ffffff14" stroke-dasharray="4 4"/>
-      <text x="${(x0 + 0.3) * CS}" y="${(y0 + 0.8) * CS}" fill="#ffffff55" font-size="11" font-weight="600" letter-spacing="1">${esc(w.name.toUpperCase())}</text>`;
+      <text data-mk="${(x0 + 0.3) * CS},${(y0 + 0.3) * CS}" x="${(x0 + 0.3) * CS}" y="${(y0 + 0.8) * CS}" fill="#ffffff55" font-size="11" font-weight="600" letter-spacing="1">${esc(w.name.toUpperCase())}</text>`;
   }
   h += `</g><g id="lms">`;
   for (const l of c.landmarks) {
     const big = l.role ? 17 : 13;
-    h += `<g><title>${esc(l.name)}${l.role === "camp" ? " (relief camp)" : ""}</title>
+    h += `<g data-mk="${(l.x + 0.5) * CS},${(l.y + 0.5) * CS}"><title>${esc(l.name)}${l.role === "camp" ? " (relief camp)" : ""}</title>
       <text x="${(l.x + 0.5) * CS}" y="${(l.y + 0.5) * CS + 5}" font-size="${big}" text-anchor="middle">${l.icon}</text></g>`;
   }
   h += `</g><g id="truth"></g><g id="routes"></g><g id="cases"></g><g id="res"></g>`;
@@ -84,13 +84,13 @@ function drawMap(f) {
     const pulse = c.status === "open" && c.priority === "critical" ? " pulse" : "";
     const sel = S.selCase === c.id ? `<circle cx="${cx}" cy="${cy}" r="${r + 7}" fill="none" stroke="#2dd4bf" stroke-width="2"/>` : "";
     if (p.precision === "area") {
-      h += `<g class="case-pin" data-case="${c.id}"><title>${c.id}: ${esc(c.summary)} (location unknown: ${esc(p.label)})</title>
+      h += `<g class="case-pin" data-case="${c.id}" data-mk="${cx},${cy}"><title>${c.id}: ${esc(c.summary)} (location unknown: ${esc(p.label)})</title>
         <circle cx="${cx}" cy="${cy}" r="34" fill="${col}14" stroke="${col}" stroke-dasharray="5 4"/>
         <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" fill="${col}" font-weight="700">?</text>
         <text x="${cx}" y="${cy + 48}" text-anchor="middle" font-size="10" fill="${col}">${c.id}</text>${sel}</g>`;
       continue;
     }
-    h += `<g class="case-pin${pulse}" data-case="${c.id}"><title>${c.id}: ${c.people} people. ${esc(c.summary)}</title>
+    h += `<g class="case-pin${pulse}" data-case="${c.id}" data-mk="${cx},${cy}"><title>${c.id}: ${c.people} people. ${esc(c.summary)}</title>
       <circle class="core" cx="${cx}" cy="${cy}" r="${r}" fill="${col}" fill-opacity="${c.status === "rescued" ? 0.35 : 0.85}" stroke="${col}"/>
       ${c.assigned.length ? `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="3 2"/>` : ""}
       <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#0a101c">${c.status === "rescued" ? "✓" : c.people}</text>
@@ -101,14 +101,14 @@ function drawMap(f) {
   for (const r of f.resources) {
     const x = (r.x + 0.5) * CS, y = (r.y + 0.5) * CS;
     if (r.target && r.status !== "idle") {
-      rt += `<line x1="${x}" y1="${y}" x2="${(r.target[0] + 0.5) * CS}" y2="${(r.target[1] + 0.5) * CS}" stroke="${r.status === "to_camp" ? "#22c55e" : "#60a5fa"}" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8"/>`;
+      rt += `<line x1="${x}" y1="${y}" x2="${(r.target[0] + 0.5) * CS}" y2="${(r.target[1] + 0.5) * CS}" stroke="${r.status === "to_camp" ? "#22c55e" : "#60a5fa"}" stroke-width="1.6" stroke-dasharray="5 4" opacity=".8" vector-effect="non-scaling-stroke"/>`;
     }
     const icon = r.kind === "helicopter" ? "🚁" : r.kind === "volunteer" ? "🛶" : "🚤";
     const label = r.status === "offline" ? `${r.id} ✕` : r.aboard ? `${r.id} · ${r.aboard}` : r.id;
-    rs += `<g class="res" style="transform: translate(${x}px, ${y}px)"><title>${esc(r.name)}: ${r.status.replace("_", " ")}${r.case_id ? " " + r.case_id : ""}</title>
+    rs += `<g class="res" style="transform: translate(${x}px, ${y}px)"><title>${esc(r.name)}: ${r.status.replace("_", " ")}${r.case_id ? " " + r.case_id : ""}</title><g data-mk="0,0">
       <circle r="11" fill="#0a101c" stroke="${r.status === "idle" ? "#2dd4bf" : "#60a5fa"}" stroke-width="1.5"/>
       <text y="5" text-anchor="middle" font-size="13">${icon}</text>
-      <text y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e7eef9">${label}</text></g>`;
+      <text y="22" text-anchor="middle" font-size="9.5" font-weight="700" fill="#e7eef9">${label}</text></g></g>`;
   }
   routes.innerHTML = rt;
   resG.innerHTML = rs;
@@ -118,11 +118,12 @@ function drawMap(f) {
       if (t.status === "home") continue;
       const x = (t.x + 0.5) * CS, y = (t.y + 0.5) * CS;
       const col = t.status === "trapped" ? (t.in_time ? "#ff6b81" : "#ff1744") : t.status === "rescued" ? "#22c55e" : "#94a3b8";
-      th += `<g><title>TRUTH ${t.id}: ${t.people} people ${t.vulnerable.join(", ")} · ${t.status}${t.deadline ? " · deadline " + t.deadline : ""}</title>
+      th += `<g data-mk="${x},${y}"><title>TRUTH ${t.id}: ${t.people} people ${t.vulnerable.join(", ")} · ${t.status}${t.deadline ? " · deadline " + t.deadline : ""}</title>
         <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${col}">${t.status === "trapped" ? "✕" : "·"}</text></g>`;
     }
   }
   truth.innerHTML = th;
+  rescaleMarkers();
   void byId;
 }
 
@@ -312,6 +313,8 @@ function render() {
   const who = S.mode === "replay" ? S.replay.strategy_label : S.live.run ? S.live.run.strategy_label : "";
   $("#turn").textContent = f ? `${who} · turn ${f.turn}/${f.total_turns}${f.finished ? " · finished" : ""}` : "no run";
   $("#level").textContent = f ? `${f.level.toFixed(1)} m` : "–";
+  $("#hud-clock").textContent = f ? f.time : "--:--";
+  $("#hud-sub").textContent = f ? `water ${f.level.toFixed(1)} m · ${who}` : "";
   $("#empty").classList.toggle("hidden", !!f);
   drawMap(f); drawStats(f); drawFeed(f); drawCases(f); drawApprovals(f);
   if (S.tab === "agent") drawAgent();
@@ -380,6 +383,105 @@ function showFrame(i) {
 
 function stopReplayTimer() { if (S.rpTimer) clearInterval(S.rpTimer); S.rpTimer = null; $("#rp-play").textContent = "▶"; }
 
+// ---------------------------------------------------------------- map zoom, pan and full screen
+const VB = { x: 0, y: 0, w: 960, h: 600 }, MAP_W = 960, MAP_H = 600, MAX_ZOOM = 5;
+function setView(x, y, w) {
+  w = Math.max(MAP_W / MAX_ZOOM, Math.min(MAP_W, w));
+  const h = w * MAP_H / MAP_W;
+  VB.w = w; VB.h = h;
+  VB.x = Math.max(0, Math.min(MAP_W - w, x)); VB.y = Math.max(0, Math.min(MAP_H - h, y));
+  $("#map").setAttribute("viewBox", `${VB.x.toFixed(1)} ${VB.y.toFixed(1)} ${VB.w.toFixed(1)} ${VB.h.toFixed(1)}`);
+  rescaleMarkers();
+  const z = MAP_W / w, zl = $("#zoom-level");
+  zl.textContent = `${z.toFixed(1)}×`; zl.classList.toggle("hidden", z < 1.05);
+}
+function rescaleMarkers() {
+  // Pins, icons and labels grow only a little when zooming in (like a real map), so the city opens up around them.
+  const k = Math.pow(MAP_W / VB.w, -0.75);
+  for (const el of document.querySelectorAll("#map [data-mk]")) {
+    if (k > 0.99) { el.removeAttribute("transform"); continue; }
+    const [x, y] = el.dataset.mk.split(",").map(Number);
+    el.setAttribute("transform", `translate(${x} ${y}) scale(${k.toFixed(3)}) translate(${-x} ${-y})`);
+  }
+}
+function svgPoint(clientX, clientY) {  // screen -> map coordinates
+  const svg = $("#map"), pt = svg.createSVGPoint();
+  pt.x = clientX; pt.y = clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+function zoomAt(factor, mx, my) {  // factor > 1 zooms in, keeping the map point (mx, my) under the cursor
+  const nw = Math.max(MAP_W / MAX_ZOOM, Math.min(MAP_W, VB.w / factor)), k = nw / VB.w;
+  setView(mx - (mx - VB.x) * k, my - (my - VB.y) * k, nw);
+}
+function zoomCenter(factor) { zoomAt(factor, VB.x + VB.w / 2, VB.y + VB.h / 2); }
+function focusOn(x, y, zoom = 2.5) {  // centre the map on a map point
+  const w = MAP_W / zoom; setView(x - w / 2, y - w * MAP_H / MAP_W / 2, w);
+}
+function toggleFullscreen() {
+  const el = $(".mapwrap");
+  if (document.fullscreenElement) document.exitFullscreen();
+  else if (el.requestFullscreen) el.requestFullscreen().catch((e) => banner(`Full screen not available: ${e.message}`, true));
+  else banner("Full screen is not supported in this browser.", true);
+}
+function bindMapZoom() {
+  const svg = $("#map");
+  svg.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const p = svgPoint(e.clientX, e.clientY);
+    zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018)), p.x, p.y);  // ctrlKey = trackpad pinch
+  }, { passive: false });
+  svg.addEventListener("dblclick", (e) => { if (e.target.closest("[data-case]")) return; const p = svgPoint(e.clientX, e.clientY); zoomAt(1.8, p.x, p.y); });
+  // drag to pan, two fingers to pinch; a drag never counts as a click on a case pin
+  const ptrs = new Map(); let drag = null, moved = false, pinch = null;
+  svg.addEventListener("pointerdown", (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (ptrs.size === 1) { drag = { x: e.clientX, y: e.clientY, vx: VB.x, vy: VB.y }; moved = false; }
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()];
+      pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), w: VB.w, c: svgPoint((a.x + b.x) / 2, (a.y + b.y) / 2) };
+    }
+  });
+  svg.addEventListener("pointermove", (e) => {
+    if (!ptrs.has(e.pointerId)) return;
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()], d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (d > 0) { const nw = pinch.w * pinch.d / d, k = nw / VB.w; setView(pinch.c.x - (pinch.c.x - VB.x) * k, pinch.c.y - (pinch.c.y - VB.y) * k, nw); }
+      moved = true; return;
+    }
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!moved && Math.hypot(dx, dy) < 4) return;
+    if (!moved) { moved = true; svg.setPointerCapture(e.pointerId); svg.classList.add("dragging"); }
+    const scale = VB.w / svg.getBoundingClientRect().width;
+    setView(drag.vx - dx * scale, drag.vy - dy * scale, VB.w);
+  });
+  const end = (e) => {
+    ptrs.delete(e.pointerId);
+    if (ptrs.size < 2) pinch = null;
+    if (ptrs.size === 0) { drag = null; svg.classList.remove("dragging"); }
+  };
+  svg.addEventListener("pointerup", end); svg.addEventListener("pointercancel", end);
+  svg.addEventListener("click", (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  $("#zoom-in").addEventListener("click", () => zoomCenter(1.6));
+  $("#zoom-out").addEventListener("click", () => zoomCenter(1 / 1.6));
+  $("#zoom-reset").addEventListener("click", () => setView(0, 0, MAP_W));
+  $("#map-full").addEventListener("click", toggleFullscreen);
+  document.addEventListener("fullscreenchange", () => {
+    const full = !!document.fullscreenElement;
+    $("#map-full").textContent = full ? "✕" : "⛶";
+    $("#map-full").title = full ? "Exit full screen (Esc)" : "Full screen (F)";
+    svg.setAttribute("preserveAspectRatio", full ? "xMidYMid meet" : "xMidYMin meet");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.target.closest("input, textarea, select") || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "f" || e.key === "F") toggleFullscreen();
+    else if (e.key === "+" || e.key === "=") zoomCenter(1.6);
+    else if (e.key === "-" || e.key === "_") zoomCenter(1 / 1.6);
+    else if (e.key === "0") setView(0, 0, MAP_W);
+  });
+}
+
 // ---------------------------------------------------------------- events
 function bind() {
   $("#tabs").addEventListener("click", (e) => {
@@ -403,6 +505,10 @@ function bind() {
       return;
     }
     const c = e.target.closest("[data-case]");
+    if (c && !c.closest("#map") && VB.w < MAP_W * 0.95 && S.frame) {  // zoomed in: bring the case into view
+      const k = S.frame.cases.find((x) => x.id === c.dataset.case);
+      if (k) focusOn((k.place.x + 0.5) * CS, (k.place.y + 0.5) * CS, MAP_W / VB.w);
+    }
     if (c) { S.selCase = S.selCase === c.dataset.case ? null : c.dataset.case; if (S.tab !== "cases") $('#tabs button[data-tab="cases"]').click(); render(); return; }
     const m = e.target.closest("[data-msg]");
     if (m) { S.selMsg = m.dataset.msg; const cid = S.frame && S.frame.links[m.dataset.msg]; if (cid) S.selCase = cid; render(); }
@@ -436,7 +542,7 @@ async function init() {
   [S.city, S.config] = await Promise.all([api("/api/city"), api("/api/config")]);
   $("#seed").innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map((s) => `<option value="${s}">Flood #${s}</option>`).join("");
   $("#strategy").innerHTML = S.config.strategies.map((s) => `<option value="${s.name}">${esc(s.label)}</option>`).join("");
-  buildMap(); paintWater(1.0); bind(); await loadReplayList(); render();
+  buildMap(); paintWater(1.0); bind(); bindMapZoom(); await loadReplayList(); render();
   setInterval(poll, 1000); poll();
 }
 init();

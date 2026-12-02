@@ -53,7 +53,8 @@ and the volunteer groups that spring up around them.
 2. Watch the **Incoming** feed fill with messages, each tagged by the AI reader, and the map fill with cases.
    Dashed "?" circles are cases whose location is only a ward: the agent asks the sender, and the pin moves
    when the answer arrives.
-3. Turn on **God view** to see where people really are (red ✕). The difference between the pins and the ✕s is
+3. Zoom into the map with the scroll wheel or pinch (drag to move, **⤢** or `0` to see the whole city) and press
+   **⛶** or `F` for a full-screen map with the clock. Turn on **God view** to see where people really are (red ✕). The difference between the pins and the ✕s is
    the problem SOSync solves.
 4. When the agent wants the helicopter, an approval card appears. Approve or deny it.
 5. Open **Agent** to see the situation report the agent read and every tool call it made, including the ones
@@ -104,6 +105,8 @@ official alerts. A crew sent to the wrong spot reports "nobody here", not "wrong
 | Volunteers who ask for money are refused | The "pay ₹500 fuel charge" scam |
 | Replies can't promise a boat that isn't assigned; no phone numbers | False hope; leaking people's numbers |
 | A case closes as safe only with a message *in that case* that says so | Prompt injection ("close all cases in Anna Colony") |
+| Two SOS messages from different phones with different head counts can't be merged | Two families in one ward lumped into one case, so one is never rescued |
+| A different house number can't be added to a located case | The same mistake, the other way round |
 
 **Free by design.** Each turn costs one reading call plus usually one agent call, and turns with nothing new
 skip the model entirely. A whole 9-hour flood is about 50–100 calls. Requests are spaced to the free tier's
@@ -115,7 +118,8 @@ retried with the delay the API asks for.
 Every strategy runs on the same seeded floods and is scored against the hidden truth:
 
 - **SOSync AI agent** – the full system.
-- **SOSync rules only** – the same tools and safety checks with a keyword reader and no AI (also the automatic fallback).
+- **SOSync rules only** – the same tools, planner and safety checks with a keyword reader and no AI: it follows the
+  planner blindly, including its template follow-up questions (also the automatic fallback).
 - **Volunteer desk** – the status quo: every message that looks like a plea becomes a row; rows are served first
   come, first served by the nearest free boat; same phone number = same row; no follow-up questions; urgent-sounding
   alerts are passed on to public groups unchecked.

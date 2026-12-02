@@ -1,6 +1,6 @@
 import pytest
 
-from sosync import scenario
+from sosync import city, scenario
 from sosync.control import ActionError, ControlRoom
 from sosync.world import World
 
@@ -105,3 +105,47 @@ def test_the_planner_sends_the_nearest_free_crew_and_asks_about_vague_cases(room
     # following the suggestion is allowed by the safety checks
     assert "error" not in room.dispatch(**d["args"])
     assert room.cases[exact].status != "open"
+
+
+def _own_sos_pair(room):
+    """Two first-person SOS messages from different phones with different head counts."""
+    sos = [m for m in room.w.delivered if m.truth.get("kind") == "sos" and m.truth.get("role") == "self"]
+    for a in sos:
+        for b in sos:
+            ra, rb = room.reads[a.id], room.reads[b.id]
+            if a.phone != b.phone and ra.get("people") and rb.get("people") and ra["people"] != rb["people"] \
+                    and not ra.get("is_forward") and not rb.get("is_forward"):
+                return a, b
+    raise AssertionError("no pair in this flood")
+
+
+def test_two_families_cannot_be_merged_into_one_case(room):
+    from sosync import intake
+    for mid, m in room.messages.items():
+        room.reads[mid] = intake.rule_read(m)
+    a, b = _own_sos_pair(room)
+    cid = room.create_case([a.id], "W-OT", 3, [], "high", "x")["case_id"]
+    res = room.add_to_case(cid, [b.id])
+    assert res.get("blocked_by_safety_check") and "different families" in res["error"]
+    other = room.create_case([b.id], "W-OT", 3, [], "high", "x")["case_id"]
+    assert room.merge_cases(cid, other).get("blocked_by_safety_check")
+
+
+def test_an_answer_with_an_address_moves_the_case():
+    w = World(scenario.generate(1))
+    room = ControlRoom(w, strict=True, commander="human")
+    moved = 0
+    for _ in range(12):
+        msgs, radio = w.advance(20)
+        room.receive(msgs, radio)
+        for m in msgs:
+            if m.truth.get("kind") == "sos" and m.truth.get("role") == "self" and not m.reply_to and m.id not in room.msg_case:
+                ward = next(p for p in city.search(w.s.household(m.truth["household"]).ward) if p.precision == "area")
+                room.create_case([m.id], ward.id, 3, [], "high", "x")
+                room.ask_sender(m.id, "Please send your exact address or the nearest landmark.")
+        moved = sum(1 for c in room.cases.values() if any(e["text"].startswith(f"{c.id}: location set to") for e in room.events))
+        if moved >= 2:
+            break
+    assert moved >= 2
+    c = next(c for c in room.cases.values() if any(e["text"].startswith(f"{c.id}: location set to") for e in room.events))
+    assert c.place["precision"] in ("exact", "landmark") and c.dispatchable

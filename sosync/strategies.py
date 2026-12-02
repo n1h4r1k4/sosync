@@ -73,11 +73,10 @@ class Rules(Strategy):
                          "critical" if critical else "normal", read.get("english", "")[:120])
 
     def dispatch_free(self) -> None:
-        """Follow the dispatch planner blindly (dispatches and the helicopter; no conversations)."""
+        """Follow the dispatch planner blindly: dispatches, the helicopter and its template follow-up questions."""
         room = self.room
         for sug in room.suggestions():
-            if sug["tool"] in ("dispatch", "request_helicopter"):
-                getattr(room, sug["tool"])(**sug["args"])
+            getattr(room, sug["tool"])(**sug["args"])
 
 
 class Desk(Strategy):
