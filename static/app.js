@@ -2,6 +2,7 @@
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const CS = 20; // px per map cell
+const ppl = (n) => (n === 1 ? "1 person" : `${n} people`);
 
 const S = {
   city: null, config: null, mode: "live",           // live | replay
@@ -90,7 +91,7 @@ function drawMap(f) {
         <text x="${cx}" y="${cy + 48}" text-anchor="middle" font-size="10" fill="${col}">${c.id}</text>${sel}</g>`;
       continue;
     }
-    h += `<g class="case-pin${pulse}" data-case="${c.id}" data-mk="${cx},${cy}"><title>${c.id}: ${c.people} people. ${esc(c.summary)}</title>
+    h += `<g class="case-pin${pulse}" data-case="${c.id}" data-mk="${cx},${cy}"><title>${c.id}: ${ppl(c.people)}. ${esc(c.summary)}</title>
       <circle class="core" cx="${cx}" cy="${cy}" r="${r}" fill="${col}" fill-opacity="${c.status === "rescued" ? 0.35 : 0.85}" stroke="${col}"/>
       ${c.assigned.length ? `<circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="none" stroke="#60a5fa" stroke-width="2" stroke-dasharray="3 2"/>` : ""}
       <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="10" font-weight="700" fill="#0a101c">${c.status === "rescued" ? "✓" : c.people}</text>
@@ -118,7 +119,7 @@ function drawMap(f) {
       if (t.status === "home") continue;
       const x = (t.x + 0.5) * CS, y = (t.y + 0.5) * CS;
       const col = t.status === "trapped" ? (t.in_time ? "#ff6b81" : "#ff1744") : t.status === "rescued" ? "#22c55e" : "#94a3b8";
-      th += `<g data-mk="${x},${y}"><title>TRUTH ${t.id}: ${t.people} people ${t.vulnerable.join(", ")} · ${t.status}${t.deadline ? " · deadline " + t.deadline : ""}</title>
+      th += `<g data-mk="${x},${y}"><title>TRUTH ${t.id}: ${ppl(t.people)} ${t.vulnerable.join(", ")} · ${t.status}${t.deadline ? " · deadline " + t.deadline : ""}</title>
         <text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="800" fill="${col}">${t.status === "trapped" ? "✕" : "·"}</text></g>`;
     }
   }
@@ -152,7 +153,7 @@ function drawFeed(f) {
     S.seenMsgs.add(m.id);
     const chips = [
       r.kind ? `<span class="chip k-${r.kind}">${r.kind.replace("_", " ")}</span>` : "",
-      r.people ? `<span class="chip">${r.people} people</span>` : "",
+      r.people ? `<span class="chip">${ppl(r.people)}</span>` : "",
       ...(r.vulnerable || []).map((v) => `<span class="chip v">${v}</span>`),
       r.water ? `<span class="chip">water: ${r.water}</span>` : "",
       r.is_forward ? `<span class="chip">forward</span>` : "",
@@ -202,7 +203,7 @@ function drawCases(f) {
     return `${head}<div class="card ${c.status}${sel ? " sel" : ""}" data-case="${c.id}">
       <div class="top"><span class="id">${c.id}</span><span class="prio ${c.priority}">${c.priority}</span>
         <span class="status ${c.status}">${c.status === "assigned" ? "🚤 " + c.assigned.join(", ") : c.status === "closed" ? esc(c.closed_reason) : c.status === "rescued" ? `✓ ${c.rescued} rescued` : `waiting ${c.waiting_min} min`}</span></div>
-      <div class="sum">${c.people} people${c.vulnerable.length ? " · " + c.vulnerable.join(", ") : ""}${c.water ? " · water " + c.water : ""}</div>
+      <div class="sum">${ppl(c.people)}${c.vulnerable.length ? " · " + c.vulnerable.join(", ") : ""}${c.water ? " · water " + c.water : ""}</div>
       <div class="where">${c.place.precision === "area" ? "📍❓ " : "📍 "}${esc(c.place.label)}${c.searched_empty ? ` · crew found nobody ×${c.searched_empty}` : ""}</div>
       ${details}</div>`;
   }).join("") || `<p class="muted">No cases yet.</p>`;
@@ -279,7 +280,7 @@ async function drawResults(f) {
     const misses = S.mode === "replay" ? (S.replay.result || {}).misses : S.live.result && S.live.result.misses;
     if (f.finished && misses) {
       h += `<div class="group-h">Who was not reached in time, and why</div>` + (misses.length ? misses.map((m) =>
-        `<div class="log-row"><b>${m.people} people</b> in ${esc(m.ward)}${m.vulnerable.length ? " (" + esc(m.vulnerable.join(", ")) + ")" : ""}, deadline ${m.deadline}: ${esc(m.why)}</div>`).join("")
+        `<div class="log-row"><b>${ppl(m.people)}</b> in ${esc(m.ward)}${m.vulnerable.length ? " (" + esc(m.vulnerable.join(", ")) + ")" : ""}, deadline ${m.deadline}: ${esc(m.why)}</div>`).join("")
         : `<p class="note">Every critical household was reached in time.</p>`);
     }
   }

@@ -8,6 +8,10 @@ were rescued hours ago, fake "the dam has burst" alerts, and scammers selling "p
 all of it, turns it into rescue cases, works out where people actually are, and sends the right crews first,
 with a human approving the risky calls.
 
+**Live demo: https://sosync-dusky.vercel.app** (no install needed). The online demo runs SOSync without AI live,
+so it's free and anyone can try it; recorded runs of the AI agent are under **Replay ★**. To run the AI agent
+live, run SOSync on your computer with a free Gemini key (below).
+
 Built for **Homingo Hack Days, Edition 01 – Agents track**. Everything runs for free: the AI is the Gemini API
 free tier, and without any key SOSync still runs (no-AI mode) and replays recorded AI runs.
 
@@ -224,6 +228,7 @@ Settings are in `.env.example` (model names, requests per minute, daily cap, tur
 | `sosync/sim.py`, `metrics.py` | Runs, frames for replay, scoring against the truth |
 | `sosync/server.py`, `static/` | FastAPI server and the control-room UI (plain HTML/CSS/JS, SVG map) |
 | `evals/run_eval.py` | The evaluation |
+| `app.py`, `.vercelignore` | Hosting on Vercel: in hosted mode the browser keeps the run and the server rebuilds it on each request |
 | `demo_runs/` | Recorded AI runs anyone can replay |
 | `tests/` | Offline tests with a fake model |
 
