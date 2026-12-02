@@ -2,6 +2,7 @@
 import json
 import threading
 import time
+from collections import OrderedDict
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse
@@ -28,7 +29,8 @@ class Runner:
         self.pause_for_approvals = True
         self.delay = 1.0  # seconds between turns for no-AI strategies, so the map can be watched
         self.saved = ""
-        threading.Thread(target=self._loop, daemon=True).start()
+        if not config.SERVERLESS:
+            threading.Thread(target=self._loop, daemon=True).start()
 
     def new(self, seed: int, strategy: str, commander: str) -> None:
         with self.lock:
@@ -97,7 +99,9 @@ def get_config():
     return {"has_key": config.has_api_credentials(), "key_help": config.missing_key_message(),
             "provider": config.PROVIDER_LABEL, "model": config.AGENT_MODEL, "calls_today": llm.calls_today(),
             "daily_cap": config.DAILY_CALL_CAP, "tick": config.TICK_MINUTES, "sim_end": city.clock(scenario.SIM_END),
-            "strategies": [{"name": s.name, "label": s.label, "uses_ai": s.uses_ai} for s in STRATEGIES.values()]}
+            "serverless": config.SERVERLESS,
+            "strategies": [{"name": s.name, "label": s.label, "uses_ai": s.uses_ai} for s in STRATEGIES.values()
+                           if not (config.SERVERLESS and s.uses_ai)]}
 
 
 @app.get("/api/state")
@@ -210,3 +214,99 @@ def decide(approval_id: str, body: Decision):
         raise ActionError("No run.")
     with runner.lock:
         return runner.sim.room.decide(approval_id, body.approve, by="you (commander)")
+
+
+# --- hosted (serverless) mode ----------------------------------------------------------------------
+# The browser keeps the run as a small log: flood, strategy, commander, how many turns, and what the user did
+# after which turn (approvals, typed messages). The no-AI strategies are deterministic, so the server rebuilds
+# exactly the same state from that log. A warm instance keeps recent runs to step on from instead of rebuilding.
+
+class SessionAction(BaseModel):
+    at: int
+    kind: str           # decide | inject
+    approval_id: str = ""
+    approve: bool = False
+    text: str = ""
+
+
+class Session(BaseModel):
+    nonce: str
+    seed: int = 1
+    strategy: str = "rules"
+    commander: str = "human"
+    turns: int = 0
+    actions: list[SessionAction] = []
+    since_message: int = 0
+    since_event: int = 0
+    since_trace: int = 0
+
+
+class _Built:
+    def __init__(self, sim: Simulation):
+        self.sim, self.applied = sim, set()
+
+
+_cache: "OrderedDict[str, _Built]" = OrderedDict()
+_cache_lock = threading.Lock()
+
+
+def _apply(b: _Built, actions: list[SessionAction]) -> None:
+    sim = b.sim
+    done = False
+    for i, a in enumerate(actions):
+        if a.at != sim.turn or i in b.applied:
+            continue
+        b.applied.add(i)
+        done = True
+        try:
+            if a.kind == "decide":
+                sim.room.decide(a.approval_id, a.approve, by="you (commander)")
+            elif a.kind == "inject" and 3 <= len(a.text.strip()) <= 500 and not sim.finished:
+                sim.world.inject(a.text.strip())
+        except ActionError:
+            pass  # e.g. an approval already decided: ignore, as the live server would refuse it
+    if done:
+        sim.frames[-1] = sim.frame()
+
+
+@app.post("/api/session")
+def session(body: Session):
+    if body.strategy not in STRATEGIES or STRATEGIES[body.strategy].uses_ai:
+        raise ActionError("The online demo runs the no-AI strategies live; AI runs can be watched under Replay.")
+    if not 1 <= body.seed <= 999 or len(body.actions) > 300 or len(body.nonce) > 40:
+        raise ActionError("Invalid run.")
+    commander = "auto" if body.commander == "auto" else "human"
+    key = json.dumps([body.nonce, body.seed, body.strategy, commander])
+    actions = sorted(body.actions, key=lambda a: a.at)
+    with _cache_lock:
+        b = _cache.pop(key, None)
+        # reuse a warm run only if it hasn't gone past the requested turn and saw the same actions so far
+        if b is not None and (b.sim.turn > body.turns or any(
+                i not in b.applied for i, a in enumerate(actions) if a.at < b.sim.turn)
+                or len(b.applied) > len(actions)):
+            b = None
+        if b is None:
+            b = _Built(Simulation(body.seed, body.strategy, commander))
+            b.sim.run_id = key
+        sim = b.sim
+        target = max(0, min(body.turns, sim.total_turns))
+        _apply(b, actions)
+        while sim.turn < target and not sim.finished:
+            sim.step()
+            _apply(b, actions)
+        _cache[key] = b
+        while len(_cache) > 6:
+            _cache.popitem(last=False)
+        room = sim.room
+        msgs = list(room.messages.values())
+        return {
+            "playing": False, "busy": False, "error": "", "saved": "", "calls_today": 0, "has_key": False,
+            "run": {"id": f"{body.nonce}-{body.seed}-{body.strategy}-{commander}", "seed": sim.seed,
+                    "strategy": sim.strategy_name, "strategy_label": STRATEGIES[sim.strategy_name].label,
+                    "commander": commander},
+            "frame": sim.frames[-1],
+            "messages": msgs[body.since_message:], "message_total": len(msgs),
+            "events": room.events[body.since_event:], "event_total": len(room.events),
+            "trace": room.trace[body.since_trace:], "trace_total": len(room.trace),
+            "result": sim.result() if sim.finished else None,
+        }

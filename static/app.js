@@ -324,19 +324,51 @@ function render() {
   const note = f && f.mode_note;
   if (S.mode === "live") {
     const err = S.live.error;
-    banner(err ? `Error: ${err}` : note || (S.config && !S.config.has_key ? "No AI key found. " + S.config.key_help : ""), !!err);
+    const nokey = hosted() ? (S.sess ? "" : "Online demo: live runs use SOSync without AI (free, no key). Recorded runs of the AI agent are under Replay ★. To run the AI live, run SOSync on your computer with a free Gemini key (see GitHub).")
+      : S.config && !S.config.has_key ? "No AI key found. " + S.config.key_help : "";
+    banner(err ? `Error: ${err}` : note || nokey, !!err);
   } else banner(note ? `Replay · ${note}` : "");
 }
 
 // ---------------------------------------------------------------- live polling
+// Hosted (serverless) mode: the browser keeps the run as a small log and the server rebuilds it on each request.
+function hosted() { return S.config && S.config.serverless; }
+async function sessionState() {
+  const x = S.sess, f = S.frame;
+  const human = x.commander === "human";
+  const pending = f && f.approvals.some((a) => a.status === "pending");
+  if (x.playing && !x.inflight && f && !f.finished && !(human && pending) && Date.now() - (x.lastStep || 0) > 900) {
+    x.turns = Math.min(f.total_turns, (f.turn || 0) + 1); x.lastStep = Date.now(); x.dirty = true;
+  }
+  if (!x.dirty || x.inflight) return null;
+  x.dirty = false; x.inflight = true;
+  try {
+    const d = await api("/api/session", { nonce: x.nonce, seed: x.seed, strategy: x.strategy, commander: x.commander, turns: x.turns,
+      actions: x.actions, since_message: S.live.messages.length, since_event: S.live.events.length, since_trace: S.live.trace.length });
+    if (d.frame.finished) x.playing = false;
+    d.playing = x.playing;
+    return d;
+  } finally { x.inflight = false; }
+}
+function sessionAct(change) { if (!S.sess) throw new Error("Start a run first."); change(S.sess); S.sess.dirty = true; return poll(); }
+
 async function poll() {
   if (S.mode !== "live") return;
   try {
-    const d = await api(`/api/state?since_message=${S.live.messages.length}&since_event=${S.live.events.length}&since_trace=${S.live.trace.length}`);
+    let d;
+    if (hosted()) {
+      if (!S.sess) { render(); return; }
+      d = await sessionState();
+      if (!d) return;
+    } else d = await api(`/api/state?since_message=${S.live.messages.length}&since_event=${S.live.events.length}&since_trace=${S.live.trace.length}`);
     S.live.playing = d.playing; S.live.busy = d.busy; S.live.error = d.error; S.live.run = d.run; S.live.result = d.result;
     if (S.config) S.config.calls_today = d.calls_today;
     if (d.run) {
-      if (S.live.runId !== d.run.id) { S.live = { ...S.live, runId: d.run.id, messages: [], events: [], trace: [] }; S.seenMsgs.clear(); return poll(); }
+      if (S.live.runId !== d.run.id) {
+        const fresh = hosted() && S.live.messages.length === 0;  // hosted: this response already starts from zero
+        S.live = { ...S.live, runId: d.run.id, messages: [], events: [], trace: [] }; S.seenMsgs.clear();
+        if (!fresh) return poll();
+      }
       S.live.messages.push(...d.messages); S.live.events.push(...d.events); S.live.trace.push(...d.trace);
       S.frame = d.frame; S.messages = S.live.messages; S.events = S.live.events; S.trace = S.live.trace;
       if (d.saved && S.live.savedShown !== d.saved) { S.live.savedShown = d.saved; loadReplayList(); }
@@ -502,7 +534,10 @@ function bind() {
     const ap = e.target.closest("[data-ap]");
     if (ap) {
       e.stopPropagation();
-      try { await api(`/api/approvals/${ap.dataset.ap}`, { approve: ap.dataset.ok === "1" }); poll(); } catch (err) { banner(err.message, true); }
+      try {
+        if (hosted()) await sessionAct((x) => x.actions.push({ at: x.turns, kind: "decide", approval_id: ap.dataset.ap, approve: ap.dataset.ok === "1" }));
+        else { await api(`/api/approvals/${ap.dataset.ap}`, { approve: ap.dataset.ok === "1" }); poll(); }
+      } catch (err) { banner(err.message, true); }
       return;
     }
     const c = e.target.closest("[data-case]");
@@ -517,18 +552,38 @@ function bind() {
   $("#inject").addEventListener("submit", async (e) => {
     e.preventDefault();
     const t = $("#inject-text").value.trim(); if (!t) return;
-    try { const r = await api("/api/inject", { text: t }); $("#inject-text").value = ""; banner(`Sent as ${r.id}. ${r.note}`); }
-    catch (err) { banner(err.message, true); }
+    try {
+      if (hosted()) {
+        if (t.length < 3 || t.length > 500) throw new Error("Write a message between 3 and 500 characters.");
+        if (!S.frame || S.frame.finished) throw new Error("Start a run first.");
+        await sessionAct((x) => x.actions.push({ at: x.turns, kind: "inject", text: t }));
+        $("#inject-text").value = ""; banner("Sent. It arrives at the control room with the next turn.");
+      } else { const r = await api("/api/inject", { text: t }); $("#inject-text").value = ""; banner(`Sent as ${r.id}. ${r.note}`); }
+    } catch (err) { banner(err.message, true); }
   });
   $("#god").addEventListener("change", () => { document.body.classList.toggle("god", $("#god").checked); render(); });
   $("#btn-new").addEventListener("click", async () => {
     try {
-      await api("/api/run", { seed: +$("#seed").value, strategy: $("#strategy").value, commander: $("#commander").value });
+      if (hosted()) {
+        S.sess = { nonce: Math.random().toString(36).slice(2, 12), seed: +$("#seed").value, strategy: $("#strategy").value,
+                   commander: $("#commander").value, turns: 0, actions: [], playing: false, dirty: true };
+        S.live = { ...S.live, runId: null, messages: [], events: [], trace: [] }; S.seenMsgs.clear();
+      } else await api("/api/run", { seed: +$("#seed").value, strategy: $("#strategy").value, commander: $("#commander").value });
       S.selCase = null; S.lastLevel = null; poll();
     } catch (err) { banner(err.message, true); }
   });
-  $("#btn-play").addEventListener("click", async () => { try { await api("/api/play", { playing: !S.live.playing }); poll(); } catch (err) { banner(err.message, true); } });
-  $("#btn-step").addEventListener("click", async () => { try { await api("/api/step", {}); setTimeout(poll, 300); } catch (err) { banner(err.message, true); } });
+  $("#btn-play").addEventListener("click", async () => {
+    try {
+      if (hosted()) await sessionAct((x) => { x.playing = !x.playing; x.lastStep = 0; });
+      else { await api("/api/play", { playing: !S.live.playing }); poll(); }
+    } catch (err) { banner(err.message, true); }
+  });
+  $("#btn-step").addEventListener("click", async () => {
+    try {
+      if (hosted()) await sessionAct((x) => { x.turns = Math.min(S.frame.total_turns, S.frame.turn + 1); });
+      else { await api("/api/step", {}); setTimeout(poll, 300); }
+    } catch (err) { banner(err.message, true); }
+  });
   $("#replays").addEventListener("change", (e) => startReplay(e.target.value).catch((err) => banner(err.message, true)));
   $("#rp-range").addEventListener("input", (e) => { stopReplayTimer(); showFrame(+e.target.value); });
   $("#rp-play").addEventListener("click", () => {

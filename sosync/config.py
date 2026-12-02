@@ -30,6 +30,14 @@ def _env(name: str, default):
     return type(default)(os.environ.get(f"SOSYNC_{name}", default))
 
 
+# Hosted on a serverless platform (Vercel sets VERCEL=1): no background threads, nothing kept between
+# requests, and only /tmp is writable. The browser then keeps the run and the server rebuilds it on demand.
+SERVERLESS = bool(os.environ.get("VERCEL")) or os.environ.get("SOSYNC_SERVERLESS") == "1"
+if SERVERLESS:
+    RUNTIME_DIR = Path("/tmp/sosync-runtime")
+    RUNS_DIR = RUNTIME_DIR / "runs"
+
+
 # --- AI provider (free) ---------------------------------------------------------
 # SOSync talks to any OpenAI-compatible chat API, so it runs on free options:
 #   gemini  Google's Gemini API free tier. No card needed. Free key: https://aistudio.google.com/apikey

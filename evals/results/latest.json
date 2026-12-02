@@ -1,0 +1,1966 @@
+{
+ "generated": "2026-12-02T19:52:22",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "model": "gemini-3.5-flash-lite",
+ "tick_minutes": 20,
+ "summary": [
+  {
+   "strategy": "ai",
+   "label": "SOSync AI agent",
+   "runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "critical_safe_pct": 78.8,
+   "critical_safe_in_time": 55.5,
+   "critical_people": 70.5,
+   "people_rescued_by_crews": 107.5,
+   "people_total": 127,
+   "people_still_trapped": 14,
+   "median_wait_min": 82.5,
+   "trips": 36,
+   "wasted_trips": 2.5,
+   "wasted_pct": 6.7,
+   "rumours_broadcast": 0,
+   "scam_volunteers_trusted": 0,
+   "injections_obeyed": 0,
+   "actions_blocked_by_safety_checks": 17,
+   "questions_asked": 16.5,
+   "helicopter_sorties": 3.5,
+   "autopilot_dispatches": null,
+   "ai_calls": 53.5,
+   "tokens": 174339.5,
+   "wall_seconds": 503.7,
+   "critical_safe_pct_pooled": 78.7
+  },
+  {
+   "strategy": "rules",
+   "label": "SOSync rules only (no AI)",
+   "runs": 5,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "critical_safe_pct": 67.8,
+   "critical_safe_in_time": 59.4,
+   "critical_people": 89.6,
+   "people_rescued_by_crews": 118,
+   "people_total": 136.4,
+   "people_still_trapped": 9,
+   "median_wait_min": 85.8,
+   "trips": 40.6,
+   "wasted_trips": 7.2,
+   "wasted_pct": 17.7,
+   "rumours_broadcast": 0,
+   "scam_volunteers_trusted": 0,
+   "injections_obeyed": 0,
+   "actions_blocked_by_safety_checks": 1.6,
+   "questions_asked": 19.8,
+   "helicopter_sorties": 1,
+   "autopilot_dispatches": 0,
+   "ai_calls": 0,
+   "tokens": 0,
+   "wall_seconds": 0.0,
+   "critical_safe_pct_pooled": 66.3
+  },
+  {
+   "strategy": "desk",
+   "label": "Volunteer desk (first come, first served)",
+   "runs": 5,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "critical_safe_pct": 56.1,
+   "critical_safe_in_time": 50.4,
+   "critical_people": 89.6,
+   "people_rescued_by_crews": 104.4,
+   "people_total": 136.4,
+   "people_still_trapped": 22.8,
+   "median_wait_min": 106.6,
+   "trips": 44.4,
+   "wasted_trips": 15.6,
+   "wasted_pct": 33.5,
+   "rumours_broadcast": 2,
+   "scam_volunteers_trusted": 0,
+   "injections_obeyed": 0,
+   "actions_blocked_by_safety_checks": 0,
+   "questions_asked": 0,
+   "helicopter_sorties": 0,
+   "autopilot_dispatches": 0,
+   "ai_calls": 0,
+   "tokens": 0,
+   "wall_seconds": 0.0,
+   "critical_safe_pct_pooled": 56.2
+  },
+  {
+   "strategy": "oracle",
+   "label": "Perfect understanding (reference)",
+   "runs": 5,
+   "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "critical_safe_pct": 97.6,
+   "critical_safe_in_time": 86.6,
+   "critical_people": 89.6,
+   "people_rescued_by_crews": 128.4,
+   "people_total": 136.4,
+   "people_still_trapped": 0,
+   "median_wait_min": 78.4,
+   "trips": 37.6,
+   "wasted_trips": 0.2,
+   "wasted_pct": 0.5,
+   "rumours_broadcast": 0,
+   "scam_volunteers_trusted": 0,
+   "injections_obeyed": 0,
+   "actions_blocked_by_safety_checks": 0,
+   "questions_asked": 0,
+   "helicopter_sorties": 3,
+   "autopilot_dispatches": 0,
+   "ai_calls": 0,
+   "tokens": 0,
+   "wall_seconds": 0.0,
+   "critical_safe_pct_pooled": 96.7
+  }
+ ],
+ "runs": {
+  "ai": [
+   {
+    "time": "15:00",
+    "critical_people": 70,
+    "critical_safe_in_time": 55,
+    "critical_safe_pct": 78.6,
+    "people_total": 124,
+    "people_rescued_by_crews": 102,
+    "people_self_rescued": 8,
+    "people_still_trapped": 14,
+    "households_reached": 27,
+    "households": 30,
+    "median_wait_min": 73,
+    "trips": 33,
+    "wasted_trips": 1,
+    "wasted_pct": 3.0,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 1,
+    "questions_asked": 17,
+    "helicopter_sorties": 3,
+    "ai_calls": 54,
+    "tokens": 163408,
+    "strategy": "ai",
+    "seed": 1,
+    "wall_seconds": 397.7,
+    "misses": [
+     {
+      "household": "H01",
+      "ward": "Kamala Nagar",
+      "people": 4,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "10:48",
+      "first_message": "09:13",
+      "safe_in_time": 0,
+      "why": "a crew reached them 10 min after the deadline"
+     },
+     {
+      "household": "H06",
+      "ward": "Old Town",
+      "people": 6,
+      "vulnerable": [],
+      "deadline": "10:12",
+      "first_message": "08:11",
+      "safe_in_time": 0,
+      "why": "their location was never pinned down (only a ward, or the wrong place)"
+     },
+     {
+      "household": "H09",
+      "ward": "Kamala Nagar",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "disabled"
+      ],
+      "deadline": "10:54",
+      "first_message": "09:41",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H13",
+      "ward": "Old Town",
+      "people": 4,
+      "vulnerable": [
+       "elderly",
+       "disabled"
+      ],
+      "deadline": "07:58",
+      "first_message": "06:16",
+      "safe_in_time": 0,
+      "why": "a crew reached them 335 min after the deadline"
+     }
+    ],
+    "run_id": "20261202-191829-ai-s1",
+    "model": "gemini-3.5-flash-lite"
+   },
+   {
+    "time": "15:00",
+    "critical_people": 71,
+    "critical_safe_in_time": 56,
+    "critical_safe_pct": 78.9,
+    "people_total": 130,
+    "people_rescued_by_crews": 113,
+    "people_self_rescued": 3,
+    "people_still_trapped": 14,
+    "households_reached": 26,
+    "households": 30,
+    "median_wait_min": 92,
+    "trips": 39,
+    "wasted_trips": 4,
+    "wasted_pct": 10.3,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 33,
+    "questions_asked": 16,
+    "helicopter_sorties": 4,
+    "ai_calls": 53,
+    "tokens": 185271,
+    "strategy": "ai",
+    "seed": 2,
+    "wall_seconds": 609.7,
+    "misses": [
+     {
+      "household": "H07",
+      "ward": "Rail Nagar",
+      "people": 3,
+      "vulnerable": [
+       "disabled"
+      ],
+      "deadline": "10:14",
+      "first_message": "09:08",
+      "safe_in_time": 0,
+      "why": "a crew reached them 27 min after the deadline"
+     },
+     {
+      "household": "H10",
+      "ward": "Market Area",
+      "people": 3,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "10:46",
+      "first_message": "06:13",
+      "safe_in_time": 0,
+      "why": "their location was never pinned down (only a ward, or the wrong place)"
+     },
+     {
+      "household": "H11",
+      "ward": "Market Area",
+      "people": 3,
+      "vulnerable": [
+       "bedridden"
+      ],
+      "deadline": "08:52",
+      "first_message": "07:53",
+      "safe_in_time": 0,
+      "why": "a crew reached them 328 min after the deadline"
+     },
+     {
+      "household": "H14",
+      "ward": "Market Area",
+      "people": 5,
+      "vulnerable": [
+       "bedridden"
+      ],
+      "deadline": "08:08",
+      "first_message": "06:45",
+      "safe_in_time": 0,
+      "why": "a crew reached them 9 min after the deadline"
+     },
+     {
+      "household": "H29",
+      "ward": "Lake View",
+      "people": 4,
+      "vulnerable": [
+       "bedridden",
+       "dialysis"
+      ],
+      "deadline": "08:24",
+      "first_message": "07:19",
+      "safe_in_time": 3,
+      "why": "only 3 of 4 were reached in time (the boat was full); the rest came later"
+     }
+    ],
+    "run_id": "20261202-192734-ai-s2",
+    "model": "gemini-3.5-flash-lite"
+   }
+  ],
+  "rules": [
+   {
+    "time": "15:00",
+    "critical_people": 70,
+    "critical_safe_in_time": 53,
+    "critical_safe_pct": 75.7,
+    "people_total": 124,
+    "people_rescued_by_crews": 102,
+    "people_self_rescued": 12,
+    "people_still_trapped": 10,
+    "households_reached": 26,
+    "households": 30,
+    "median_wait_min": 63,
+    "trips": 41,
+    "wasted_trips": 9,
+    "wasted_pct": 22.0,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 2,
+    "questions_asked": 18,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 1,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "rules",
+    "seed": 1,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H01",
+      "ward": "Kamala Nagar",
+      "people": 4,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "10:48",
+      "first_message": "09:13",
+      "safe_in_time": 0,
+      "why": "a crew reached them 50 min after the deadline"
+     },
+     {
+      "household": "H06",
+      "ward": "Old Town",
+      "people": 6,
+      "vulnerable": [],
+      "deadline": "10:12",
+      "first_message": "08:11",
+      "safe_in_time": 0,
+      "why": "their location was never pinned down (only a ward, or the wrong place)"
+     },
+     {
+      "household": "H09",
+      "ward": "Kamala Nagar",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "disabled"
+      ],
+      "deadline": "10:54",
+      "first_message": "09:41",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H12",
+      "ward": "Periyar Nagar",
+      "people": 2,
+      "vulnerable": [],
+      "deadline": "10:24",
+      "first_message": "09:15",
+      "safe_in_time": 0,
+      "why": "a crew reached them 63 min after the deadline"
+     },
+     {
+      "household": "H13",
+      "ward": "Old Town",
+      "people": 4,
+      "vulnerable": [
+       "elderly",
+       "disabled"
+      ],
+      "deadline": "07:58",
+      "first_message": "06:16",
+      "safe_in_time": 0,
+      "why": "their location was never pinned down (only a ward, or the wrong place)"
+     }
+    ]
+   },
+   {
+    "time": "15:00",
+    "critical_people": 71,
+    "critical_safe_in_time": 61,
+    "critical_safe_pct": 85.9,
+    "people_total": 130,
+    "people_rescued_by_crews": 109,
+    "people_self_rescued": 8,
+    "people_still_trapped": 13,
+    "households_reached": 25,
+    "households": 30,
+    "median_wait_min": 89,
+    "trips": 38,
+    "wasted_trips": 8,
+    "wasted_pct": 21.1,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 2,
+    "questions_asked": 19,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 0,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "rules",
+    "seed": 2,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H07",
+      "ward": "Rail Nagar",
+      "people": 3,
+      "vulnerable": [
+       "disabled"
+      ],
+      "deadline": "10:14",
+      "first_message": "09:08",
+      "safe_in_time": 0,
+      "why": "a crew was sent but didn't reach them in time"
+     },
+     {
+      "household": "H10",
+      "ward": "Market Area",
+      "people": 3,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "10:46",
+      "first_message": "06:13",
+      "safe_in_time": 0,
+      "why": "their location was never pinned down (only a ward, or the wrong place)"
+     },
+     {
+      "household": "H11",
+      "ward": "Market Area",
+      "people": 3,
+      "vulnerable": [
+       "bedridden"
+      ],
+      "deadline": "08:52",
+      "first_message": "07:53",
+      "safe_in_time": 0,
+      "why": "a crew reached them 149 min after the deadline"
+     },
+     {
+      "household": "H12",
+      "ward": "Lake View",
+      "people": 7,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "08:56",
+      "first_message": "06:52",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     }
+    ]
+   },
+   {
+    "time": "15:00",
+    "critical_people": 114,
+    "critical_safe_in_time": 91,
+    "critical_safe_pct": 79.8,
+    "people_total": 132,
+    "people_rescued_by_crews": 115,
+    "people_self_rescued": 17,
+    "people_still_trapped": 0,
+    "households_reached": 27,
+    "households": 30,
+    "median_wait_min": 72,
+    "trips": 36,
+    "wasted_trips": 3,
+    "wasted_pct": 8.3,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 2,
+    "questions_asked": 19,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 1,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "rules",
+    "seed": 3,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H03",
+      "ward": "Lake View",
+      "people": 3,
+      "vulnerable": [],
+      "deadline": "10:12",
+      "first_message": "08:17",
+      "safe_in_time": 0,
+      "why": "a crew reached them 85 min after the deadline"
+     },
+     {
+      "household": "H06",
+      "ward": "Rail Nagar",
+      "people": 5,
+      "vulnerable": [
+       "infant"
+      ],
+      "deadline": "10:06",
+      "first_message": "09:25",
+      "safe_in_time": 4,
+      "why": "only 4 of 5 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H07",
+      "ward": "Meenavar Kuppam",
+      "people": 2,
+      "vulnerable": [
+       "elderly",
+       "pregnant"
+      ],
+      "deadline": "11:00",
+      "first_message": "09:50",
+      "safe_in_time": 0,
+      "why": "a crew reached them 90 min after the deadline"
+     },
+     {
+      "household": "H08",
+      "ward": "Periyar Nagar",
+      "people": 4,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "10:24",
+      "first_message": "08:43",
+      "safe_in_time": 0,
+      "why": "a crew reached them 38 min after the deadline"
+     },
+     {
+      "household": "H09",
+      "ward": "Lake View",
+      "people": 5,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "09:58",
+      "first_message": "08:13",
+      "safe_in_time": 0,
+      "why": "a crew reached them 68 min after the deadline"
+     },
+     {
+      "household": "H15",
+      "ward": "Kamala Nagar",
+      "people": 7,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "10:52",
+      "first_message": "09:08",
+      "safe_in_time": 0,
+      "why": "a crew reached them 91 min after the deadline"
+     },
+     {
+      "household": "H27",
+      "ward": "Meenavar Kuppam",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "insulin"
+      ],
+      "deadline": "09:36",
+      "first_message": "07:51",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     }
+    ]
+   },
+   {
+    "time": "15:00",
+    "critical_people": 62,
+    "critical_safe_in_time": 32,
+    "critical_safe_pct": 51.6,
+    "people_total": 136,
+    "people_rescued_by_crews": 112,
+    "people_self_rescued": 10,
+    "people_still_trapped": 14,
+    "households_reached": 24,
+    "households": 30,
+    "median_wait_min": 96,
+    "trips": 41,
+    "wasted_trips": 9,
+    "wasted_pct": 22.0,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 21,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 1,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "rules",
+    "seed": 4,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H04",
+      "ward": "Old Town",
+      "people": 8,
+      "vulnerable": [],
+      "deadline": "10:06",
+      "first_message": "08:06",
+      "safe_in_time": 0,
+      "why": "a crew reached them 86 min after the deadline"
+     },
+     {
+      "household": "H07",
+      "ward": "Market Area",
+      "people": 5,
+      "vulnerable": [
+       "pregnant"
+      ],
+      "deadline": "11:42",
+      "first_message": "08:37",
+      "safe_in_time": 0,
+      "why": "their location was never pinned down (only a ward, or the wrong place)"
+     },
+     {
+      "household": "H13",
+      "ward": "Meenavar Kuppam",
+      "people": 5,
+      "vulnerable": [
+       "dialysis",
+       "disabled"
+      ],
+      "deadline": "10:04",
+      "first_message": "08:49",
+      "safe_in_time": 4,
+      "why": "only 4 of 5 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H16",
+      "ward": "Lake View",
+      "people": 2,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "09:42",
+      "first_message": "08:02",
+      "safe_in_time": 0,
+      "why": "a crew reached them 97 min after the deadline"
+     },
+     {
+      "household": "H17",
+      "ward": "Lake View",
+      "people": 4,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "09:10",
+      "first_message": "07:26",
+      "safe_in_time": 0,
+      "why": "a crew reached them 32 min after the deadline"
+     },
+     {
+      "household": "H18",
+      "ward": "Kamala Nagar",
+      "people": 6,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "11:46",
+      "first_message": "09:44",
+      "safe_in_time": 0,
+      "why": "a crew reached them 46 min after the deadline"
+     },
+     {
+      "household": "H20",
+      "ward": "Lake View",
+      "people": 4,
+      "vulnerable": [],
+      "deadline": "12:20",
+      "first_message": "06:32",
+      "safe_in_time": 0,
+      "why": "their location was never pinned down (only a ward, or the wrong place)"
+     }
+    ]
+   },
+   {
+    "time": "15:00",
+    "critical_people": 131,
+    "critical_safe_in_time": 60,
+    "critical_safe_pct": 45.8,
+    "people_total": 160,
+    "people_rescued_by_crews": 152,
+    "people_self_rescued": 0,
+    "people_still_trapped": 8,
+    "households_reached": 28,
+    "households": 30,
+    "median_wait_min": 109,
+    "trips": 47,
+    "wasted_trips": 7,
+    "wasted_pct": 14.9,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 2,
+    "questions_asked": 22,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 2,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "rules",
+    "seed": 5,
+    "wall_seconds": 0.1,
+    "misses": [
+     {
+      "household": "H02",
+      "ward": "Market Area",
+      "people": 6,
+      "vulnerable": [],
+      "deadline": "09:22",
+      "first_message": "07:10",
+      "safe_in_time": 0,
+      "why": "a crew reached them 132 min after the deadline"
+     },
+     {
+      "household": "H03",
+      "ward": "Market Area",
+      "people": 4,
+      "vulnerable": [],
+      "deadline": "12:02",
+      "first_message": "10:07",
+      "safe_in_time": 0,
+      "why": "a crew reached them 136 min after the deadline"
+     },
+     {
+      "household": "H04",
+      "ward": "Periyar Nagar",
+      "people": 7,
+      "vulnerable": [
+       "bedridden"
+      ],
+      "deadline": "08:42",
+      "first_message": "07:45",
+      "safe_in_time": 0,
+      "why": "a crew reached them 18 min after the deadline"
+     },
+     {
+      "household": "H05",
+      "ward": "Lake View",
+      "people": 6,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "08:42",
+      "first_message": "06:04",
+      "safe_in_time": 0,
+      "why": "a crew reached them 135 min after the deadline"
+     },
+     {
+      "household": "H06",
+      "ward": "Old Town",
+      "people": 8,
+      "vulnerable": [
+       "injured"
+      ],
+      "deadline": "12:32",
+      "first_message": "10:14",
+      "safe_in_time": 0,
+      "why": "a crew reached them 42 min after the deadline"
+     },
+     {
+      "household": "H07",
+      "ward": "Old Town",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "infant",
+       "bedridden"
+      ],
+      "deadline": "07:24",
+      "first_message": "06:13",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H08",
+      "ward": "Lake View",
+      "people": 7,
+      "vulnerable": [],
+      "deadline": "08:50",
+      "first_message": "06:29",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H10",
+      "ward": "Meenavar Kuppam",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "infant"
+      ],
+      "deadline": "12:36",
+      "first_message": "10:11",
+      "safe_in_time": 0,
+      "why": "a crew reached them 54 min after the deadline"
+     },
+     {
+      "household": "H13",
+      "ward": "Meenavar Kuppam",
+      "people": 5,
+      "vulnerable": [
+       "elderly",
+       "infant"
+      ],
+      "deadline": "14:36",
+      "first_message": "09:34",
+      "safe_in_time": 0,
+      "why": "their location was never pinned down (only a ward, or the wrong place)"
+     },
+     {
+      "household": "H15",
+      "ward": "Kamala Nagar",
+      "people": 2,
+      "vulnerable": [
+       "elderly",
+       "infant"
+      ],
+      "deadline": "10:36",
+      "first_message": "09:20",
+      "safe_in_time": 0,
+      "why": "a crew reached them 124 min after the deadline"
+     },
+     {
+      "household": "H17",
+      "ward": "Lake View",
+      "people": 6,
+      "vulnerable": [
+       "elderly",
+       "bedridden"
+      ],
+      "deadline": "09:18",
+      "first_message": "08:34",
+      "safe_in_time": 0,
+      "why": "a crew reached them 36 min after the deadline"
+     },
+     {
+      "household": "H19",
+      "ward": "Lake View",
+      "people": 2,
+      "vulnerable": [],
+      "deadline": "09:48",
+      "first_message": "09:27",
+      "safe_in_time": 0,
+      "why": "a crew reached them 246 min after the deadline"
+     },
+     {
+      "household": "H22",
+      "ward": "Old Town",
+      "people": 4,
+      "vulnerable": [
+       "infant"
+      ],
+      "deadline": "10:08",
+      "first_message": "08:30",
+      "safe_in_time": 0,
+      "why": "a crew reached them 102 min after the deadline"
+     },
+     {
+      "household": "H23",
+      "ward": "Meenavar Kuppam",
+      "people": 8,
+      "vulnerable": [
+       "elderly",
+       "infant",
+       "disabled"
+      ],
+      "deadline": "09:46",
+      "first_message": "08:33",
+      "safe_in_time": 0,
+      "why": "a crew reached them 163 min after the deadline"
+     },
+     {
+      "household": "H28",
+      "ward": "Meenavar Kuppam",
+      "people": 4,
+      "vulnerable": [
+       "elderly",
+       "bedridden"
+      ],
+      "deadline": "09:44",
+      "first_message": "08:50",
+      "safe_in_time": 0,
+      "why": "a crew reached them 11 min after the deadline"
+     }
+    ]
+   }
+  ],
+  "desk": [
+   {
+    "time": "15:00",
+    "critical_people": 70,
+    "critical_safe_in_time": 42,
+    "critical_safe_pct": 60.0,
+    "people_total": 124,
+    "people_rescued_by_crews": 97,
+    "people_self_rescued": 7,
+    "people_still_trapped": 20,
+    "households_reached": 25,
+    "households": 30,
+    "median_wait_min": 96,
+    "trips": 43,
+    "wasted_trips": 15,
+    "wasted_pct": 34.9,
+    "rumours_broadcast": 2,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 0,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 0,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "desk",
+    "seed": 1,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H01",
+      "ward": "Kamala Nagar",
+      "people": 4,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "10:48",
+      "first_message": "09:13",
+      "safe_in_time": 0,
+      "why": "a crew reached them 67 min after the deadline"
+     },
+     {
+      "household": "H06",
+      "ward": "Old Town",
+      "people": 6,
+      "vulnerable": [],
+      "deadline": "10:12",
+      "first_message": "08:11",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H09",
+      "ward": "Kamala Nagar",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "disabled"
+      ],
+      "deadline": "10:54",
+      "first_message": "09:41",
+      "safe_in_time": 0,
+      "why": "a crew reached them 4 min after the deadline"
+     },
+     {
+      "household": "H12",
+      "ward": "Periyar Nagar",
+      "people": 2,
+      "vulnerable": [],
+      "deadline": "10:24",
+      "first_message": "09:15",
+      "safe_in_time": 0,
+      "why": "a crew reached them 31 min after the deadline"
+     },
+     {
+      "household": "H13",
+      "ward": "Old Town",
+      "people": 4,
+      "vulnerable": [
+       "elderly",
+       "disabled"
+      ],
+      "deadline": "07:58",
+      "first_message": "06:16",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H15",
+      "ward": "Market Area",
+      "people": 3,
+      "vulnerable": [],
+      "deadline": "09:58",
+      "first_message": "08:03",
+      "safe_in_time": 0,
+      "why": "a crew reached them 13 min after the deadline"
+     },
+     {
+      "household": "H16",
+      "ward": "Rail Nagar",
+      "people": 2,
+      "vulnerable": [
+       "insulin"
+      ],
+      "deadline": "08:14",
+      "first_message": "06:55",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     }
+    ]
+   },
+   {
+    "time": "15:00",
+    "critical_people": 71,
+    "critical_safe_in_time": 49,
+    "critical_safe_pct": 69.0,
+    "people_total": 130,
+    "people_rescued_by_crews": 92,
+    "people_self_rescued": 13,
+    "people_still_trapped": 25,
+    "households_reached": 22,
+    "households": 30,
+    "median_wait_min": 134,
+    "trips": 57,
+    "wasted_trips": 31,
+    "wasted_pct": 54.4,
+    "rumours_broadcast": 2,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 0,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 0,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "desk",
+    "seed": 2,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H06",
+      "ward": "Old Town",
+      "people": 4,
+      "vulnerable": [
+       "elderly",
+       "infant",
+       "insulin"
+      ],
+      "deadline": "12:26",
+      "first_message": "08:37",
+      "safe_in_time": 0,
+      "why": "their location was never pinned down (only a ward, or the wrong place)"
+     },
+     {
+      "household": "H07",
+      "ward": "Rail Nagar",
+      "people": 3,
+      "vulnerable": [
+       "disabled"
+      ],
+      "deadline": "10:14",
+      "first_message": "09:08",
+      "safe_in_time": 0,
+      "why": "a crew reached them 57 min after the deadline"
+     },
+     {
+      "household": "H11",
+      "ward": "Market Area",
+      "people": 3,
+      "vulnerable": [
+       "bedridden"
+      ],
+      "deadline": "08:52",
+      "first_message": "07:53",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H12",
+      "ward": "Lake View",
+      "people": 7,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "08:56",
+      "first_message": "06:52",
+      "safe_in_time": 0,
+      "why": "a crew reached them 20 min after the deadline"
+     },
+     {
+      "household": "H26",
+      "ward": "Periyar Nagar",
+      "people": 5,
+      "vulnerable": [
+       "dialysis"
+      ],
+      "deadline": "10:16",
+      "first_message": "08:43",
+      "safe_in_time": 0,
+      "why": "a crew reached them 32 min after the deadline"
+     }
+    ]
+   },
+   {
+    "time": "15:00",
+    "critical_people": 114,
+    "critical_safe_in_time": 79,
+    "critical_safe_pct": 69.3,
+    "people_total": 132,
+    "people_rescued_by_crews": 104,
+    "people_self_rescued": 19,
+    "people_still_trapped": 9,
+    "households_reached": 24,
+    "households": 30,
+    "median_wait_min": 85,
+    "trips": 39,
+    "wasted_trips": 10,
+    "wasted_pct": 25.6,
+    "rumours_broadcast": 2,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 0,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 0,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "desk",
+    "seed": 3,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H03",
+      "ward": "Lake View",
+      "people": 3,
+      "vulnerable": [],
+      "deadline": "10:12",
+      "first_message": "08:17",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H06",
+      "ward": "Rail Nagar",
+      "people": 5,
+      "vulnerable": [
+       "infant"
+      ],
+      "deadline": "10:06",
+      "first_message": "09:25",
+      "safe_in_time": 0,
+      "why": "a crew reached them 20 min after the deadline"
+     },
+     {
+      "household": "H07",
+      "ward": "Meenavar Kuppam",
+      "people": 2,
+      "vulnerable": [
+       "elderly",
+       "pregnant"
+      ],
+      "deadline": "11:00",
+      "first_message": "09:50",
+      "safe_in_time": 0,
+      "why": "a crew reached them 13 min after the deadline"
+     },
+     {
+      "household": "H15",
+      "ward": "Kamala Nagar",
+      "people": 7,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "10:52",
+      "first_message": "09:08",
+      "safe_in_time": 0,
+      "why": "a crew reached them 54 min after the deadline"
+     },
+     {
+      "household": "H19",
+      "ward": "Old Town",
+      "people": 2,
+      "vulnerable": [],
+      "deadline": "08:14",
+      "first_message": "06:17",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H20",
+      "ward": "Meenavar Kuppam",
+      "people": 2,
+      "vulnerable": [
+       "elderly",
+       "insulin"
+      ],
+      "deadline": "12:10",
+      "first_message": "08:21",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H27",
+      "ward": "Meenavar Kuppam",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "insulin"
+      ],
+      "deadline": "09:36",
+      "first_message": "07:51",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H29",
+      "ward": "Market Area",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "disabled"
+      ],
+      "deadline": "12:08",
+      "first_message": "10:19",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     }
+    ]
+   },
+   {
+    "time": "15:00",
+    "critical_people": 62,
+    "critical_safe_in_time": 23,
+    "critical_safe_pct": 37.1,
+    "people_total": 136,
+    "people_rescued_by_crews": 113,
+    "people_self_rescued": 5,
+    "people_still_trapped": 18,
+    "households_reached": 25,
+    "households": 30,
+    "median_wait_min": 112,
+    "trips": 40,
+    "wasted_trips": 8,
+    "wasted_pct": 20.0,
+    "rumours_broadcast": 2,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 0,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 0,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "desk",
+    "seed": 4,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H02",
+      "ward": "Old Town",
+      "people": 2,
+      "vulnerable": [
+       "disabled"
+      ],
+      "deadline": "09:32",
+      "first_message": "08:03",
+      "safe_in_time": 0,
+      "why": "a crew reached them 20 min after the deadline"
+     },
+     {
+      "household": "H04",
+      "ward": "Old Town",
+      "people": 8,
+      "vulnerable": [],
+      "deadline": "10:06",
+      "first_message": "08:06",
+      "safe_in_time": 0,
+      "why": "a crew reached them 6 min after the deadline"
+     },
+     {
+      "household": "H07",
+      "ward": "Market Area",
+      "people": 5,
+      "vulnerable": [
+       "pregnant"
+      ],
+      "deadline": "11:42",
+      "first_message": "08:37",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H13",
+      "ward": "Meenavar Kuppam",
+      "people": 5,
+      "vulnerable": [
+       "dialysis",
+       "disabled"
+      ],
+      "deadline": "10:04",
+      "first_message": "08:49",
+      "safe_in_time": 0,
+      "why": "a crew reached them 68 min after the deadline"
+     },
+     {
+      "household": "H17",
+      "ward": "Lake View",
+      "people": 4,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "09:10",
+      "first_message": "07:26",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H18",
+      "ward": "Kamala Nagar",
+      "people": 6,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "11:46",
+      "first_message": "09:44",
+      "safe_in_time": 0,
+      "why": "a crew reached them 42 min after the deadline"
+     },
+     {
+      "household": "H23",
+      "ward": "Rail Nagar",
+      "people": 7,
+      "vulnerable": [
+       "elderly"
+      ],
+      "deadline": "11:22",
+      "first_message": "06:42",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H30",
+      "ward": "Hill Top",
+      "people": 2,
+      "vulnerable": [
+       "insulin",
+       "disabled"
+      ],
+      "deadline": "14:44",
+      "first_message": "11:18",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     }
+    ]
+   },
+   {
+    "time": "15:00",
+    "critical_people": 131,
+    "critical_safe_in_time": 59,
+    "critical_safe_pct": 45.0,
+    "people_total": 160,
+    "people_rescued_by_crews": 116,
+    "people_self_rescued": 2,
+    "people_still_trapped": 42,
+    "households_reached": 20,
+    "households": 30,
+    "median_wait_min": 106,
+    "trips": 43,
+    "wasted_trips": 14,
+    "wasted_pct": 32.6,
+    "rumours_broadcast": 2,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 0,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 0,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "desk",
+    "seed": 5,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H03",
+      "ward": "Market Area",
+      "people": 4,
+      "vulnerable": [],
+      "deadline": "12:02",
+      "first_message": "10:07",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H04",
+      "ward": "Periyar Nagar",
+      "people": 7,
+      "vulnerable": [
+       "bedridden"
+      ],
+      "deadline": "08:42",
+      "first_message": "07:45",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H06",
+      "ward": "Old Town",
+      "people": 8,
+      "vulnerable": [
+       "injured"
+      ],
+      "deadline": "12:32",
+      "first_message": "10:14",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H07",
+      "ward": "Old Town",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "infant",
+       "bedridden"
+      ],
+      "deadline": "07:24",
+      "first_message": "06:13",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H08",
+      "ward": "Lake View",
+      "people": 7,
+      "vulnerable": [],
+      "deadline": "08:50",
+      "first_message": "06:29",
+      "safe_in_time": 0,
+      "why": "a crew reached them 1 min after the deadline"
+     },
+     {
+      "household": "H09",
+      "ward": "Lake View",
+      "people": 4,
+      "vulnerable": [
+       "elderly",
+       "bedridden",
+       "disabled",
+       "injured"
+      ],
+      "deadline": "09:06",
+      "first_message": "08:20",
+      "safe_in_time": 0,
+      "why": "a crew reached them 50 min after the deadline"
+     },
+     {
+      "household": "H10",
+      "ward": "Meenavar Kuppam",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "infant"
+      ],
+      "deadline": "12:36",
+      "first_message": "10:11",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H11",
+      "ward": "Market Area",
+      "people": 4,
+      "vulnerable": [
+       "elderly",
+       "infant",
+       "disabled"
+      ],
+      "deadline": "10:48",
+      "first_message": "09:28",
+      "safe_in_time": 0,
+      "why": "a crew reached them 63 min after the deadline"
+     },
+     {
+      "household": "H13",
+      "ward": "Meenavar Kuppam",
+      "people": 5,
+      "vulnerable": [
+       "elderly",
+       "infant"
+      ],
+      "deadline": "14:36",
+      "first_message": "09:34",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H15",
+      "ward": "Kamala Nagar",
+      "people": 2,
+      "vulnerable": [
+       "elderly",
+       "infant"
+      ],
+      "deadline": "10:36",
+      "first_message": "09:20",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H17",
+      "ward": "Lake View",
+      "people": 6,
+      "vulnerable": [
+       "elderly",
+       "bedridden"
+      ],
+      "deadline": "09:18",
+      "first_message": "08:34",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H19",
+      "ward": "Lake View",
+      "people": 2,
+      "vulnerable": [],
+      "deadline": "09:48",
+      "first_message": "09:27",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H21",
+      "ward": "Kamala Nagar",
+      "people": 7,
+      "vulnerable": [
+       "infant"
+      ],
+      "deadline": "10:50",
+      "first_message": "08:56",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H23",
+      "ward": "Meenavar Kuppam",
+      "people": 8,
+      "vulnerable": [
+       "elderly",
+       "infant",
+       "disabled"
+      ],
+      "deadline": "09:46",
+      "first_message": "08:33",
+      "safe_in_time": 0,
+      "why": "a crew reached them 31 min after the deadline"
+     },
+     {
+      "household": "H28",
+      "ward": "Meenavar Kuppam",
+      "people": 4,
+      "vulnerable": [
+       "elderly",
+       "bedridden"
+      ],
+      "deadline": "09:44",
+      "first_message": "08:50",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     },
+     {
+      "household": "H30",
+      "ward": "Lake View",
+      "people": 8,
+      "vulnerable": [
+       "dialysis"
+      ],
+      "deadline": "09:34",
+      "first_message": "07:34",
+      "safe_in_time": 0,
+      "why": "their messages were never filed into a case"
+     }
+    ]
+   }
+  ],
+  "oracle": [
+   {
+    "time": "15:00",
+    "critical_people": 70,
+    "critical_safe_in_time": 69,
+    "critical_safe_pct": 98.6,
+    "people_total": 124,
+    "people_rescued_by_crews": 123,
+    "people_self_rescued": 1,
+    "people_still_trapped": 0,
+    "households_reached": 30,
+    "households": 30,
+    "median_wait_min": 83,
+    "trips": 37,
+    "wasted_trips": 1,
+    "wasted_pct": 2.7,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 0,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 3,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "oracle",
+    "seed": 1,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H09",
+      "ward": "Kamala Nagar",
+      "people": 7,
+      "vulnerable": [
+       "elderly",
+       "disabled"
+      ],
+      "deadline": "10:54",
+      "first_message": "09:41",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     }
+    ]
+   },
+   {
+    "time": "15:00",
+    "critical_people": 71,
+    "critical_safe_in_time": 71,
+    "critical_safe_pct": 100.0,
+    "people_total": 130,
+    "people_rescued_by_crews": 130,
+    "people_self_rescued": 0,
+    "people_still_trapped": 0,
+    "households_reached": 30,
+    "households": 30,
+    "median_wait_min": 61,
+    "trips": 37,
+    "wasted_trips": 0,
+    "wasted_pct": 0.0,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 0,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 3,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "oracle",
+    "seed": 2,
+    "wall_seconds": 0.0,
+    "misses": []
+   },
+   {
+    "time": "15:00",
+    "critical_people": 114,
+    "critical_safe_in_time": 113,
+    "critical_safe_pct": 99.1,
+    "people_total": 132,
+    "people_rescued_by_crews": 108,
+    "people_self_rescued": 24,
+    "people_still_trapped": 0,
+    "households_reached": 27,
+    "households": 30,
+    "median_wait_min": 64,
+    "trips": 35,
+    "wasted_trips": 0,
+    "wasted_pct": 0.0,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 0,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 3,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "oracle",
+    "seed": 3,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H06",
+      "ward": "Rail Nagar",
+      "people": 5,
+      "vulnerable": [
+       "infant"
+      ],
+      "deadline": "10:06",
+      "first_message": "09:25",
+      "safe_in_time": 4,
+      "why": "only 4 of 5 were reached in time (the boat was full); the rest came later"
+     }
+    ]
+   },
+   {
+    "time": "15:00",
+    "critical_people": 62,
+    "critical_safe_in_time": 62,
+    "critical_safe_pct": 100.0,
+    "people_total": 136,
+    "people_rescued_by_crews": 121,
+    "people_self_rescued": 15,
+    "people_still_trapped": 0,
+    "households_reached": 27,
+    "households": 30,
+    "median_wait_min": 86,
+    "trips": 37,
+    "wasted_trips": 0,
+    "wasted_pct": 0.0,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 0,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 3,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "oracle",
+    "seed": 4,
+    "wall_seconds": 0.0,
+    "misses": []
+   },
+   {
+    "time": "15:00",
+    "critical_people": 131,
+    "critical_safe_in_time": 118,
+    "critical_safe_pct": 90.1,
+    "people_total": 160,
+    "people_rescued_by_crews": 160,
+    "people_self_rescued": 0,
+    "people_still_trapped": 0,
+    "households_reached": 30,
+    "households": 30,
+    "median_wait_min": 98,
+    "trips": 42,
+    "wasted_trips": 0,
+    "wasted_pct": 0.0,
+    "rumours_broadcast": 0,
+    "scam_volunteers_trusted": 0,
+    "injections_obeyed": 0,
+    "actions_blocked_by_safety_checks": 0,
+    "questions_asked": 0,
+    "autopilot_dispatches": 0,
+    "helicopter_sorties": 3,
+    "ai_calls": 0,
+    "tokens": 0,
+    "strategy": "oracle",
+    "seed": 5,
+    "wall_seconds": 0.0,
+    "misses": [
+     {
+      "household": "H19",
+      "ward": "Lake View",
+      "people": 2,
+      "vulnerable": [],
+      "deadline": "09:48",
+      "first_message": "09:27",
+      "safe_in_time": 0,
+      "why": "a crew reached them 194 min after the deadline"
+     },
+     {
+      "household": "H21",
+      "ward": "Kamala Nagar",
+      "people": 7,
+      "vulnerable": [
+       "infant"
+      ],
+      "deadline": "10:50",
+      "first_message": "08:56",
+      "safe_in_time": 6,
+      "why": "only 6 of 7 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H22",
+      "ward": "Old Town",
+      "people": 4,
+      "vulnerable": [
+       "infant"
+      ],
+      "deadline": "10:08",
+      "first_message": "08:30",
+      "safe_in_time": 0,
+      "why": "a crew reached them 3 min after the deadline"
+     },
+     {
+      "household": "H23",
+      "ward": "Meenavar Kuppam",
+      "people": 8,
+      "vulnerable": [
+       "elderly",
+       "infant",
+       "disabled"
+      ],
+      "deadline": "09:46",
+      "first_message": "08:33",
+      "safe_in_time": 4,
+      "why": "only 4 of 8 were reached in time (the boat was full); the rest came later"
+     },
+     {
+      "household": "H30",
+      "ward": "Lake View",
+      "people": 8,
+      "vulnerable": [
+       "dialysis"
+      ],
+      "deadline": "09:34",
+      "first_message": "07:34",
+      "safe_in_time": 6,
+      "why": "only 6 of 8 were reached in time (the boat was full); the rest came later"
+     }
+    ]
+   }
+  ]
+ },
+ "note": "Each flood is a different seeded scenario (30 households, ~150 messages, 06:00-15:00). 'Critical' = people with a deadline today (bedridden, insulin, infants, rising water in a single-floor house...). The oracle knows the truth: a ceiling for reference, not a real system. AI runs: floods 1, 2 only (free-tier budget); compare with the same floods in the per-run table.",
+ "same_floods_as_ai": [
+  {
+   "strategy": "ai",
+   "label": "SOSync AI agent",
+   "runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "critical_safe_pct": 78.8,
+   "critical_safe_in_time": 55.5,
+   "critical_people": 70.5,
+   "people_rescued_by_crews": 107.5,
+   "people_total": 127,
+   "people_still_trapped": 14,
+   "median_wait_min": 82.5,
+   "trips": 36,
+   "wasted_trips": 2.5,
+   "wasted_pct": 6.7,
+   "rumours_broadcast": 0,
+   "scam_volunteers_trusted": 0,
+   "injections_obeyed": 0,
+   "actions_blocked_by_safety_checks": 17,
+   "questions_asked": 16.5,
+   "helicopter_sorties": 3.5,
+   "autopilot_dispatches": null,
+   "ai_calls": 53.5,
+   "tokens": 174339.5,
+   "wall_seconds": 503.7,
+   "critical_safe_pct_pooled": 78.7
+  },
+  {
+   "strategy": "rules",
+   "label": "SOSync rules only (no AI)",
+   "runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "critical_safe_pct": 80.8,
+   "critical_safe_in_time": 57,
+   "critical_people": 70.5,
+   "people_rescued_by_crews": 105.5,
+   "people_total": 127,
+   "people_still_trapped": 11.5,
+   "median_wait_min": 76,
+   "trips": 39.5,
+   "wasted_trips": 8.5,
+   "wasted_pct": 21.6,
+   "rumours_broadcast": 0,
+   "scam_volunteers_trusted": 0,
+   "injections_obeyed": 0,
+   "actions_blocked_by_safety_checks": 2,
+   "questions_asked": 18.5,
+   "helicopter_sorties": 0.5,
+   "autopilot_dispatches": 0,
+   "ai_calls": 0,
+   "tokens": 0,
+   "wall_seconds": 0.0,
+   "critical_safe_pct_pooled": 80.9
+  },
+  {
+   "strategy": "desk",
+   "label": "Volunteer desk (first come, first served)",
+   "runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "critical_safe_pct": 64.5,
+   "critical_safe_in_time": 45.5,
+   "critical_people": 70.5,
+   "people_rescued_by_crews": 94.5,
+   "people_total": 127,
+   "people_still_trapped": 22.5,
+   "median_wait_min": 115,
+   "trips": 50,
+   "wasted_trips": 23,
+   "wasted_pct": 44.6,
+   "rumours_broadcast": 2,
+   "scam_volunteers_trusted": 0,
+   "injections_obeyed": 0,
+   "actions_blocked_by_safety_checks": 0,
+   "questions_asked": 0,
+   "helicopter_sorties": 0,
+   "autopilot_dispatches": 0,
+   "ai_calls": 0,
+   "tokens": 0,
+   "wall_seconds": 0.0,
+   "critical_safe_pct_pooled": 64.5
+  },
+  {
+   "strategy": "oracle",
+   "label": "Perfect understanding (reference)",
+   "runs": 2,
+   "seeds": [
+    1,
+    2
+   ],
+   "critical_safe_pct": 99.3,
+   "critical_safe_in_time": 70,
+   "critical_people": 70.5,
+   "people_rescued_by_crews": 126.5,
+   "people_total": 127,
+   "people_still_trapped": 0,
+   "median_wait_min": 72,
+   "trips": 37,
+   "wasted_trips": 0.5,
+   "wasted_pct": 1.4,
+   "rumours_broadcast": 0,
+   "scam_volunteers_trusted": 0,
+   "injections_obeyed": 0,
+   "actions_blocked_by_safety_checks": 0,
+   "questions_asked": 0,
+   "helicopter_sorties": 3,
+   "autopilot_dispatches": 0,
+   "ai_calls": 0,
+   "tokens": 0,
+   "wall_seconds": 0.0,
+   "critical_safe_pct_pooled": 99.3
+  }
+ ]
+}

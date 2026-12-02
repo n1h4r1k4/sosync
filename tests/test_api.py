@@ -43,3 +43,31 @@ def test_human_commander_decides_from_the_ui():
     ap = room.request_helicopter(cid, "infant, boats far")["approval_id"]
     assert c.post(f"/api/approvals/{ap}", json={"approve": True}).json()["status"] == "approved"
     assert c.post(f"/api/approvals/{ap}", json={"approve": True}).status_code == 400
+
+
+def test_the_hosted_session_rebuilds_the_same_run_whether_warm_or_cold():
+    c = _client()
+    base = {"nonce": "t1", "seed": 1, "strategy": "rules", "commander": "human"}
+    # step forward one turn at a time until the helicopter request appears (flood 1 asks at 06:40)
+    turns, st = 0, None
+    while turns < 6:
+        turns += 1
+        st = c.post("/api/session", json=base | {"turns": turns}).json()
+        if any(a["status"] == "pending" for a in st["frame"]["approvals"]):
+            break
+    ap = next(a for a in st["frame"]["approvals"] if a["status"] == "pending")
+    actions = [{"at": turns, "kind": "decide", "approval_id": ap["id"], "approve": True},
+               {"at": turns, "kind": "inject", "text": "Help! 4 people stuck behind Jama Masjid, water at chest"}]
+    now = c.post("/api/session", json=base | {"turns": turns, "actions": actions}).json()
+    assert next(a for a in now["frame"]["approvals"] if a["id"] == ap["id"])["status"] == "approved"
+    warm = c.post("/api/session", json=base | {"turns": turns + 3, "actions": actions}).json()
+    server._cache.clear()
+    cold = c.post("/api/session", json=base | {"turns": turns + 3, "actions": actions}).json()
+    for k in ("cases", "resources", "approvals", "score"):
+        assert warm["frame"][k] == cold["frame"][k]
+    assert len(warm["messages"]) == len(cold["messages"])
+    assert any(m["channel"] == "Typed in the UI" for m in cold["messages"])
+    # incremental slices, and AI is refused in the hosted demo
+    part = c.post("/api/session", json=base | {"turns": turns + 3, "actions": actions, "since_message": 5}).json()
+    assert len(part["messages"]) == len(cold["messages"]) - 5
+    assert c.post("/api/session", json=base | {"strategy": "ai"}).status_code == 400
