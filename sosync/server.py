@@ -1,0 +1,194 @@
+"""Web server for the SOSync control room. Run: .venv/bin/uvicorn sosync.server:app --port 8000"""
+import json
+import threading
+import time
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+from . import city, config, llm, scenario
+from .control import ActionError
+from .sim import Simulation, list_runs, load_run
+from .strategies import STRATEGIES
+
+app = FastAPI(title="SOSync")
+
+
+class Runner:
+    """Owns the current simulation and steps it in a background thread."""
+
+    def __init__(self):
+        self.lock = threading.RLock()
+        self.sim: Simulation | None = None
+        self.playing = False
+        self.busy = False
+        self.error = ""
+        self.pause_for_approvals = True
+        self.delay = 1.0  # seconds between turns for no-AI strategies, so the map can be watched
+        self.saved = ""
+        threading.Thread(target=self._loop, daemon=True).start()
+
+    def new(self, seed: int, strategy: str, commander: str) -> None:
+        with self.lock:
+            if self.busy:
+                raise ActionError("Wait for the current turn to finish.")
+            if STRATEGIES[strategy].uses_ai and not config.has_api_credentials():
+                raise ActionError(config.missing_key_message())
+            self.sim = Simulation(seed, strategy, commander)
+            self.playing, self.error, self.saved = False, "", ""
+
+    def _loop(self) -> None:
+        while True:
+            time.sleep(0.2)
+            sim = self.sim
+            if sim is None or not self.playing or sim.finished:
+                continue
+            if self.pause_for_approvals and sim.room.commander == "human" and sim.room.pending_approvals():
+                continue
+            self.step()
+            if not sim.strategy.uses_ai:
+                time.sleep(self.delay)
+
+    def step(self) -> None:
+        with self.lock:
+            if self.sim is None or self.busy or self.sim.finished:
+                return
+            self.busy = True
+        try:
+            self.sim.step()
+            if self.sim.finished:
+                self.playing = False
+                self.saved = self.sim.save().name.removesuffix(".json.gz")
+        except Exception as e:  # never let the background thread die
+            self.error, self.playing = f"{type(e).__name__}: {e}", False
+        finally:
+            self.busy = False
+
+
+runner = Runner()
+
+
+@app.exception_handler(ActionError)
+def _action_error(_request, exc: ActionError):
+    return JSONResponse(status_code=400, content={"detail": str(exc)})
+
+
+# --- static ----------------------------------------------------------------------------------------
+
+@app.get("/")
+def index():
+    return FileResponse(config.STATIC_DIR / "index.html")
+
+
+app.mount("/static", StaticFiles(directory=config.STATIC_DIR), name="static")
+
+
+# --- read ------------------------------------------------------------------------------------------
+
+@app.get("/api/city")
+def get_city():
+    return city.city_json()
+
+
+@app.get("/api/config")
+def get_config():
+    return {"has_key": config.has_api_credentials(), "key_help": config.missing_key_message(),
+            "provider": config.PROVIDER_LABEL, "model": config.AGENT_MODEL, "calls_today": llm.calls_today(),
+            "daily_cap": config.DAILY_CALL_CAP, "tick": config.TICK_MINUTES, "sim_end": city.clock(scenario.SIM_END),
+            "strategies": [{"name": s.name, "label": s.label, "uses_ai": s.uses_ai} for s in STRATEGIES.values()]}
+
+
+@app.get("/api/state")
+def get_state(since_message: int = 0, since_event: int = 0, since_trace: int = 0):
+    """The live run. Messages, events and trace are sent incrementally (pass the counts you already have)."""
+    sim = runner.sim
+    base = {"playing": runner.playing, "busy": runner.busy, "error": runner.error, "saved": runner.saved,
+            "calls_today": llm.calls_today(), "has_key": config.has_api_credentials()}
+    if sim is None:
+        return base | {"run": None}
+    room = sim.room
+    msgs = list(room.messages.values())
+    return base | {
+        "run": {"id": sim.run_id, "seed": sim.seed, "strategy": sim.strategy_name,
+                "strategy_label": STRATEGIES[sim.strategy_name].label, "commander": room.commander},
+        "frame": sim.frames[-1],
+        "messages": msgs[since_message:], "message_total": len(msgs),
+        "events": room.events[since_event:], "event_total": len(room.events),
+        "trace": room.trace[since_trace:], "trace_total": len(room.trace),
+        "result": sim.result() if sim.finished else None,
+    }
+
+
+@app.get("/api/runs")
+def get_runs():
+    return list_runs()
+
+
+@app.get("/api/runs/{run_id}")
+def get_run(run_id: str):
+    data = load_run(run_id)
+    if data is None:
+        raise HTTPException(404, "No such run.")
+    return data
+
+
+@app.get("/api/eval")
+def get_eval():
+    path = config.EVAL_RESULTS_DIR / "latest.json"
+    if not path.exists():
+        return {"available": False}
+    return {"available": True, **json.loads(path.read_text())}
+
+
+# --- act -------------------------------------------------------------------------------------------
+
+class NewRun(BaseModel):
+    seed: int = 1
+    strategy: str = "ai"
+    commander: str = "human"
+
+
+@app.post("/api/run")
+def new_run(body: NewRun):
+    if body.strategy not in STRATEGIES:
+        raise ActionError(f"Unknown strategy {body.strategy}.")
+    if not 1 <= body.seed <= 999:
+        raise ActionError("Seed must be between 1 and 999.")
+    runner.new(body.seed, body.strategy, "auto" if body.commander == "auto" else "human")
+    return {"ok": True}
+
+
+class Play(BaseModel):
+    playing: bool
+
+
+@app.post("/api/play")
+def play(body: Play):
+    if runner.sim is None:
+        raise ActionError("Start a run first.")
+    runner.playing = body.playing
+    return {"playing": runner.playing}
+
+
+@app.post("/api/step")
+def step():
+    if runner.sim is None:
+        raise ActionError("Start a run first.")
+    if runner.busy:
+        raise ActionError("A turn is already running.")
+    threading.Thread(target=runner.step, daemon=True).start()
+    return {"ok": True}
+
+
+class Decision(BaseModel):
+    approve: bool
+
+
+@app.post("/api/approvals/{approval_id}")
+def decide(approval_id: str, body: Decision):
+    if runner.sim is None:
+        raise ActionError("No run.")
+    with runner.lock:
+        return runner.sim.room.decide(approval_id, body.approve, by="you (commander)")

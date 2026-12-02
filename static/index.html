@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SOSync · AI flood-rescue control room</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">SOS<span>ync</span></div>
+    <div class="tagline">AI control room for flood rescue · Neerpur (simulated)</div>
+  </div>
+  <div class="clock">
+    <div id="clock">--:--</div>
+    <div class="sub"><span id="turn">no run</span> · water <b id="level">–</b></div>
+  </div>
+  <div class="controls">
+    <div class="ctl-group" id="live-controls">
+      <label>Flood <select id="seed"></select></label>
+      <label>Run by <select id="strategy"></select></label>
+      <label>Commander <select id="commander"><option value="human">You approve</option><option value="auto">Auto-approve</option></select></label>
+      <button id="btn-new" class="primary">New run</button>
+      <button id="btn-play" disabled>▶ Play</button>
+      <button id="btn-step" disabled>Step</button>
+    </div>
+    <div class="ctl-group">
+      <label>Replay <select id="replays"><option value="">Live</option></select></label>
+      <label class="toggle"><input type="checkbox" id="god"> God view</label>
+    </div>
+  </div>
+</header>
+
+<div id="banner" class="banner hidden"></div>
+
+<section class="stats" id="stats"></section>
+
+<main>
+  <section class="panel feed">
+    <div class="panel-head">
+      <h2>Incoming <span class="count" id="msg-count">0</span></h2>
+      <div class="filters" id="feed-filters">
+        <button data-f="all" class="on">All</button>
+        <button data-f="help">SOS</button>
+        <button data-f="flagged">Flagged</button>
+        <button data-f="out">Sent</button>
+      </div>
+    </div>
+    <div id="feed" class="scroll"></div>
+  </section>
+
+  <section class="panel mapwrap">
+    <div class="panel-head">
+      <h2>Live map</h2>
+      <div class="legend">
+        <span><i class="dot crit"></i>critical</span><span><i class="dot high"></i>high</span><span><i class="dot normal"></i>normal</span>
+        <span><i class="dot assigned"></i>crew on the way</span><span><i class="dot rescued"></i>rescued</span>
+        <span class="god-only"><i class="x"></i>truth: still trapped</span>
+      </div>
+    </div>
+    <div class="map-box">
+      <svg id="map" viewBox="0 0 960 600" preserveAspectRatio="xMidYMin meet"></svg>
+      <div id="approval-pop" class="approval-pop hidden"></div>
+      <div id="empty" class="empty">
+        <h3>Start a flood</h3>
+        <p>Choose a flood and who runs the control room, then press <b>New run</b> and <b>Play</b>.</p>
+        <p class="muted">“SOSync AI agent” uses the free Gemini tier. The other options need no key, and
+          recorded runs can be replayed from the <b>Replay</b> menu.</p>
+      </div>
+    </div>
+    <div id="scrubber" class="scrubber hidden">
+      <button id="rp-play">▶</button>
+      <input type="range" id="rp-range" min="0" max="0" value="0">
+      <span id="rp-label"></span>
+    </div>
+  </section>
+
+  <section class="panel side">
+    <div class="tabs" id="tabs">
+      <button data-tab="cases" class="on">Cases <span class="count" id="case-count">0</span></button>
+      <button data-tab="approvals">Approvals <span class="count warn" id="ap-count">0</span></button>
+      <button data-tab="agent">Agent</button>
+      <button data-tab="log">Log</button>
+      <button data-tab="results">Results</button>
+    </div>
+    <div class="tab-body scroll" id="tab-cases"></div>
+    <div class="tab-body scroll hidden" id="tab-approvals"></div>
+    <div class="tab-body scroll hidden" id="tab-agent"></div>
+    <div class="tab-body scroll hidden" id="tab-log"></div>
+    <div class="tab-body scroll hidden" id="tab-results"></div>
+  </section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

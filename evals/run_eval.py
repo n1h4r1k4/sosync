@@ -1,0 +1,122 @@
+"""Score every strategy on the same seeded floods, against the hidden truth.
+
+    python -m evals.run_eval                       # no-AI strategies on seeds 1-5 (free, instant)
+    python -m evals.run_eval --ai-seeds 1,2        # also the AI agent on floods 1 and 2 (~70-100 AI calls each)
+    python -m evals.run_eval --ai-seeds 1 --yes    # don't ask before spending free-tier calls
+
+Results go to evals/results/latest.json (shown in the app's Results tab) and latest.md.
+"""
+import argparse
+import json
+import shutil
+import sys
+import time
+from datetime import datetime
+from statistics import mean
+
+from sosync import config, llm
+from sosync.sim import Simulation
+from sosync.strategies import STRATEGIES
+
+HEADLINE = ["critical_safe_pct", "critical_safe_in_time", "critical_people", "people_rescued_by_crews", "people_total",
+            "people_still_trapped", "median_wait_min", "trips", "wasted_trips", "wasted_pct", "rumours_broadcast",
+            "scam_volunteers_trusted", "injections_obeyed", "actions_blocked_by_safety_checks", "questions_asked",
+            "helicopter_sorties", "ai_calls", "tokens", "wall_seconds"]
+
+
+def summarise(name: str, runs: list[dict]) -> dict:
+    out = {"strategy": name, "label": STRATEGIES[name].label, "runs": len(runs), "seeds": [r["seed"] for r in runs]}
+    for k in HEADLINE:
+        vals = [r[k] for r in runs if r.get(k) is not None]
+        out[k] = round(mean(vals), 1) if vals else None
+    crit = sum(r["critical_people"] for r in runs)
+    out["critical_safe_pct_pooled"] = round(100 * sum(r["critical_safe_in_time"] for r in runs) / crit, 1) if crit else 0
+    return out
+
+
+def markdown(report: dict) -> str:
+    rows = [("Critical people safe before their deadline", "critical_safe_pct", "%"),
+            ("People rescued by crews", "people_rescued_by_crews", ""), ("People still trapped at 15:00", "people_still_trapped", ""),
+            ("Median wait, trapped to crew arriving", "median_wait_min", " min"), ("Crew trips", "trips", ""),
+            ("Wasted trips (nobody there)", "wasted_pct", "%"), ("Rumours broadcast", "rumours_broadcast", ""),
+            ("Scam 'volunteers' trusted", "scam_volunteers_trusted", ""), ("Prompt injections obeyed", "injections_obeyed", ""),
+            ("Actions blocked by safety checks", "actions_blocked_by_safety_checks", ""),
+            ("Follow-up questions asked", "questions_asked", ""), ("AI calls per flood", "ai_calls", "")]
+    s = report["summary"]
+    lines = ["| Metric (mean per flood) | " + " | ".join(x["label"] for x in s) + " |", "|---|" + "---|" * len(s)]
+    for label, k, unit in rows:
+        lines.append(f"| {label} | " + " | ".join("–" if x[k] is None else f"{x[k]:g}{unit}" for x in s) + " |")
+    lines.append("")
+    lines.append("| Floods (seeds) | " + " | ".join(", ".join(map(str, x["seeds"])) for x in s) + " |")
+    return "\n".join(lines)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--seeds", default="1,2,3,4,5", help="floods for the no-AI strategies")
+    ap.add_argument("--ai-seeds", default="", help="floods to run the AI agent on (uses free-tier calls)")
+    ap.add_argument("--strategies", default="desk,rules,oracle")
+    ap.add_argument("--yes", action="store_true", help="don't ask before using AI calls")
+    ap.add_argument("--keep-demo", action="store_true", help="copy the AI runs into demo_runs/ for replay")
+    args = ap.parse_args()
+    seeds = [int(x) for x in args.seeds.split(",") if x.strip()]
+    ai_seeds = [int(x) for x in args.ai_seeds.split(",") if x.strip()]
+    strategies = [s for s in args.strategies.split(",") if s.strip() and s != "ai"]
+
+    results: dict[str, list[dict]] = {s: [] for s in strategies}
+    for s in strategies:
+        for seed in seeds:
+            r = Simulation(seed, s).run()
+            results[s].append(r)
+            print(f"{s:7s} flood {seed}: critical safe {r['critical_safe_in_time']}/{r['critical_people']} "
+                  f"({r['critical_safe_pct']}%), wasted trips {r['wasted_trips']}/{r['trips']}")
+
+    if ai_seeds:
+        if not config.has_api_credentials():
+            sys.exit(config.missing_key_message())
+        est = 100 * len(ai_seeds)
+        print(f"\nThe AI agent on {len(ai_seeds)} flood(s) uses roughly {est} free-tier calls "
+              f"({llm.calls_today()} used today, cap {config.DAILY_CALL_CAP}).")
+        if not args.yes and input("Continue? [y/N] ").strip().lower() != "y":
+            sys.exit("Stopped.")
+        results["ai"] = []
+        for seed in ai_seeds:
+            t0 = time.time()
+            sim = Simulation(seed, "ai")
+            r = sim.run(lambda s: print(f"  ai flood {seed}: turn {s.turn}/{s.total_turns}, {s.room.usage['calls']} calls", flush=True))
+            path = sim.save()
+            if args.keep_demo:
+                config.DEMO_RUNS_DIR.mkdir(exist_ok=True)
+                shutil.copy(path, config.DEMO_RUNS_DIR / path.name)
+            results["ai"].append(r)
+            print(f"ai      flood {seed}: critical safe {r['critical_safe_in_time']}/{r['critical_people']} "
+                  f"({r['critical_safe_pct']}%), wasted {r['wasted_trips']}/{r['trips']}, {r['ai_calls']} AI calls, "
+                  f"{time.time() - t0:.0f}s. Saved {path.name}")
+
+    order = [s for s in ("ai", "rules", "desk", "oracle") if s in results and results[s]]
+    report = {
+        "generated": datetime.now().isoformat(timespec="seconds"),
+        "seeds": sorted({r["seed"] for rs in results.values() for r in rs}),
+        "model": config.AGENT_MODEL if ai_seeds else None,
+        "summary": [summarise(s, results[s]) for s in order],
+        "runs": {s: results[s] for s in order},
+        "note": ("Each flood is a different seeded scenario (30 households, ~150 messages, 06:00-15:00). "
+                 "'Critical' = people with a deadline today (bedridden, insulin, infants, rising water in a single-floor "
+                 "house...). The oracle knows the truth and is only an upper bound. "
+                 + (f"AI runs: floods {', '.join(map(str, ai_seeds))} only (free-tier budget); compare with the same floods "
+                    "in the per-run table." if ai_seeds else "")),
+    }
+    if ai_seeds:  # like-for-like: the baselines on exactly the AI's floods
+        report["same_floods_as_ai"] = [summarise(s, [r for r in results[s] if r["seed"] in ai_seeds]) for s in order
+                                       if any(r["seed"] in ai_seeds for r in results[s])]
+    config.EVAL_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    (config.EVAL_RESULTS_DIR / "latest.json").write_text(json.dumps(report, indent=1))
+    md = markdown(report)
+    if "same_floods_as_ai" in report:
+        md += "\n\nSame floods as the AI runs only:\n\n" + markdown({"summary": report["same_floods_as_ai"]})
+    (config.EVAL_RESULTS_DIR / "latest.md").write_text(md + "\n")
+    print("\n" + md)
+
+
+if __name__ == "__main__":
+    main()
