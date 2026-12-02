@@ -274,6 +274,12 @@ async function drawResults(f) {
       ["Helicopter sorties (approved)", sc.helicopter_sorties], ["AI calls (free tier)", sc.ai_calls],
     ];
     h += `<div class="group-h">This run, scored against the hidden truth (${sc.time})</div><table>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>`;
+    const misses = S.mode === "replay" ? (S.replay.result || {}).misses : S.live.result && S.live.result.misses;
+    if (f.finished && misses) {
+      h += `<div class="group-h">Who was not reached in time, and why</div>` + (misses.length ? misses.map((m) =>
+        `<div class="log-row"><b>${m.people} people</b> in ${esc(m.ward)}${m.vulnerable.length ? " (" + esc(m.vulnerable.join(", ")) + ")" : ""}, deadline ${m.deadline}: ${esc(m.why)}</div>`).join("")
+        : `<p class="note">Every critical household was reached in time.</p>`);
+    }
   }
   try {
     const ev = await api("/api/eval");
@@ -318,7 +324,7 @@ async function poll() {
   if (S.mode !== "live") return;
   try {
     const d = await api(`/api/state?since_message=${S.live.messages.length}&since_event=${S.live.events.length}&since_trace=${S.live.trace.length}`);
-    S.live.playing = d.playing; S.live.busy = d.busy; S.live.error = d.error; S.live.run = d.run;
+    S.live.playing = d.playing; S.live.busy = d.busy; S.live.error = d.error; S.live.run = d.run; S.live.result = d.result;
     if (S.config) S.config.calls_today = d.calls_today;
     if (d.run) {
       if (S.live.runId !== d.run.id) { S.live = { ...S.live, runId: d.run.id, messages: [], events: [], trace: [] }; S.seenMsgs.clear(); return poll(); }

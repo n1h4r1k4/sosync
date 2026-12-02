@@ -64,3 +64,41 @@ def truth_view(world) -> list[dict]:
                                     or (st["self_rescued_at"] is not None and st["self_rescued_at"] <= h.deadline)),
                     "trapped_now": st["status"] == "trapped"})
     return out
+
+
+def misses(world, room) -> list[dict]:
+    """Error analysis: every critical household not safe before its deadline, and why."""
+    out = []
+    for h in world.s.households:
+        if not h.critical or world.t < h.deadline:
+            continue
+        st = world.state[h.id]
+        saved = sum(r["n"] for r in st["rescues"] if r["t"] <= h.deadline)
+        if st["self_rescued_at"] is not None and st["self_rescued_at"] <= h.deadline:
+            saved += st.get("self_rescued_count", 0)
+        if saved >= h.people:
+            continue
+        msgs = [m for m in world.delivered if m.truth.get("household") == h.id and m.t <= h.deadline]
+        cases = {room.msg_case[m.id] for m in msgs if m.id in room.msg_case}
+        located = [c for c in (room.cases[x] for x in cases)
+                   if c.dispatchable and city.dist((c.place["x"], c.place["y"]), (h.x, h.y)) <= city.SEARCH_RADIUS]
+        trips = [t for t in world.trips if h.id in t["expect"]]
+        first_rescue = min((r["t"] for r in st["rescues"]), default=None)
+        if not msgs:
+            why = "no message about them arrived before their deadline"
+        elif not cases:
+            why = "their messages were never filed into a case"
+        elif not located:
+            why = "their location was never pinned down (only a ward, or the wrong place)"
+        elif not trips and first_rescue is None:
+            why = "located, but no crew was sent before the deadline"
+        elif saved > 0:
+            why = f"only {saved} of {h.people} were reached in time (the boat was full); the rest came later"
+        elif first_rescue is not None:
+            why = f"a crew reached them {first_rescue - h.deadline} min after the deadline"
+        else:
+            why = "a crew was sent but didn't reach them in time"
+        out.append({"household": h.id, "ward": h.ward, "people": h.people, "vulnerable": h.vulnerable,
+                    "deadline": city.clock(h.deadline), "first_message": city.clock(msgs[0].t) if msgs else None,
+                    "safe_in_time": saved, "why": why})
+    return out

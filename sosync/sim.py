@@ -52,7 +52,8 @@ class Simulation:
 
     def result(self) -> dict:
         return metrics.score(self.world, self.room) | {"strategy": self.strategy_name, "seed": self.seed,
-                                                        "wall_seconds": round(self.wall_seconds, 1)}
+                                                        "wall_seconds": round(self.wall_seconds, 1),
+                                                        "misses": metrics.misses(self.world, self.room)}
 
     def frame(self) -> dict:
         """Everything the UI shows at this moment (no hidden truth except under 'truth', for God view)."""

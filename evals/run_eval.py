@@ -3,6 +3,7 @@
     python -m evals.run_eval                       # no-AI strategies on seeds 1-5 (free, instant)
     python -m evals.run_eval --ai-seeds 1,2        # also the AI agent on floods 1 and 2 (~70-100 AI calls each)
     python -m evals.run_eval --ai-seeds 1 --yes    # don't ask before spending free-tier calls
+    python -m evals.run_eval --ai-runs <run id>,<run id>   # score saved AI runs instead of making new calls
 
 Results go to evals/results/latest.json (shown in the app's Results tab) and latest.md.
 """
@@ -15,7 +16,7 @@ from datetime import datetime
 from statistics import mean
 
 from sosync import config, llm
-from sosync.sim import Simulation
+from sosync.sim import Simulation, load_run
 from sosync.strategies import STRATEGIES
 
 HEADLINE = ["critical_safe_pct", "critical_safe_in_time", "critical_people", "people_rescued_by_crews", "people_total",
@@ -57,6 +58,7 @@ def main() -> None:
     ap.add_argument("--ai-seeds", default="", help="floods to run the AI agent on (uses free-tier calls)")
     ap.add_argument("--strategies", default="desk,rules,oracle")
     ap.add_argument("--yes", action="store_true", help="don't ask before using AI calls")
+    ap.add_argument("--ai-runs", default="", help="saved AI run ids (runtime/runs or demo_runs) to include, no new calls")
     ap.add_argument("--keep-demo", action="store_true", help="copy the AI runs into demo_runs/ for replay")
     args = ap.parse_args()
     seeds = [int(x) for x in args.seeds.split(",") if x.strip()]
@@ -93,11 +95,20 @@ def main() -> None:
                   f"({r['critical_safe_pct']}%), wasted {r['wasted_trips']}/{r['trips']}, {r['ai_calls']} AI calls, "
                   f"{time.time() - t0:.0f}s. Saved {path.name}")
 
+    for run_id in [x.strip() for x in args.ai_runs.split(",") if x.strip()]:
+        data = load_run(run_id)
+        if data is None or not data.get("result") or data["strategy"] != "ai":
+            sys.exit(f"No finished AI run '{run_id}'.")
+        results.setdefault("ai", []).append(data["result"] | {"run_id": run_id, "model": data.get("model")})
+        ai_seeds.append(data["seed"])
+        print(f"ai      flood {data['seed']}: from saved run {run_id}")
+
     order = [s for s in ("ai", "rules", "desk", "oracle") if s in results and results[s]]
     report = {
         "generated": datetime.now().isoformat(timespec="seconds"),
         "seeds": sorted({r["seed"] for rs in results.values() for r in rs}),
         "model": config.AGENT_MODEL if ai_seeds else None,
+        "tick_minutes": config.TICK_MINUTES,
         "summary": [summarise(s, results[s]) for s in order],
         "runs": {s: results[s] for s in order},
         "note": ("Each flood is a different seeded scenario (30 households, ~150 messages, 06:00-15:00). "
