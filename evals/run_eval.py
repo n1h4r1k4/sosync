@@ -113,7 +113,7 @@ def main() -> None:
         "runs": {s: results[s] for s in order},
         "note": ("Each flood is a different seeded scenario (30 households, ~150 messages, 06:00-15:00). "
                  "'Critical' = people with a deadline today (bedridden, insulin, infants, rising water in a single-floor "
-                 "house...). The oracle knows the truth and is only an upper bound. "
+                 "house...). The oracle knows the truth: a ceiling for reference, not a real system. "
                  + (f"AI runs: floods {', '.join(map(str, ai_seeds))} only (free-tier budget); compare with the same floods "
                     "in the per-run table." if ai_seeds else "")),
     }

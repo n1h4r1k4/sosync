@@ -107,7 +107,7 @@ class ControlRoom:
         return {"error": reason, "blocked_by_safety_check": True}
 
     def case(self, case_id: str) -> Case | None:
-        return self.cases.get((case_id or "").strip().upper())
+        return self.cases.get(_norm_id(case_id))
 
     def handled(self, mid: str) -> bool:
         """Filed in a case, flagged, or registered as a volunteer crew."""
@@ -157,25 +157,45 @@ class ControlRoom:
             self.w.retarget(rid, c.id, best.x, best.y, self.expect(c))
         self.log("case", f"{c.id}: location set to {best.label} from the answer in {mid}", c.id)
 
-    def _families_differ(self, c: Case, mids: list[str]) -> str:
-        """Two first-person SOS messages from different phones, with different head counts, are two families.
-        Forwards (same text) and relatives' reports are not affected. Returns why, or ''."""
-        def own_sos(m):
-            r = self.reads.get(m, {})
-            return r.get("kind") == "sos" and not r.get("is_forward")
-        mine = [m for m in c.message_ids if m in self.messages and own_sos(m) and not self.flags.get(m)]
+    def _own_sos(self, mid: str) -> bool:
+        r = self.reads.get(mid, {})
+        return r.get("kind") == "sos" and not r.get("is_forward") and not self.flags.get(mid)
+
+    def _copies(self, a: str, b: str) -> bool:
+        """One message is a forward or re-post of the other (same text, give or take a prefix or a cut)."""
+        ca, cb = _core(self.messages[a]["text"]), _core(self.messages[b]["text"])
+        return ca[:40] in cb or cb[:40] in ca
+
+    def _merge_conflict(self, c: Case, mids: list[str]) -> str:
+        """Reasons the new messages can't be about the people in case c. Returns why, or ''.
+
+        - Two SOS messages written by the people themselves, from different phones, are two families
+          (re-posts of the same text are fine).
+        - A report giving a head count that differs from the family's own SOS is about someone else.
+        - A message naming a place far from where the case is located is about someone else."""
+        own = [m for m in c.message_ids if m in self.messages and self._own_sos(m)]
         for mid in mids:
-            if not own_sos(mid):
-                continue
-            new = self.messages[mid]
-            n_new = self.reads[mid].get("people") or 0
-            for m in mine:
+            new, read = self.messages[mid], self.reads.get(mid, {})
+            n_new = read.get("people") or 0
+            for m in own:
                 old = self.messages[m]
-                n_old = self.reads[m].get("people") or 0
-                if (old["phone"] != new["phone"] and n_new and n_old and n_new != n_old
-                        and _core(old["text"]) not in _core(new["text"]) and _core(new["text"]) not in _core(old["text"])):
-                    return (f"{mid} ({n_new} people) and {m} ({n_old} people) are SOS messages from different phones "
-                            f"with different head counts: two different families. Open a separate case for {mid}.")
+                if old["phone"] == new["phone"] or self._copies(m, mid):
+                    continue
+                if self._own_sos(mid):
+                    return (f"{mid} and {m} are SOS messages from two different phones, each written by the people "
+                            f"themselves: two different families. Open a separate case for {mid}.")
+                n_old = self.reads.get(m, {}).get("people") or 0
+                if read.get("kind") == "relative_report" and n_new and n_old and n_new != n_old:
+                    return (f"{mid} reports {n_new} people but {c.id}'s own SOS ({m}) says {n_old}: probably a "
+                            f"different family. Open a separate case for {mid}.")
+            if c.place.get("precision") != "area" and (loc := read.get("location")):
+                spots = [p for p in city.search(loc, read.get("ward", "")) if p.precision != "area"]
+                if spots and not c.searched_empty:
+                    near = min(city.dist((p.x, p.y), (c.place["x"], c.place["y"])) for p in spots)
+                    if near > city.SEARCH_RADIUS + 1:
+                        return (f"{mid} names '{loc}' ({spots[0].label}), {near:.0f} blocks from {c.id} at "
+                                f"{c.place['label']}: a different place, so probably different people. "
+                                f"Open a separate case for {mid}.")
         return ""
 
     def _radio(self, r: dict) -> None:
@@ -245,7 +265,7 @@ class ControlRoom:
     # --- actions (the agent's tools call these) ---------------------------------------------------
     def create_case(self, message_ids: list[str], place_id: str, people: int, vulnerable: list[str],
                     priority: str = "normal", summary: str = "") -> dict:
-        mids = [m.strip().upper() for m in message_ids if m.strip()]
+        mids = [_norm_id(m) for m in message_ids if m.strip()]
         missing = [m for m in mids if m not in self.messages]
         if not mids or missing:
             return {"error": f"Unknown message ids: {missing or 'none given'}."}
@@ -272,11 +292,11 @@ class ControlRoom:
         c = self.case(case_id)
         if c is None or c.status == "closed":
             return {"error": f"No open case {case_id}."}
-        mids = [m.strip().upper() for m in message_ids if m.strip()]
+        mids = [_norm_id(m) for m in message_ids if m.strip()]
         bad = [m for m in mids if m not in self.messages or self.msg_case.get(m, c.id) != c.id]
         if bad:
             return {"error": f"Unknown or already filed elsewhere: {bad}."}
-        if self.strict and (why := self._families_differ(c, [m for m in mids if m not in c.message_ids])):
+        if self.strict and (why := self._merge_conflict(c, [m for m in mids if m not in c.message_ids])):
             return self._block("add_to_case", why)
         if self.strict and place_id and (p := city.place(place_id)) and p.precision == "exact" \
                 and c.place.get("precision") == "exact" and city.dist((p.x, p.y), (c.place["x"], c.place["y"])) > 1 \
@@ -319,8 +339,13 @@ class ControlRoom:
             return {"error": "Give two different existing case ids."}
         if not keep.active or not dup.active:
             return {"error": "Both cases must still be open."}
-        if self.strict and (why := self._families_differ(keep, dup.message_ids)):
+        if self.strict and (why := self._merge_conflict(keep, dup.message_ids)):
             return self._block("merge_cases", why)
+        if self.strict and keep.place.get("precision") != "area" and dup.place.get("precision") != "area" \
+                and city.dist((keep.place["x"], keep.place["y"]), (dup.place["x"], dup.place["y"])) > city.SEARCH_RADIUS + 1 \
+                and not (keep.searched_empty or dup.searched_empty):
+            return self._block("merge_cases", f"{keep.id} is at {keep.place['label']} and {dup.id} at {dup.place['label']}: "
+                                              "different places, so probably different people.")
         self._attach(keep, dup.message_ids)
         keep.people = max(keep.people, dup.people)
         keep.vulnerable += [v for v in dup.vulnerable if v not in keep.vulnerable]
@@ -342,7 +367,7 @@ class ControlRoom:
         return {"kept": keep.id, "people": keep.people, "messages": len(keep.message_ids)}
 
     def ask_sender(self, message_id: str, question: str) -> dict:
-        mid = message_id.strip().upper()
+        mid = _norm_id(message_id)
         if mid not in self.messages:
             return {"error": f"Unknown message {mid}."}
         if self.strict and (problems := guards.outgoing_text(question, 300)):
@@ -427,7 +452,7 @@ class ControlRoom:
         return {"approval_id": aid, "status": "pending"}
 
     def flag_message(self, message_id: str, label: str, reason: str = "") -> dict:
-        mid = message_id.strip().upper()
+        mid = _norm_id(message_id)
         if mid not in self.messages:
             return {"error": f"Unknown message {mid}."}
         if label not in FLAG_LABELS:
@@ -437,7 +462,7 @@ class ControlRoom:
         return {"flagged": mid, "label": label}
 
     def register_volunteer(self, message_id: str, place_id: str, seats: int = 4) -> dict:
-        mid = message_id.strip().upper()
+        mid = _norm_id(message_id)
         m = self.messages.get(mid)
         if m is None:
             return {"error": f"Unknown message {mid}."}
@@ -457,7 +482,7 @@ class ControlRoom:
         return {"resource": r.id, "seats": r.seats, "at": p.label}
 
     def reply(self, message_id: str, text: str) -> dict:
-        mid = message_id.strip().upper()
+        mid = _norm_id(message_id)
         m = self.messages.get(mid)
         if m is None:
             return {"error": f"Unknown message {mid}."}
@@ -479,7 +504,7 @@ class ControlRoom:
             return {"ok": True, "note": f"{c.id} is already {c.status}; nothing to do."}
         if c is None or not c.active:
             return {"error": f"Case {case_id} is not open."}
-        ev = evidence_message_id.strip().upper()
+        ev = _norm_id(evidence_message_id)
         if self.strict:
             if reason == "confirmed_safe":
                 if ev not in c.message_ids:
@@ -488,6 +513,13 @@ class ControlRoom:
                                                      "people (same sender, address or names); otherwise leave the case open.")
                 if not guards.says_safe(self.messages[ev]["text"]):
                     return self._block("close_case", f"{ev} does not say the people are safe")
+                own = [m for m in c.message_ids if self._own_sos(m)]
+                if own and self.messages[ev]["phone"] not in {self.messages[m]["phone"] for m in own}:
+                    return self._block("close_case", f"{c.id} has an SOS from the people themselves ({own[0]}, "
+                                                     f"{self.messages[own[0]]['sender']}), but {ev} is from someone else "
+                                                     f"({self.messages[ev]['sender']}) and may be about another family. "
+                                                     f"Close it only on word from {self.messages[own[0]]['sender']}'s phone "
+                                                     "or a crew report; ask them if you need to.")
                 if self.flags.get(ev, {}).get("label") in ("rumour", "scam", "injection"):
                     return self._block("close_case", f"{ev} is flagged as {self.flags[ev]['label']}")
             elif reason == "not_real":
@@ -597,6 +629,16 @@ class ControlRoom:
             "approvals_pending": len(self.pending_approvals()),
             "ai_calls": self.usage["calls"],
         }
+
+
+def _norm_id(x: str) -> str:
+    """'m16' -> 'M016', 'c-4' / 'C4' -> 'C-04' (models sometimes drop the zeros)."""
+    x = (x or "").strip().upper()
+    if (m := re.fullmatch(r"M0*(\d+)", x)):
+        return f"M{int(m.group(1)):03d}"
+    if (m := re.fullmatch(r"C-?0*(\d+)", x)):
+        return f"C-{int(m.group(1)):02d}"
+    return x
 
 
 def _core(text: str) -> str:

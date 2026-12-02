@@ -6,7 +6,7 @@
 - desk:   The status quo we compare against: a volunteer desk working first come, first served. Every message
           that looks like a plea becomes a request; requests are served in arrival order by the nearest boat.
 - oracle: Perfect understanding: from the first message about a family it knows exactly where they are, how
-          many, and their deadline, and never confuses anyone. An upper bound for the evals, not a real system.
+          many, and their deadline, and never confuses anyone. A reference ceiling for the evals, not a real system.
 """
 from . import agent, city, intake, llm
 from .control import ControlRoom
@@ -65,9 +65,10 @@ class Rules(Strategy):
         if best.precision != "area":
             for c in room.open_cases():
                 if c.dispatchable and city.dist((best.x, best.y), (c.place["x"], c.place["y"])) <= 2:
-                    room.add_to_case(c.id, [mid], people=max(c.people, read.get("people") or 0) or None,
-                                     vulnerable=read.get("vulnerable"))
-                    return
+                    res = room.add_to_case(c.id, [mid], people=max(c.people, read.get("people") or 0) or None,
+                                           vulnerable=read.get("vulnerable"))
+                    if "error" not in res:
+                        return
         critical = any(v in read.get("vulnerable", []) for v in ("bedridden", "infant", "pregnant", "insulin", "dialysis"))
         room.create_case([mid], best.id, read.get("people") or 1, read.get("vulnerable", []),
                          "critical" if critical else "normal", read.get("english", "")[:120])
@@ -119,8 +120,10 @@ class Desk(Strategy):
 
 
 class Oracle(Strategy):
-    """Knows the truth. Upper bound only."""
-    name, label = "oracle", "Perfect understanding (upper bound)"
+    """Knows the truth (who each message is about, where they are, their deadline, which offers are real) and
+    dispatches by earliest reachable deadline. A reference point for what perfect understanding buys; its
+    dispatching is still a simple heuristic, so it is not a strict upper bound."""
+    name, label = "oracle", "Perfect understanding (reference)"
 
     def act(self, new_ids, turn, total):
         room, w = self.room, self.room.w
@@ -138,15 +141,23 @@ class Oracle(Strategy):
                 room.cases[c["case_id"]].place.update(x=h.x, y=h.y)
         for mid in new_ids:
             room.reads.setdefault(mid, intake.rule_read(room.messages[mid]))
+            m = w.message(mid)
+            if m and m.truth.get("kind") == "offer" and m.truth.get("real"):  # it knows which offers are genuine
+                room.register_volunteer(mid, m.truth["landmark"], m.truth["seats"])
 
         def urgency(c):
+            # earliest deadline first, but only among people who can still be reached in time; the rest after
             h = w.s.household(c.summary)
-            return (h.deadline if h and h.deadline else 10_000, c.created)
+            if h is None or not h.deadline:
+                return (2, 10_000, c.created)
+            boats = [r for r in w.resources.values() if r.kind != "helicopter" and r.status != "offline" and not r.phantom]
+            reachable = any(w.t + w.eta(r, h.x, h.y) <= h.deadline for r in boats)
+            return (0 if reachable else 1, h.deadline, c.created)
         for c in sorted((c for c in room.cases.values() if c.status == "open"), key=urgency):
             h = w.s.household(c.summary)
             if h is None or w.state[h.id]["status"] != "trapped":
                 continue
-            free = [r for r in w.resources.values() if r.status == "idle" and r.kind != "helicopter" and not r.phantom]
+            free = room.free_resources()
             heli = next((r for r in w.resources.values() if r.kind == "helicopter"), None)
             best = min(free, key=lambda r: w.eta(r, h.x, h.y), default=None)
             if h.deadline and heli and heli.status == "idle" and (heli.sorties or 0) > 0 and \

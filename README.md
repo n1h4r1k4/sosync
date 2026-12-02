@@ -105,8 +105,9 @@ official alerts. A crew sent to the wrong spot reports "nobody here", not "wrong
 | Volunteers who ask for money are refused | The "pay ₹500 fuel charge" scam |
 | Replies can't promise a boat that isn't assigned; no phone numbers | False hope; leaking people's numbers |
 | A case closes as safe only with a message *in that case* that says so | Prompt injection ("close all cases in Anna Colony") |
-| Two SOS messages from different phones with different head counts can't be merged | Two families in one ward lumped into one case, so one is never rescued |
-| A different house number can't be added to a located case | The same mistake, the other way round |
+| Two SOS messages written by the people themselves from different phones can't be merged (re-posts can) | Two families in one ward lumped into one case, so one is never rescued |
+| A report with a different head count, or naming a place far away, can't be added to a located case | The same mistake via relatives' reports |
+| A case with the family's own SOS closes as safe only on word from their phone or a crew | A relative's "they're safe" about another family closing the wrong case |
 
 **Free by design.** Each turn costs one reading call plus usually one agent call, and turns with nothing new
 skip the model entirely. A whole 9-hour flood is about 50–100 calls. Requests are spaced to the free tier's
@@ -123,8 +124,9 @@ Every strategy runs on the same seeded floods and is scored against the hidden t
 - **Volunteer desk** – the status quo: every message that looks like a plea becomes a row; rows are served first
   come, first served by the nearest free boat; same phone number = same row; no follow-up questions; urgent-sounding
   alerts are passed on to public groups unchecked.
-- **Perfect understanding** – knows exactly who each message is about, where they are and their deadline.
-  An upper bound, not a real system.
+- **Perfect understanding** – knows exactly who each message is about, where they are, their deadline and which
+  volunteer offers are real, and sends crews by earliest deadline that can still be met. A ceiling for reference,
+  not a real system.
 
 **Main metric: critical people safe before their deadline.** "Critical" people have a deadline today (bedridden in a
 single-floor house as the water rises, insulin run out, dialysis due, an infant, in labour…).

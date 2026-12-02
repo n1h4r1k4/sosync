@@ -149,3 +149,23 @@ def test_an_answer_with_an_address_moves_the_case():
     assert moved >= 2
     c = next(c for c in room.cases.values() if any(e["text"].startswith(f"{c.id}: location set to") for e in room.events))
     assert c.place["precision"] in ("exact", "landmark") and c.dispatchable
+
+
+def test_ids_written_without_zeros_are_understood():
+    from sosync.control import _norm_id
+    assert _norm_id("m16") == "M016" and _norm_id("C4") == "C-04" and _norm_id("c-12") == "C-12"
+
+
+def test_only_the_family_or_a_crew_can_close_a_case_that_has_their_own_sos(room):
+    from sosync import guards, intake
+    for mid, m in room.messages.items():
+        room.reads[mid] = intake.rule_read(m)
+    sos = next(m for m in room.w.delivered if m.truth.get("kind") == "sos" and m.truth.get("role") == "self"
+               and room.reads[m.id]["kind"] == "sos" and not room.reads[m.id]["is_forward"])
+    other = next(m for m in room.w.delivered if m.phone != sos.phone and guards.says_safe(m.text)
+                 and room.reads[m.id]["kind"] != "sos")
+    cid = room.create_case([sos.id], "A-KN-2-11", 4, [], "high", "x")["case_id"]
+    assert "error" not in room.add_to_case(cid, [other.id])
+    res = room.close_case(cid, "confirmed_safe", other.id)
+    assert res.get("blocked_by_safety_check") and "someone else" in res["error"]
+    assert room.cases[cid].active

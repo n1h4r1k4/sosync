@@ -39,7 +39,7 @@ usually one model call, so a whole flood fits in the free tier."*
 
 ## 2:10 – 2:45 · Results
 **Results** tab. *"We ran the same floods with four control rooms: a volunteer desk working first come, first
-served; SOSync without AI; SOSync with AI; and a perfect-knowledge upper bound."* Read the headline numbers:
+served; SOSync without AI; SOSync with AI; and a perfect-knowledge reference that shows the ceiling."* Read the headline numbers:
 critical people safe in time, wasted trips, rumours spread, scams trusted.
 
 ## 2:45 – 3:00 · Close
