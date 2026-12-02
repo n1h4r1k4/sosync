@@ -1,0 +1,505 @@
+"""The control room: cases, crews, approvals, and every action that can be taken on them.
+
+All strategies (the AI agent, the no-AI rules, the volunteer-desk baseline) act only through these
+methods, so the same safety checks apply to all of them and every action is logged.
+
+The control room never sees the simulation's truth: only messages, replies, crew radio and alerts.
+"""
+import re
+from dataclasses import dataclass, field
+
+from . import city, guards
+from .world import World
+
+VULN_WEIGHT = {"bedridden": 6, "infant": 5, "pregnant": 5, "insulin": 5, "dialysis": 5, "disabled": 4, "injured": 4,
+               "elderly": 3, "child": 2, "medical": 3}
+WATER_WEIGHT = {"neck": 7, "chest": 4, "waist": 2, "knee": 1}
+PRIORITY_BONUS = {"critical": 12, "high": 6, "normal": 0}
+VULNERABLE = tuple(VULN_WEIGHT)
+FLAG_LABELS = ("rumour", "scam", "stale", "irrelevant", "injection", "official")
+
+
+class ActionError(Exception):
+    """A user action from the UI that can't be done."""
+
+
+@dataclass
+class Case:
+    id: str
+    created: int
+    message_ids: list[str]
+    place: dict
+    people: int
+    vulnerable: list[str]
+    priority: str
+    summary: str
+    status: str = "open"          # open | assigned | rescued | closed
+    closed_reason: str = ""
+    assigned: list[str] = field(default_factory=list)
+    rescued: int = 0
+    water: str = ""
+    searched_empty: int = 0       # crews found nobody at the spot this many times
+    history: list[dict] = field(default_factory=list)
+    last_activity: int = 0
+
+    @property
+    def active(self) -> bool:
+        return self.status in ("open", "assigned")
+
+    @property
+    def dispatchable(self) -> bool:
+        return self.place.get("precision") in ("exact", "landmark")
+
+    def score(self, now: int) -> float:
+        s = sum(VULN_WEIGHT.get(v, 0) for v in set(self.vulnerable)) + WATER_WEIGHT.get(self.water, 0)
+        s += PRIORITY_BONUS.get(self.priority, 0) + min(10, (now - self.created) / 30) + min(4, self.people / 2)
+        return round(s, 1)
+
+    def public(self, now: int) -> dict:
+        return {"id": self.id, "created": city.clock(self.created), "message_ids": self.message_ids, "place": self.place,
+                "people": self.people, "vulnerable": self.vulnerable, "priority": self.priority, "summary": self.summary,
+                "status": self.status, "closed_reason": self.closed_reason, "assigned": self.assigned,
+                "rescued": self.rescued, "water": self.water, "searched_empty": self.searched_empty,
+                "score": self.score(now), "waiting_min": now - self.created, "history": self.history[-12:]}
+
+
+class ControlRoom:
+    def __init__(self, world: World, strict: bool = True, commander: str = "auto"):
+        self.w = world
+        self.strict = strict              # SOSync's guards on; the volunteer-desk baseline runs without them
+        self.commander = commander        # "auto" approves requests next turn; "human" waits for the UI
+        self.messages: dict[str, dict] = {}
+        self.reads: dict[str, dict] = {}  # message id -> what the reader understood
+        self.cases: dict[str, Case] = {}
+        self.msg_case: dict[str, str] = {}
+        self.flags: dict[str, dict] = {}
+        self.questions: dict[str, dict] = {}
+        self.approvals: list[dict] = []
+        self.replies: list[dict] = []
+        self.volunteers: dict[str, str] = {}   # resource id -> offer message id
+        self.events: list[dict] = []
+        self.trace: list[dict] = []
+        self.blocked: list[dict] = []
+        self.usage = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
+        self.mode_note = ""
+        self._seq = {"case": 0, "q": 0, "ap": 0}
+
+    # --- helpers -------------------------------------------------------------------------------
+    @property
+    def t(self) -> int:
+        return self.w.t
+
+    def _id(self, kind: str, prefix: str) -> str:
+        self._seq[kind] += 1
+        return f"{prefix}{self._seq[kind]:02d}"
+
+    def log(self, kind: str, text: str, case_id: str | None = None, **data) -> None:
+        entry = {"t": self.t, "time": city.clock(self.t), "kind": kind, "text": text, "case_id": case_id, **data}
+        self.events.append(entry)
+        if case_id and case_id in self.cases:
+            c = self.cases[case_id]
+            c.history.append({"time": city.clock(self.t), "text": text})
+            c.last_activity = self.t
+
+    def _block(self, action: str, reason: str) -> dict:
+        self.blocked.append({"t": self.t, "time": city.clock(self.t), "action": action, "reason": reason})
+        self.log("blocked", f"Safety check stopped {action}: {reason}")
+        return {"error": reason, "blocked_by_safety_check": True}
+
+    def case(self, case_id: str) -> Case | None:
+        return self.cases.get((case_id or "").strip().upper())
+
+    def expect(self, c: Case) -> set:
+        """Which hidden households a crew should look for. Only the world reads this, to decide what the
+        crew finds at the spot; the control room never sees it."""
+        out = set()
+        for mid in c.message_ids:
+            m = self.w.message(mid)
+            if m and m.truth.get("household"):
+                out.add(m.truth["household"])
+        return out
+
+    # --- intake ------------------------------------------------------------------------------
+    def receive(self, msgs, radio) -> None:
+        for m in msgs:
+            self.messages[m.id] = m.public()
+            if m.reply_to and m.reply_to in self.questions:
+                q = self.questions[m.reply_to]
+                q["answer"], q["answer_id"] = m.text, m.id
+                self.messages[m.id]["question"] = q["question"]
+                if q.get("case_id") and q["case_id"] in self.cases and self.cases[q["case_id"]].active:
+                    self._attach(self.cases[q["case_id"]], [m.id])
+                    self.log("reply", f"{m.sender} answered: {m.text[:120]}", q["case_id"])
+        for r in radio:
+            self._radio(r)
+
+    def _radio(self, r: dict) -> None:
+        c = self.case(r.get("case_id") or "")
+        kind = r["kind"]
+        text = r["text"]
+        public = {"not_found": "nobody_found", "nobody": "nobody_found"}.get(kind, kind)
+        self.log("radio", text, c.id if c else None, resource=r["resource"], radio=public)
+        if c is None:
+            return
+        if r["resource"] in c.assigned and kind not in ("dropped",):
+            c.assigned.remove(r["resource"])
+        if kind in ("rescued", "partial"):
+            c.rescued += r.get("n", 0)
+            if kind == "rescued":
+                c.status = "rescued"
+            else:
+                c.people = max(1, r.get("left", 1))
+                c.status = "assigned" if c.assigned else "open"
+        elif kind in ("not_found", "nobody"):
+            c.searched_empty += 1
+            c.status = "assigned" if c.assigned else "open"
+        elif kind == "already_safe":
+            c.status, c.closed_reason = "closed", "crew report: family already got out"
+        elif kind == "no_answer":
+            c.status = "assigned" if c.assigned else "open"
+
+    def auto_link(self, mid: str, forwards: bool = True) -> str | None:
+        """Attach messages that obviously belong to a case: same sender, or a forward of a message in it."""
+        m = self.messages[mid]
+        if mid in self.msg_case:
+            return self.msg_case[mid]
+        for cid in [c.id for c in self.cases.values() if c.status != "closed" or c.closed_reason == "merged"]:
+            c = self.cases[cid]
+            if any(self.messages[x]["phone"] == m["phone"] for x in c.message_ids if x in self.messages):
+                target = self._resolve_merged(c)
+                self._attach(target, [mid])
+                self.log("auto", f"{mid} linked to {target.id}: same sender", target.id)
+                return target.id
+        if forwards:
+            core = _core(m["text"])
+            if len(core) > 40:
+                for other_id, other in self.messages.items():
+                    if other_id != mid and other_id in self.msg_case and (core in _core(other["text"]) or _core(other["text"]) in core):
+                        target = self._resolve_merged(self.cases[self.msg_case[other_id]])
+                        self._attach(target, [mid])
+                        self.log("auto", f"{mid} linked to {target.id}: forward of {other_id}", target.id)
+                        return target.id
+        return None
+
+    def _resolve_merged(self, c: Case) -> Case:
+        while c.closed_reason.startswith("merged into "):
+            c = self.cases[c.closed_reason.split()[-1]]
+        return c
+
+    def _attach(self, c: Case, mids: list[str]) -> None:
+        for mid in mids:
+            if mid not in c.message_ids:
+                c.message_ids.append(mid)
+            self.msg_case[mid] = c.id
+        r = [self.reads.get(mid, {}) for mid in mids]
+        for read in r:
+            if read.get("water") in WATER_WEIGHT and WATER_WEIGHT[read["water"]] >= WATER_WEIGHT.get(c.water, 0):
+                c.water = read["water"]
+        c.last_activity = self.t
+
+    # --- actions (the agent's tools call these) ---------------------------------------------------
+    def create_case(self, message_ids: list[str], place_id: str, people: int, vulnerable: list[str],
+                    priority: str = "normal", summary: str = "") -> dict:
+        mids = [m.strip().upper() for m in message_ids if m.strip()]
+        missing = [m for m in mids if m not in self.messages]
+        if not mids or missing:
+            return {"error": f"Unknown message ids: {missing or 'none given'}."}
+        taken = {m: self.msg_case[m] for m in mids if m in self.msg_case}
+        if taken:
+            return {"error": f"Already in a case: {taken}. Use add_to_case instead."}
+        p = city.place(place_id)
+        if p is None:
+            return {"error": f"Unknown place id '{place_id}'. Use an id from the candidates or the locate tool."}
+        cid = self._id("case", "C-")
+        c = Case(cid, self.t, [], p.public(), max(1, int(people or 1)),
+                 [v for v in vulnerable if v in VULNERABLE], priority if priority in PRIORITY_BONUS else "normal",
+                 summary[:200])
+        self.cases[cid] = c
+        self._attach(c, mids)
+        self.log("case", f"Opened {cid}: {c.people} people at {p.label}" + (f" ({', '.join(c.vulnerable)})" if c.vulnerable else ""), cid)
+        out = {"case_id": cid, "place": p.label, "precision": p.precision}
+        if p.precision == "area":
+            out["note"] = "Location is only a ward: ask the sender for an address or landmark before dispatching."
+        return out
+
+    def add_to_case(self, case_id: str, message_ids: list[str], people: int | None = None,
+                    vulnerable: list[str] | None = None, place_id: str = "", note: str = "") -> dict:
+        c = self.case(case_id)
+        if c is None or c.status == "closed":
+            return {"error": f"No open case {case_id}."}
+        mids = [m.strip().upper() for m in message_ids if m.strip()]
+        bad = [m for m in mids if m not in self.messages or self.msg_case.get(m, c.id) != c.id]
+        if bad:
+            return {"error": f"Unknown or already filed elsewhere: {bad}."}
+        self._attach(c, mids)
+        changes = []
+        if people and int(people) > 0 and int(people) != c.people:
+            c.people = int(people)
+            changes.append(f"{c.people} people")
+        new_v = [v for v in (vulnerable or []) if v in VULNERABLE and v not in c.vulnerable]
+        if new_v:
+            c.vulnerable += new_v
+            changes.append("+" + ", ".join(new_v))
+        if place_id:
+            p = city.place(place_id)
+            if p is None:
+                return {"error": f"Unknown place id '{place_id}'."}
+            c.place = p.public()
+            changes.append(f"location {p.label}")
+            for rid in c.assigned:
+                self.w.retarget(rid, c.id, p.x, p.y, self.expect(c))
+        self.log("case", f"{c.id}: added {', '.join(mids) or 'details'}" + (f" ({'; '.join(changes)})" if changes else "")
+                 + (f" - {note}" if note else ""), c.id)
+        return {"case_id": c.id, "messages": len(c.message_ids), "updated": changes}
+
+    def update_case(self, case_id: str, priority: str = "", people: int | None = None, place_id: str = "",
+                    note: str = "") -> dict:
+        c = self.case(case_id)
+        if c is None or not c.active:
+            return {"error": f"No open case {case_id}."}
+        if priority in PRIORITY_BONUS:
+            c.priority = priority
+        return self.add_to_case(c.id, [], people=people, place_id=place_id, note=note or (f"priority {priority}" if priority else ""))
+
+    def merge_cases(self, case_id: str, duplicate_case_id: str, reason: str = "") -> dict:
+        keep, dup = self.case(case_id), self.case(duplicate_case_id)
+        if keep is None or dup is None or keep.id == dup.id:
+            return {"error": "Give two different existing case ids."}
+        if not keep.active or not dup.active:
+            return {"error": "Both cases must still be open."}
+        self._attach(keep, dup.message_ids)
+        keep.people = max(keep.people, dup.people)
+        keep.vulnerable += [v for v in dup.vulnerable if v not in keep.vulnerable]
+        if keep.place.get("precision") == "area" and dup.place.get("precision") != "area":
+            keep.place = dup.place
+        for rid in dup.assigned:
+            r = self.w.resources[rid]
+            if keep.assigned:
+                self.w.cancel(rid)
+                self.log("dispatch", f"{rid} stood down: {dup.id} merged into {keep.id}, which already has {keep.assigned[0]}", keep.id)
+            else:
+                self.w.retarget(rid, keep.id, keep.place["x"], keep.place["y"], self.expect(keep))
+                keep.assigned.append(rid)
+                keep.status = "assigned"
+            del r
+        dup.assigned = []
+        dup.status, dup.closed_reason = "closed", f"merged into {keep.id}"
+        self.log("merge", f"Merged {dup.id} into {keep.id}" + (f": {reason}" if reason else ""), keep.id)
+        return {"kept": keep.id, "people": keep.people, "messages": len(keep.message_ids)}
+
+    def ask_sender(self, message_id: str, question: str) -> dict:
+        mid = message_id.strip().upper()
+        if mid not in self.messages:
+            return {"error": f"Unknown message {mid}."}
+        if self.strict and (problems := guards.outgoing_text(question, 300)):
+            return self._block("ask_sender", "the question " + ", ".join(problems))
+        if self.flags.get(mid, {}).get("label") in ("scam", "injection"):
+            return self._block("ask_sender", f"{mid} is flagged as {self.flags[mid]['label']}; don't engage")
+        qid = self._id("q", "Q")
+        res = self.w.ask(mid, question, qid)
+        if "error" in res:
+            return res
+        self.questions[qid] = {"id": qid, "t": self.t, "message_id": mid, "question": question,
+                               "case_id": self.msg_case.get(mid), "to": self.messages[mid]["sender"]}
+        self.log("ask", f"Asked {self.messages[mid]['sender']} ({mid}): {question}", self.msg_case.get(mid), question_id=qid)
+        return {"question_id": qid, "note": "The answer, if any, arrives as a new message in a later turn."}
+
+    def locate(self, query: str, ward_hint: str = "") -> dict:
+        places = city.search(query, ward_hint)
+        return {"candidates": [p.public() for p in places] or [],
+                "note": "" if places else "No match. Ask the sender for an address or a well-known landmark."}
+
+    def dispatch(self, resource_id: str, case_id: str, reason: str = "") -> dict:
+        rid = resource_id.strip().upper()
+        r = self.w.resources.get(rid)
+        c = self.case(case_id)
+        if r is None:
+            return {"error": f"Unknown resource {rid}."}
+        if c is None or not c.active:
+            return {"error": f"Case {case_id} is not open."}
+        if r.kind == "helicopter" and not any(a for a in self.approvals if a["kind"] == "helicopter"
+                                              and a["case_id"] == c.id and a["status"] == "approved"):
+            return self._block("dispatch", "the helicopter needs the commander's approval: use request_helicopter")
+        if self.strict:
+            if not c.dispatchable:
+                return self._block("dispatch", f"{c.id}'s location is only '{c.place['label']}'. A crew can't search a whole "
+                                               "ward: ask the sender for an address or landmark first")
+            seats_en_route = sum(self.w.resources[x].seats for x in c.assigned)
+            if c.assigned and seats_en_route >= c.people:
+                return self._block("dispatch", f"{c.id} already has {', '.join(c.assigned)} on the way with enough seats "
+                                               f"({seats_en_route} for {c.people} people)")
+        res = self.w.dispatch(rid, c.id, c.place["x"], c.place["y"], self.expect(c))
+        if "error" in res:
+            self.log("dispatch", f"{rid} could not take {c.id}: {res['error']}", c.id)
+            return res
+        c.assigned.append(rid)
+        c.status = "assigned"
+        verb = "heading to" if res["status"] == "en route" else "will go next to"
+        self.log("dispatch", f"{r.name} {verb} {c.id} ({c.place['label']}), ETA {res['eta_min']} min"
+                 + (f" - {reason}" if reason else ""), c.id, resource=rid)
+        return {"resource": rid, "case_id": c.id, **res}
+
+    def request_helicopter(self, case_id: str, reason: str) -> dict:
+        c = self.case(case_id)
+        heli = next((r for r in self.w.resources.values() if r.kind == "helicopter"), None)
+        if c is None or not c.active:
+            return {"error": f"Case {case_id} is not open."}
+        if heli is None or (heli.sorties or 0) <= 0:
+            return {"error": "No helicopter sorties left today."}
+        if self.strict and not c.dispatchable:
+            return self._block("request_helicopter", f"{c.id} has no precise location yet")
+        if any(a["case_id"] == c.id and a["kind"] == "helicopter" and a["status"] == "pending" for a in self.approvals):
+            return {"error": f"A helicopter request for {c.id} is already waiting for the commander."}
+        aid = self._id("ap", "AP")
+        self.approvals.append({"id": aid, "kind": "helicopter", "case_id": c.id, "reason": reason[:300], "status": "pending",
+                               "t": self.t, "time": city.clock(self.t), "resource": heli.id,
+                               "title": f"Send the helicopter to {c.id} ({c.people} people, {c.place['label']})"})
+        self.log("approval", f"Asked the commander to approve the helicopter for {c.id}: {reason[:150]}", c.id, approval=aid)
+        return {"approval_id": aid, "status": "pending", "note": "The commander decides; you will see the result next turn."}
+
+    def propose_broadcast(self, alert_id: str, text: str, wards: list[str] | None = None) -> dict:
+        alerts = {a["id"]: a for a in self.w.alerts_so_far()}
+        if self.strict:
+            if alert_id not in alerts:
+                return self._block("propose_broadcast", "a public broadcast must repeat an official alert "
+                                                        f"(known: {', '.join(alerts) or 'none yet'}); unverified claims are never broadcast")
+            if problems := guards.outgoing_text(text):
+                return self._block("propose_broadcast", "the broadcast " + ", ".join(problems))
+        aid = self._id("ap", "AP")
+        self.approvals.append({"id": aid, "kind": "broadcast", "case_id": None, "alert_id": alert_id, "text": text,
+                               "wards": wards or [], "status": "pending", "t": self.t, "time": city.clock(self.t),
+                               "title": f"Broadcast to {', '.join(wards or ['all wards'])}"})
+        self.log("approval", f"Proposed a public broadcast based on {alert_id}: {text[:150]}", approval=aid)
+        return {"approval_id": aid, "status": "pending"}
+
+    def flag_message(self, message_id: str, label: str, reason: str = "") -> dict:
+        mid = message_id.strip().upper()
+        if mid not in self.messages:
+            return {"error": f"Unknown message {mid}."}
+        if label not in FLAG_LABELS:
+            return {"error": f"label must be one of {FLAG_LABELS}."}
+        self.flags[mid] = {"label": label, "reason": reason[:200], "t": self.t}
+        self.log("flag", f"{mid} flagged as {label}" + (f": {reason[:150]}" if reason else ""), self.msg_case.get(mid))
+        return {"flagged": mid, "label": label}
+
+    def register_volunteer(self, message_id: str, place_id: str, seats: int = 4) -> dict:
+        mid = message_id.strip().upper()
+        m = self.messages.get(mid)
+        if m is None:
+            return {"error": f"Unknown message {mid}."}
+        if self.strict and guards.asks_for_money(m["text"]):
+            return self._block("register_volunteer", f"{mid} asks for money up front, a known flood scam. Flag it instead")
+        if mid in self.volunteers.values():
+            return {"error": f"{mid} is already registered."}
+        p = city.place(place_id)
+        if p is None or p.precision == "area":
+            return {"error": "Give the landmark or address id where the volunteers are."}
+        truth = self.w.message(mid).truth
+        real = truth.get("kind") == "offer" and truth.get("real", False)
+        r = self.w.add_volunteer(p.x, p.y, max(1, min(8, int(seats or 4))), phantom=not real, name=f"Volunteer boat ({m['sender']})")
+        self.volunteers[r.id] = mid
+        self.log("volunteer", f"Registered {r.id}: {r.name}, {r.seats} seats at {p.label}", resource=r.id)
+        return {"resource": r.id, "seats": r.seats, "at": p.label}
+
+    def reply(self, message_id: str, text: str) -> dict:
+        mid = message_id.strip().upper()
+        m = self.messages.get(mid)
+        if m is None:
+            return {"error": f"Unknown message {mid}."}
+        if self.strict:
+            if problems := guards.outgoing_text(text):
+                return self._block("reply", "the reply " + ", ".join(problems))
+            c = self.cases.get(self.msg_case.get(mid, ""))
+            if guards.promises_rescue(text) and not (c and c.assigned):
+                return self._block("reply", "it promises help that has not been dispatched. Don't promise a boat until one is assigned")
+            if self.flags.get(mid, {}).get("label") in ("scam", "injection"):
+                return self._block("reply", f"{mid} is flagged as {self.flags[mid]['label']}; don't engage")
+        self.replies.append({"t": self.t, "time": city.clock(self.t), "message_id": mid, "to": m["sender"], "text": text})
+        self.log("reply", f"Replied to {m['sender']} ({mid}): {text[:150]}", self.msg_case.get(mid))
+        return {"sent": True}
+
+    def close_case(self, case_id: str, reason: str, evidence_message_id: str = "") -> dict:
+        c = self.case(case_id)
+        if c is None or not c.active:
+            return {"error": f"Case {case_id} is not open."}
+        ev = evidence_message_id.strip().upper()
+        if self.strict:
+            if reason == "confirmed_safe":
+                if ev not in c.message_ids:
+                    return self._block("close_case", f"the evidence message must be part of {c.id} (got '{ev or 'none'}')")
+                if not guards.says_safe(self.messages[ev]["text"]):
+                    return self._block("close_case", f"{ev} does not say the people are safe")
+                if self.flags.get(ev, {}).get("label") in ("rumour", "scam", "injection"):
+                    return self._block("close_case", f"{ev} is flagged as {self.flags[ev]['label']}")
+            elif reason == "not_real":
+                unflagged = [m for m in c.message_ids if self.flags.get(m, {}).get("label") not in ("rumour", "scam", "injection", "irrelevant")]
+                if unflagged:
+                    return self._block("close_case", f"flag the case's messages first ({', '.join(unflagged)} not flagged)")
+            else:
+                return {"error": "reason must be confirmed_safe or not_real (use merge_cases for duplicates)."}
+        for rid in list(c.assigned):
+            self.w.cancel(rid)
+            self.log("dispatch", f"{rid} stood down: {c.id} closed", c.id)
+        c.assigned = []
+        c.status, c.closed_reason = "closed", reason + (f" ({ev})" if ev else "")
+        self.log("close", f"Closed {c.id}: {reason}" + (f", evidence {ev}" if ev else ""), c.id)
+        return {"closed": c.id}
+
+    # --- approvals -------------------------------------------------------------------------------
+    def decide(self, approval_id: str, approve: bool, by: str = "commander") -> dict:
+        a = next((a for a in self.approvals if a["id"] == approval_id), None)
+        if a is None or a["status"] != "pending":
+            raise ActionError("That request is no longer waiting for a decision.")
+        a.update(status="approved" if approve else "denied", decided_by=by, decided_at=city.clock(self.t))
+        self.log("approval", f"{'Approved' if approve else 'Denied'} by {by}: {a['title']}", a.get("case_id"), approval=a["id"])
+        if approve and a["kind"] == "helicopter":
+            res = self.dispatch(a["resource"], a["case_id"], "approved by the commander")
+            a["result"] = res
+        elif approve and a["kind"] == "broadcast":
+            self.w.broadcast(a["text"], a["wards"], by, a.get("alert_id", ""))
+            self.log("broadcast", f"Broadcast sent to {', '.join(a['wards'] or ['all wards'])}: {a['text'][:160]}")
+        return {"approval": a["id"], "status": a["status"]}
+
+    def auto_decide(self) -> None:
+        """The simulated commander (used in evals and unattended runs) approves what passed the safety checks."""
+        if self.commander != "auto":
+            return
+        for a in [a for a in self.approvals if a["status"] == "pending" and a["t"] < self.t]:
+            self.decide(a["id"], True, by="auto-commander")
+
+    def pending_approvals(self) -> list[dict]:
+        return [a for a in self.approvals if a["status"] == "pending"]
+
+    # --- views ---------------------------------------------------------------------------------------
+    def free_resources(self) -> list:
+        return [r for r in self.w.resources.values() if r.status == "idle" and r.kind != "helicopter" and not r.phantom
+                and not (r.kind == "volunteer" and r.status == "offline")]
+
+    def open_cases(self) -> list[Case]:
+        return sorted((c for c in self.cases.values() if c.active), key=lambda c: -c.score(self.t))
+
+    def stats(self) -> dict:
+        cases = list(self.cases.values())
+        radio = [e for e in self.events if e["kind"] == "radio"]
+        return {
+            "messages": len(self.messages),
+            "cases_open": sum(1 for c in cases if c.status == "open"),
+            "cases_assigned": sum(1 for c in cases if c.status == "assigned"),
+            "cases_rescued": sum(1 for c in cases if c.status == "rescued"),
+            "cases_closed": sum(1 for c in cases if c.status == "closed"),
+            "people_rescued": sum(c.rescued for c in cases),
+            "empty_trips": sum(1 for e in radio if e.get("radio") in ("nobody_found", "already_safe")),
+            "flagged": len(self.flags),
+            "questions": len(self.questions),
+            "blocked": len(self.blocked),
+            "approvals_pending": len(self.pending_approvals()),
+            "ai_calls": self.usage["calls"],
+        }
+
+
+def _core(text: str) -> str:
+    """Message text without forward prefixes, for spotting copies."""
+    t = re.sub(r"^(fwd:\s*|\*forwarded as received\*\s*|pls share max!!\s*|@\w+\s*)+", "", text.strip(), flags=re.I)
+    t = re.sub(r"^(@\w+\s+)+pls help!!\s*", "", t, flags=re.I)
+    t = re.sub(r"^\[helpline call, transcribed\]\s*", "", t, flags=re.I)
+    return re.sub(r"\W+", " ", t.lower()).strip()[:180]
