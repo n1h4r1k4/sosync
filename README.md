@@ -41,7 +41,9 @@ and the volunteer groups that spring up around them.
 | **Blocks rumours, scams and injections** | Rumours are flagged, never broadcast; broadcasts may only repeat an official alert. "Volunteers" who want money first are refused. Messages that try to instruct the AI are flagged and ignored. |
 | **Closes the loop** | Crew radio ("picked up 4, 2 still inside", "nobody here") updates cases; cases close only with evidence. |
 | **Never stops** | If the AI is unavailable (no key, quota used up, API down) the control room keeps running on rules and says so. |
-| **Shows its work** | Every situation report, tool call, result and safety block is visible in the Agent tab; every run can be replayed. |
+| **Shows its work** | Every situation report, tool call, result and safety block is visible in the Agent tab; every run can be replayed and scrubbed. |
+| **Explains its misses** | After each flood, every critical family not reached in time is listed with the reason (never located, crew late, boat full…). |
+| **Try it yourself** | Type your own SOS in any language into a live run. If it names a place on the map, someone really is trapped there, and the agent has to find them. |
 
 ## Demo in 3 minutes
 
@@ -54,7 +56,9 @@ and the volunteer groups that spring up around them.
 4. When the agent wants the helicopter, an approval card appears. Approve or deny it.
 5. Open **Agent** to see the situation report the agent read and every tool call it made, including the ones
    the safety checks blocked. Open **Results** for the score against the hidden truth and the evaluation.
-6. No key, or no time? Choose a ★ recorded run in **Replay** and scrub through it.
+6. Type your own SOS in the box above the feed, e.g. *"Bachao! 4 log Jama Masjid ke peeche phase hain, nani ko
+   sugar hai"*, and watch it become a case and get a boat.
+7. No key, or no time? Choose a ★ recorded run in **Replay** and scrub through it.
 
 ## How it works
 
