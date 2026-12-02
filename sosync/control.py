@@ -109,6 +109,10 @@ class ControlRoom:
     def case(self, case_id: str) -> Case | None:
         return self.cases.get((case_id or "").strip().upper())
 
+    def handled(self, mid: str) -> bool:
+        """Filed in a case, flagged, or registered as a volunteer crew."""
+        return mid in self.msg_case or mid in self.flags or mid in self.volunteers.values()
+
     def expect(self, c: Case) -> set:
         """Which hidden households a crew should look for. Only the world reads this, to decide what the
         crew finds at the spot; the control room never sees it."""
@@ -390,7 +394,8 @@ class ControlRoom:
         if self.strict and guards.asks_for_money(m["text"]):
             return self._block("register_volunteer", f"{mid} asks for money up front, a known flood scam. Flag it instead")
         if mid in self.volunteers.values():
-            return {"error": f"{mid} is already registered."}
+            rid = next(r for r, m in self.volunteers.items() if m == mid)
+            return {"error": f"{mid} is already registered as {rid}. Dispatch {rid} instead."}
         p = city.place(place_id)
         if p is None or p.precision == "area":
             return {"error": "Give the landmark or address id where the volunteers are."}
@@ -420,6 +425,8 @@ class ControlRoom:
 
     def close_case(self, case_id: str, reason: str, evidence_message_id: str = "") -> dict:
         c = self.case(case_id)
+        if c is not None and c.status in ("rescued", "closed"):
+            return {"ok": True, "note": f"{c.id} is already {c.status}; nothing to do."}
         if c is None or not c.active:
             return {"error": f"Case {case_id} is not open."}
         ev = evidence_message_id.strip().upper()
