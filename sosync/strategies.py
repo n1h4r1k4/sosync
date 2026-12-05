@@ -186,7 +186,7 @@ class AI(Strategy):
         try:
             todo = [room.messages[mid] for mid in new_ids]
             if todo:
-                room.reads.update(intake.llm_read(todo, room.usage))
+                room.reads.update(self.read(todo))
             for mid in new_ids:
                 if room.reads.get(mid, {}).get("kind") in SOS_KINDS + ("safe",):
                     room.auto_link(mid)
@@ -197,6 +197,9 @@ class AI(Strategy):
             if "quota" in str(e).lower() or "cap" in str(e).lower() or "key" in str(e).lower():
                 self.disabled = str(e)
             self._fallback(new_ids, turn, total, str(e))
+
+    def read(self, todo: list[dict]) -> dict:
+        return intake.llm_read(todo, self.room.usage)
 
     def autopilot(self, turn: int) -> None:
         """No boat sits idle while a located case waits: if the agent ended its turn that way, the planner sends
@@ -216,6 +219,72 @@ class AI(Strategy):
         room.mode_note = f"AI unavailable, running in no-AI mode: {why}"
         room.trace.append({"t": room.t, "time": city.clock(room.t), "turn": turn, "kind": "fallback", "text": room.mode_note})
         self.fallback.act(new_ids, turn, total)
+
+
+class RecordedAI(AI):
+    """The AI agent on the hosted site. A serverless server keeps nothing between requests and a model's answers
+    can't be reproduced, so each turn's AI output (its reads, and the tool calls and notes in the trace) is recorded
+    and kept by the browser. To rebuild a run, recorded turns are replayed through the same tools and safety checks,
+    which give the same results without calling the model; only new turns call it."""
+
+    def __init__(self, room: ControlRoom, log: dict | None = None):
+        super().__init__(room)
+        self.log: dict[int, dict] = log if log is not None else {}
+        self.live_turns = 0
+        self._reads: dict = {}
+
+    def read(self, todo):
+        self._reads = super().read(todo)
+        return self._reads
+
+    def act(self, new_ids, turn, total):
+        if turn in self.log:
+            self._replay(self.log[turn], new_ids, turn, total)
+            return
+        room = self.room
+        t0, e0, u0 = len(room.trace), len(room.events), dict(room.usage)
+        self._reads = {}
+        self.live_turns += 1
+        super().act(new_ids, turn, total)
+        new = room.trace[t0:]
+        self.log[turn] = {
+            "reads": self._reads,
+            # the browser already has the full report and reasoning; the rebuild doesn't need them
+            "trace": [e | {"text": ""} if e["kind"] == "report" else e | {"reasoning": ""} if e["kind"] == "model" else e
+                      for e in new if e["kind"] != "autopilot"],
+            "summary": [e["text"] for e in room.events[e0:] if e["kind"] == "agent"],
+            "ok": not any(e["kind"] == "fallback" for e in new),
+            "usage": {k: v - u0.get(k, 0) for k, v in room.usage.items() if isinstance(v, (int, float))},
+            "disabled": self.disabled,
+        }
+
+    def _replay(self, rec: dict, new_ids, turn, total) -> None:
+        """The same steps as AI.act, with the recorded AI output in place of the model."""
+        room = self.room
+        reads = {k: v for k, v in (rec.get("reads") or {}).items() if k in new_ids and isinstance(v, dict)}
+        if reads:
+            room.reads.update(reads)
+            for mid in new_ids:
+                if room.reads.get(mid, {}).get("kind") in SOS_KINDS + ("safe",):
+                    room.auto_link(mid)
+        for e in rec.get("trace") or []:
+            if not isinstance(e, dict):
+                continue
+            if e.get("kind") == "tool":
+                agent.execute(room, str(e.get("name", "")), e.get("args") if isinstance(e.get("args"), dict) else None)
+            room.trace.append(e)
+            if e.get("kind") == "fallback":
+                room.mode_note = str(e.get("text", ""))
+                self.fallback.act(new_ids, turn, total)
+        for s in rec.get("summary") or []:
+            room.log("agent", str(s))
+        for k, v in (rec.get("usage") or {}).items():
+            if isinstance(room.usage.get(k), (int, float)) and isinstance(v, (int, float)):
+                room.usage[k] += v
+        self.disabled = str(rec.get("disabled") or "")
+        if rec.get("ok"):
+            self.autopilot(turn)
+            room.mode_note = ""
 
 
 STRATEGIES = {s.name: s for s in (AI, Rules, Desk, Oracle)}

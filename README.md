@@ -8,9 +8,9 @@ were rescued hours ago, fake "the dam has burst" alerts, and scammers selling "p
 all of it, turns it into rescue cases, works out where people actually are, and sends the right crews first,
 with a human approving the risky calls.
 
-**Live demo: https://sosync-dusky.vercel.app** (no install needed). The online demo runs SOSync without AI live,
-so it's free and anyone can try it; recorded runs of the AI agent are under **Replay ★**. To run the AI agent
-live, run SOSync on your computer with a free Gemini key (below).
+**Live demo: https://sosync-dusky.vercel.app** (no install needed). Pick **SOSync AI agent**, press **New run** and
+**Play** to watch the AI run the control room live on Gemini's free tier (10–30 s per turn). If the day's free calls
+run out, it carries on with rules and says so. The five evaluated AI runs are under **Replay ★**.
 
 Built for **Homingo Hack Days, Edition 01 – Agents track**. Everything runs for free: the AI is the Gemini API
 free tier, and without any key SOSync still runs (no-AI mode) and replays recorded AI runs.
@@ -216,7 +216,7 @@ Settings are in `.env.example` (model names, requests per minute, daily cap, tur
 | `sosync/sim.py`, `metrics.py` | Runs, frames for replay, scoring against the truth |
 | `sosync/server.py`, `static/` | FastAPI server and the control-room UI (plain HTML/CSS/JS, SVG map) |
 | `evals/run_eval.py` | The evaluation |
-| `app.py`, `.vercelignore` | Hosting on Vercel: in hosted mode the browser keeps the run and the server rebuilds it on each request |
+| `app.py`, `.vercelignore` | Hosting on Vercel: in hosted mode the browser keeps the run (including each turn's AI output) and any server instance rebuilds it on each request, replaying recorded AI turns without calling the model again |
 | `demo_runs/` | Recorded AI runs anyone can replay |
 | `tests/` | Offline tests with a fake model |
 

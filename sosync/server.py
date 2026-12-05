@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from . import city, config, llm, scenario
 from .control import ActionError
 from .sim import Simulation, list_runs, load_run
-from .strategies import STRATEGIES
+from .strategies import STRATEGIES, RecordedAI
 
 app = FastAPI(title="SOSync")
 
@@ -101,7 +101,7 @@ def get_config():
             "daily_cap": config.DAILY_CALL_CAP, "tick": config.TICK_MINUTES, "sim_end": city.clock(scenario.SIM_END),
             "serverless": config.SERVERLESS,
             "strategies": [{"name": s.name, "label": s.label, "uses_ai": s.uses_ai} for s in STRATEGIES.values()
-                           if not (config.SERVERLESS and s.uses_ai)]}
+                           if not (config.SERVERLESS and s.uses_ai and not config.has_api_credentials())]}
 
 
 @app.get("/api/state")
@@ -219,7 +219,8 @@ def decide(approval_id: str, body: Decision):
 # --- hosted (serverless) mode ----------------------------------------------------------------------
 # The browser keeps the run as a small log: flood, strategy, commander, how many turns, and what the user did
 # after which turn (approvals, typed messages). The no-AI strategies are deterministic, so the server rebuilds
-# exactly the same state from that log. A warm instance keeps recent runs to step on from instead of rebuilding.
+# exactly the same state from that log. For the AI agent the log also holds each turn's AI output (RecordedAI),
+# which is replayed instead of asking the model again. A warm instance keeps recent runs to step on from.
 
 class SessionAction(BaseModel):
     at: int
@@ -239,6 +240,7 @@ class Session(BaseModel):
     since_message: int = 0
     since_event: int = 0
     since_trace: int = 0
+    ai_log: dict[int, dict] = {}
 
 
 class _Built:
@@ -271,42 +273,58 @@ def _apply(b: _Built, actions: list[SessionAction]) -> None:
 
 @app.post("/api/session")
 def session(body: Session):
-    if body.strategy not in STRATEGIES or STRATEGIES[body.strategy].uses_ai:
-        raise ActionError("The online demo runs the no-AI strategies live; AI runs can be watched under Replay.")
-    if not 1 <= body.seed <= 999 or len(body.actions) > 300 or len(body.nonce) > 40:
+    if body.strategy not in STRATEGIES:
+        raise ActionError("Unknown strategy.")
+    ai = STRATEGIES[body.strategy].uses_ai
+    if ai and not config.has_api_credentials():
+        raise ActionError("This site has no AI key, so it runs the no-AI strategies live; AI runs can be watched "
+                          "under Replay.")
+    if not 1 <= body.seed <= 999 or len(body.actions) > 300 or len(body.nonce) > 40 or len(body.ai_log) > 40:
         raise ActionError("Invalid run.")
     commander = "auto" if body.commander == "auto" else "human"
     key = json.dumps([body.nonce, body.seed, body.strategy, commander])
     actions = sorted(body.actions, key=lambda a: a.at)
-    with _cache_lock:
+    with _cache_lock:  # held only to take the run out: an AI turn takes seconds, other visitors shouldn't wait
         b = _cache.pop(key, None)
-        # reuse a warm run only if it hasn't gone past the requested turn and saw the same actions so far
-        if b is not None and (b.sim.turn > body.turns or any(
-                i not in b.applied for i, a in enumerate(actions) if a.at < b.sim.turn)
-                or len(b.applied) > len(actions)):
-            b = None
-        if b is None:
-            b = _Built(Simulation(body.seed, body.strategy, commander))
-            b.sim.run_id = key
-        sim = b.sim
-        target = max(0, min(body.turns, sim.total_turns))
+    # reuse a warm run only if it hasn't gone past the requested turn and saw the same actions so far
+    if b is not None and (b.sim.turn > body.turns or any(
+            i not in b.applied for i, a in enumerate(actions) if a.at < b.sim.turn)
+            or len(b.applied) > len(actions)):
+        b = None
+    if b is None:
+        b = _Built(Simulation(body.seed, body.strategy, commander))
+        b.sim.run_id = key
+        if ai:
+            b.sim.strategy = RecordedAI(b.sim.room)
+    sim = b.sim
+    if ai:
+        for t, rec in body.ai_log.items():
+            sim.strategy.log.setdefault(t, rec)
+        live_before = sim.strategy.live_turns
+    target = max(0, min(body.turns, sim.total_turns))
+    _apply(b, actions)
+    while sim.turn < target and not sim.finished:
+        sim.step()
         _apply(b, actions)
-        while sim.turn < target and not sim.finished:
-            sim.step()
-            _apply(b, actions)
+        if ai and sim.strategy.live_turns > live_before:
+            break  # at most one turn with model calls per request
+    with _cache_lock:
         _cache[key] = b
         while len(_cache) > 6:
             _cache.popitem(last=False)
-        room = sim.room
-        msgs = list(room.messages.values())
-        return {
-            "playing": False, "busy": False, "error": "", "saved": "", "calls_today": 0, "has_key": False,
-            "run": {"id": f"{body.nonce}-{body.seed}-{body.strategy}-{commander}", "seed": sim.seed,
-                    "strategy": sim.strategy_name, "strategy_label": STRATEGIES[sim.strategy_name].label,
-                    "commander": commander},
-            "frame": sim.frames[-1],
-            "messages": msgs[body.since_message:], "message_total": len(msgs),
-            "events": room.events[body.since_event:], "event_total": len(room.events),
-            "trace": room.trace[body.since_trace:], "trace_total": len(room.trace),
-            "result": sim.result() if sim.finished else None,
-        }
+    room = sim.room
+    msgs = list(room.messages.values())
+    return {
+        "playing": False, "busy": False, "error": "", "saved": "", "calls_today": llm.calls_today(),
+        "has_key": config.has_api_credentials(),
+        # the AI output of turns the browser doesn't have yet, for it to send back next time
+        "ai_log": {t: r for t, r in sim.strategy.log.items() if t not in body.ai_log} if ai else {},
+        "run": {"id": f"{body.nonce}-{body.seed}-{body.strategy}-{commander}", "seed": sim.seed,
+                "strategy": sim.strategy_name, "strategy_label": STRATEGIES[sim.strategy_name].label,
+                "commander": commander},
+        "frame": sim.frames[-1],
+        "messages": msgs[body.since_message:], "message_total": len(msgs),
+        "events": room.events[body.since_event:], "event_total": len(room.events),
+        "trace": room.trace[body.since_trace:], "trace_total": len(room.trace),
+        "result": sim.result() if sim.finished else None,
+    }

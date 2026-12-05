@@ -327,7 +327,9 @@ function render() {
   const note = f && f.mode_note;
   if (S.mode === "live") {
     const err = S.live.error;
-    const nokey = hosted() ? (S.sess ? "" : "Online demo: live runs use SOSync without AI (free, no key). Recorded runs of the AI agent are under Replay ★. To run the AI live, run SOSync on your computer with a free Gemini key (see GitHub).")
+    const nokey = hosted() ? (S.sess ? "" : S.config.has_key
+        ? "Online demo: choose “SOSync AI agent” to watch the AI run the control room live on Gemini's free tier (10–30 s per turn). If the free calls run out, it carries on with rules. Recorded AI runs are under Replay ★."
+        : "Online demo: live runs use SOSync without AI (free, no key). Recorded runs of the AI agent are under Replay ★. To run the AI live, run SOSync on your computer with a free Gemini key (see GitHub).")
       : S.config && !S.config.has_key ? "No AI key found. " + S.config.key_help : "";
     banner(err ? `Error: ${err}` : note || nokey, !!err);
   } else banner(note ? `Replay · ${note}` : "");
@@ -345,9 +347,14 @@ async function sessionState() {
   }
   if (!x.dirty || x.inflight) return null;
   x.dirty = false; x.inflight = true;
+  const thinking = x.strategy === "ai" && f && x.turns > f.turn;
+  if (thinking) { $("#btn-play").textContent = x.playing ? "⏸ Pause (thinking…)" : "Thinking…"; $("#btn-step").disabled = true; }
   try {
     const d = await api("/api/session", { nonce: x.nonce, seed: x.seed, strategy: x.strategy, commander: x.commander, turns: x.turns,
-      actions: x.actions, since_message: S.live.messages.length, since_event: S.live.events.length, since_trace: S.live.trace.length });
+      actions: x.actions, ai_log: x.ai_log, since_message: S.live.messages.length, since_event: S.live.events.length,
+      since_trace: S.live.trace.length });
+    Object.assign(x.ai_log, d.ai_log || {});  // the AI's output per turn: sent back so any server can rebuild the run
+    if (d.frame.turn < x.turns && !x.playing) x.turns = d.frame.turn;
     if (d.frame.finished) x.playing = false;
     d.playing = x.playing;
     return d;
@@ -569,7 +576,7 @@ function bind() {
     try {
       if (hosted()) {
         S.sess = { nonce: Math.random().toString(36).slice(2, 12), seed: +$("#seed").value, strategy: $("#strategy").value,
-                   commander: $("#commander").value, turns: 0, actions: [], playing: false, dirty: true };
+                   commander: $("#commander").value, turns: 0, actions: [], ai_log: {}, playing: false, dirty: true };
         S.live = { ...S.live, runId: null, messages: [], events: [], trace: [] }; S.seenMsgs.clear();
       } else await api("/api/run", { seed: +$("#seed").value, strategy: $("#strategy").value, commander: $("#commander").value });
       S.selCase = null; S.lastLevel = null; poll();

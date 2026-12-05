@@ -70,4 +70,32 @@ def test_the_hosted_session_rebuilds_the_same_run_whether_warm_or_cold():
     # incremental slices, and AI is refused in the hosted demo
     part = c.post("/api/session", json=base | {"turns": turns + 3, "actions": actions, "since_message": 5}).json()
     assert len(part["messages"]) == len(cold["messages"]) - 5
-    assert c.post("/api/session", json=base | {"strategy": "ai"}).status_code == 400
+
+
+def test_the_hosted_ai_run_is_rebuilt_from_the_browsers_log_without_calling_the_model(monkeypatch):
+    from sosync import config, llm
+    from tests.fakes import FakeModel
+    fake = FakeModel()
+    llm.set_backend(fake)
+    c = _client()
+    base = {"nonce": "ai1", "seed": 1, "strategy": "ai", "commander": "auto"}
+    log, st = {}, None
+    for turn in range(1, 6):
+        st = c.post("/api/session", json=base | {"turns": turn, "ai_log": log}).json()
+        assert st["frame"]["turn"] == turn
+        log |= st["ai_log"]
+    assert sorted(int(t) for t in log) == [1, 2, 3, 4, 5] and fake.calls > 0
+    # asking for several turns at once still makes at most one turn of model calls
+    jump = c.post("/api/session", json=base | {"nonce": "ai2", "turns": 4}).json()
+    assert jump["frame"]["turn"] == 1
+    # a fresh server instance rebuilds the first run from the log alone: same state, no model calls
+    server._cache.clear()
+    calls = fake.calls
+    cold = c.post("/api/session", json=base | {"turns": 5, "ai_log": log}).json()
+    assert fake.calls == calls
+    for k in ("cases", "resources", "approvals", "score", "links", "flags", "stats"):
+        assert cold["frame"][k] == st["frame"][k], k
+    assert cold["ai_log"] == {}
+    # without a key the hosted site refuses the AI strategy and offers the others
+    monkeypatch.setattr(config, "API_KEY", "")
+    assert c.post("/api/session", json=base | {"nonce": "ai3"}).status_code == 400
