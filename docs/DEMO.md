@@ -1,6 +1,6 @@
 # Demo video script (about 3½ minutes)
 
-Start SOSync (`.venv/bin/uvicorn sosync.server:app --port 8000`) and open http://localhost:8000. Scenes 3–5 run the AI agent live; scenes 6–10 use the recorded AI run from the **Replay** menu, so they always look the same. Record the screen with QuickTime (⇧⌘5) and edit in iMovie, both free.
+Open the live site https://sosync-dusky.vercel.app (or run it locally: `.venv/bin/uvicorn sosync.server:app --port 8000`, then http://localhost:8000). Scenes 3–5 run the AI agent live; scenes 6–10 use the recorded AI run from the **Replay** menu, so they always look the same. Record the screen with QuickTime (⇧⌘5) and edit in iMovie, both free.
 
 ## 1 · 0:00 – 0:20 · The problem
 
@@ -24,7 +24,7 @@ Start SOSync (`.venv/bin/uvicorn sosync.server:app --port 8000`) and open http:/
 
 ## 3 · 0:35 – 1:00 · Run it live with the AI
 
-1. **Replay** menu → **Live**.
+1. **Replay** menu → **Live**. A blue info bar says how to start; it disappears once the run starts.
 2. **Flood** → **Flood #1**.
 3. **Run by** → **SOSync AI agent**.
 4. **Commander** → **You approve**.
@@ -121,8 +121,8 @@ Start SOSync (`.venv/bin/uvicorn sosync.server:app --port 8000`) and open http:/
 ## 11 · 3:15 – 3:30 · Close
 
 1. Switch to the browser tab with **github.com/n1h4r1k4/sosync**.
-2. Scroll slowly past the live-demo link and down to the results table.
+2. Point at the live link **sosync-dusky.vercel.app**, then scroll slowly down to the results table.
 
-> SOSync is open source and free to run, on Gemini's free tier, or with no key at all.
+> SOSync is live on the web, and the AI runs right there in your browser, on Gemini's free tier. It costs nothing to run, and without a key it still works on rules.
 >
-> Try the live demo, or run it yourself. Everything is on GitHub. Thank you!
+> The live link, the code, the tests and the evaluation are all on GitHub. Thank you!
