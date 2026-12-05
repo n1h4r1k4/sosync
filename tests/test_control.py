@@ -182,3 +182,16 @@ def test_a_refused_message_does_not_stop_the_rest_being_filed(room):
     assert res["added"] == [same.id] and b.id in res["refused"]
     assert same.id in room.cases[cid].message_ids and b.id not in room.cases[cid].message_ids
     assert "not " + cid in room.refusals[b.id]
+
+
+def test_frames_are_snapshots_that_later_turns_do_not_change():
+    import json
+    from sosync.sim import Simulation
+    s = Simulation(seed=1, strategy="rules")
+    for _ in range(4):
+        s.step()
+    before = json.dumps(s.frames[2]["cases"]) + json.dumps(s.frames[2]["approvals"])
+    s.run()
+    assert json.dumps(s.frames[2]["cases"]) + json.dumps(s.frames[2]["approvals"]) == before
+    early = {c["id"]: c["message_ids"] for c in s.frames[2]["cases"]}
+    assert any(len(s.room.cases[cid].message_ids) > len(ids) for cid, ids in early.items())  # cases did grow later

@@ -77,6 +77,7 @@ function drawMap(f) {
   if (!f) { casesG.innerHTML = resG.innerHTML = routes.innerHTML = truth.innerHTML = ""; return; }
   const byId = Object.fromEntries(f.cases.map((c) => [c.id, c]));
   let h = "";
+  const areaSeen = {};  // several whole-ward cases share the ward centre: stack their labels instead of overprinting
   for (const c of f.cases) {
     if (c.status === "closed") continue;
     const p = c.place, cx = (p.x + 0.5) * CS, cy = (p.y + 0.5) * CS;
@@ -85,10 +86,11 @@ function drawMap(f) {
     const pulse = c.status === "open" && c.priority === "critical" ? " pulse" : "";
     const sel = S.selCase === c.id ? `<circle cx="${cx}" cy="${cy}" r="${r + 7}" fill="none" stroke="#2dd4bf" stroke-width="2"/>` : "";
     if (p.precision === "area") {
+      const k = (areaSeen[`${cx},${cy}`] = (areaSeen[`${cx},${cy}`] ?? -1) + 1);
       h += `<g class="case-pin" data-case="${c.id}" data-mk="${cx},${cy}"><title>${c.id}: ${esc(c.summary)} (location unknown: ${esc(p.label)})</title>
         <circle cx="${cx}" cy="${cy}" r="34" fill="${col}14" stroke="${col}" stroke-dasharray="5 4"/>
         <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" fill="${col}" font-weight="700">?</text>
-        <text x="${cx}" y="${cy + 48}" text-anchor="middle" font-size="10" fill="${col}">${c.id}</text>${sel}</g>`;
+        <text x="${cx}" y="${cy + 48 + 12 * k}" text-anchor="middle" font-size="10" fill="${col}">${c.id}</text>${sel}</g>`;
       continue;
     }
     h += `<g class="case-pin${pulse}" data-case="${c.id}" data-mk="${cx},${cy}"><title>${c.id}: ${ppl(c.people)}. ${esc(c.summary)}</title>

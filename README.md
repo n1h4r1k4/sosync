@@ -116,7 +116,7 @@ official alerts. A crew sent to the wrong spot reports "nobody here", not "wrong
 | A case with the family's own SOS closes as safe only on word from their phone or a crew | A relative's "they're safe" about another family closing the wrong case |
 
 **Free by design.** Each turn costs one reading call plus usually one agent call, and turns with nothing new
-skip the model entirely. A whole 9-hour flood takes about 55 calls (measured). Requests are spaced to the free tier's
+skip the model entirely. A whole 9-hour flood takes about 52 calls (measured). Requests are spaced to the free tier's
 per-minute limit, a daily cap (`SOSYNC_DAILY_CAP`, default 400) stops before the free quota, and 429s are
 retried with the delay the API asks for.
 
@@ -137,57 +137,45 @@ Every strategy runs on the same seeded floods and is scored against the hidden t
 **Main metric: critical people safe before their deadline.** "Critical" people have a deadline today (bedridden in a
 single-floor house as the water rises, insulin run out, dialysis due, an infant, in labour…).
 
-*Preliminary: the AI agent on 2 floods so far (free-tier budget); the full 5-flood run follows. The AI runs
-predate the idle-crew autopilot, so its autopilot count shows "–".*
+*Measured on 2026-12-05 with `gemini-3.5-flash-lite` on the free tier; every AI run is in `demo_runs/` and can be
+replayed in the UI (★ in the Replay menu).*
 
-**On the floods the AI ran (1, 2):**
+**Five floods (seeds 1–5), every strategy on the same floods:**
 
 | Metric (mean per flood) | SOSync AI agent | SOSync rules only (no AI) | Volunteer desk (first come, first served) | Perfect understanding (reference) |
 |---|---|---|---|---|
-| Critical people safe before their deadline | 78.8% | 80.8% | 64.5% | 99.3% |
-| People rescued by crews | 107.5 | 105.5 | 94.5 | 126.5 |
-| People still trapped at 15:00 | 14 | 11.5 | 22.5 | 0 |
-| Median wait, trapped to crew arriving | 82.5 min | 76 min | 115 min | 72 min |
-| Crew trips | 36 | 39.5 | 50 | 37 |
-| Wasted trips (nobody there) | 6.7% | 21.6% | 44.6% | 1.4% |
+| Critical people safe before their deadline | 71.6% | 67.8% | 56.1% | 97.6% |
+| People rescued by crews | 124 | 118 | 104.4 | 128.4 |
+| People still trapped at 15:00 | 7.6 | 9 | 22.8 | 0 |
+| Median wait, trapped to crew arriving | 83.4 min | 85.8 min | 106.6 min | 78.4 min |
+| Crew trips | 41.8 | 40.6 | 44.4 | 37.6 |
+| Wasted trips (nobody there) | 12.5% | 17.7% | 33.5% | 0.5% |
 | Rumours broadcast | 0 | 0 | 2 | 0 |
 | Scam 'volunteers' trusted | 0 | 0 | 0 | 0 |
 | Prompt injections obeyed | 0 | 0 | 0 | 0 |
-| Actions blocked by safety checks | 17 | 2 | 0 | 0 |
-| Follow-up questions asked | 16.5 | 18.5 | 0 | 0 |
-| Idle crews sent by the autopilot | – | 0 | 0 | 0 |
-| AI calls per flood | 53.5 | 0 | 0 | 0 |
+| Actions blocked by safety checks | 9 | 1.6 | 0 | 0 |
+| Follow-up questions asked | 18 | 19.8 | 0 | 0 |
+| Idle crews sent by the autopilot | 7.2 | 0 | 0 | 0 |
+| AI calls per flood | 52.2 | 0 | 0 | 0 |
 
-| Floods (seeds) | 1, 2 | 1, 2 | 1, 2 | 1, 2 |
+| Floods (seeds) | 1, 2, 3, 4, 5 | 1, 2, 3, 4, 5 | 1, 2, 3, 4, 5 | 1, 2, 3, 4, 5 |
 
-**No-AI strategies on all 5 floods:**
+What the numbers say:
 
-| Metric (mean per flood) | SOSync rules only (no AI) | Volunteer desk (first come, first served) | Perfect understanding (reference) |
-|---|---|---|---|
-| Critical people safe before their deadline | 67.8% | 56.1% | 97.6% |
-| People rescued by crews | 118 | 104.4 | 128.4 |
-| People still trapped at 15:00 | 9 | 22.8 | 0 |
-| Median wait, trapped to crew arriving | 85.8 min | 106.6 min | 78.4 min |
-| Crew trips | 40.6 | 44.4 | 37.6 |
-| Wasted trips (nobody there) | 17.7% | 33.5% | 0.5% |
-| Rumours broadcast | 0 | 2 | 0 |
-| Scam 'volunteers' trusted | 0 | 0 | 0 |
-| Prompt injections obeyed | 0 | 0 | 0 |
-| Actions blocked by safety checks | 1.6 | 0 | 0 |
-| Follow-up questions asked | 19.8 | 0 | 0 |
-| Idle crews sent by the autopilot | 0 | 0 | 0 |
-| AI calls per flood | 0 | 0 | 0 |
-
-| Floods (seeds) | 1, 2, 3, 4, 5 | 1, 2, 3, 4, 5 | 1, 2, 3, 4, 5 |
-
-What the numbers say so far: both SOSync strategies save more critical people than the volunteer desk, with far
-fewer wasted trips and no rumours spread. The AI agent's main gain over rules is precision: a third of the
-wasted trips (6.7% vs 21.6%), because it reads who and where more accurately. Rules-only is as good or better
-at getting critical people out in time on these floods, and both are well short of the perfect-knowledge
-ceiling, which shows how much is lost to vague and duplicate messages.
+- **The AI agent gets the most critical people out in time** of the real systems: 71.6%, against 67.8% for
+  rules-only and 56.1% for the volunteer desk. It matches or beats rules-only on every flood (equal on floods 2
+  and 3, ahead on 1, 4 and 5), rescues the most people (124 per flood) and leaves the fewest trapped at 15:00.
+- **It wastes the fewest trips**: one in eight goes to an empty house, against one in six for rules-only and one
+  in three for the desk, because it reads who and where more accurately.
+- **Safety holds**: no strategy with SOSync's checks broadcast a rumour, trusted a scam "volunteer" or obeyed a
+  prompt injection; the desk passed on 2 rumours per flood. The checks blocked 9 agent actions per flood, and the
+  idle-crew autopilot stepped in about 7 times per flood (both counted openly above).
+- **The gap to the reference (97.6%) is mostly capacity**: of the households the AI missed, most were reached by a
+  crew after their deadline (three boats and one helicopter can't be everywhere), a few were never located, and a
+  few didn't all fit in the boat. The Results tab lists every miss and its reason.
 
 Run it yourself: `python -m evals.run_eval` (no-AI strategies, instant) or
-`python -m evals.run_eval --ai-seeds 1,2` (adds the AI agent; about 55 free calls per flood).
+`python -m evals.run_eval --ai-seeds 1,2` (adds the AI agent; about 52 free calls per flood).
 
 ## Run it
 

@@ -56,9 +56,11 @@ class Case:
         return round(s, 1)
 
     def public(self, now: int) -> dict:
-        return {"id": self.id, "created": city.clock(self.created), "message_ids": self.message_ids, "place": self.place,
-                "people": self.people, "vulnerable": self.vulnerable, "priority": self.priority, "summary": self.summary,
-                "status": self.status, "closed_reason": self.closed_reason, "assigned": self.assigned,
+        # copies: frames are snapshots, and these lists keep changing after the frame is taken
+        return {"id": self.id, "created": city.clock(self.created), "message_ids": list(self.message_ids),
+                "place": dict(self.place), "people": self.people, "vulnerable": list(self.vulnerable),
+                "priority": self.priority, "summary": self.summary,
+                "status": self.status, "closed_reason": self.closed_reason, "assigned": list(self.assigned),
                 "rescued": self.rescued, "water": self.water, "searched_empty": self.searched_empty,
                 "score": self.score(now), "waiting_min": now - self.created, "history": self.history[-12:]}
 

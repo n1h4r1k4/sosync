@@ -67,7 +67,7 @@ class Simulation:
             "links": dict(room.msg_case),
             "flags": {k: v["label"] for k, v in room.flags.items()},
             "reads": {k: _short_read(v) for k, v in room.reads.items()},
-            "approvals": room.approvals[-30:],
+            "approvals": [dict(a) for a in room.approvals[-30:]],  # copies: an approval's status changes later
             "broadcasts": w.broadcasts[-10:],
             "replies": room.replies[-40:],
             "alerts": w.alerts_so_far(),
