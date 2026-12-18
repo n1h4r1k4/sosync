@@ -16,7 +16,7 @@ _PROMISE = re.compile(r"on (the|its|their) way|is coming|are coming|coming to yo
                       r"\beta\b|arriv|sent a boat|boat is|help is coming|aa rahi|aa raha|bhej di|varudhu|anupiyachu|"
                       r"vandhukittu", re.I)
 _SAFE = re.compile(r"\bsafe\b|rescued|reached (the )?(relief )?camp|took us|got out|nikal gaye|kootitu ponaanga|"
-                   r"safe ah|we are out|evacuated", re.I)
+                   r"safe ah|we are out|evacuated|सुरक्षित|பாதுகாப்பா", re.I)
 
 
 def money_or_links(text: str) -> list[str]:

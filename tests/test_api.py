@@ -48,9 +48,9 @@ def test_human_commander_decides_from_the_ui():
 def test_the_hosted_session_rebuilds_the_same_run_whether_warm_or_cold():
     c = _client()
     base = {"nonce": "t1", "seed": 1, "strategy": "rules", "commander": "human"}
-    # step forward one turn at a time until the helicopter request appears (flood 1 asks at 06:40)
+    # step forward one turn at a time until the planner's first helicopter request appears
     turns, st = 0, None
-    while turns < 6:
+    while turns < 30:
         turns += 1
         st = c.post("/api/session", json=base | {"turns": turns}).json()
         if any(a["status"] == "pending" for a in st["frame"]["approvals"]):

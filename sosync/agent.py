@@ -13,7 +13,7 @@ from . import city, config, llm
 from .control import ControlRoom, VULNERABLE, _people
 
 SYSTEM_PROMPT = """You are SOSync, the AI dispatcher in the flood-rescue control room of Neerpur, a city in India.
-Thousands of messages arrive in English, Hinglish and Tanglish. Your job: turn them into rescue cases, find where
+Thousands of messages arrive in many Indian languages and scripts, with typos and voice-to-text errors. Your job: turn them into rescue cases, find where
 people are, and send the right crews first, so the most vulnerable people are reached before it is too late.
 
 Each turn you get a situation report. Act on it with tools and finish with end_turn (a 1-2 sentence summary).
@@ -35,11 +35,15 @@ How to work:
 2. Priority: critical = bedridden, infant, pregnant, insulin, dialysis, disabled, injured, water at chest/neck, or a
    single-floor house (no terrace) with water at waist or above; high = elderly or water at waist; else normal.
    Raise the priority when updates say the water is rising.
-3. Dispatch free crews to the most urgent located cases, nearest crew first (use the ETAs). A busy crew can be
+3. Each located case shows "at risk by": when its people are likely to come to harm, estimated from the water
+   forecast at their place, their house (single floor, upstairs, terrace) and who is vulnerable. Open cases are
+   listed most urgent first: at risk soonest among those a crew can still reach in time. Dispatch free crews in
+   that order, nearest crew first (use the ETAs). A busy crew can be
    given its next job with dispatch; it goes there after dropping people at a camp. Don't send a second crew to a
    case unless it has more people than the seats already on the way.
-4. The helicopter (3 seats, few sorties, fast) is for critical cases that boats cannot reach soon: if a critical case
-   has no crew and the best boat ETA is over 30 min (or it has waited over 60 min), request_helicopter. The
+4. The helicopter (3 seats, few sorties, fast) is for cases no boat can reach before they are at risk: if a boat
+   would arrive after the "at risk by" time but the helicopter would not, request_helicopter. Each approval is good
+   for one sortie. The
    commander must approve it; then it flies there by itself. Don't let sorties go unused while critical cases wait.
 5. If a crew found nobody, the location may be wrong: ask the sender again before re-dispatching. If a question
    has had no answer for 30 min, ask a different sender of the same case (a relative or neighbour), or use the
@@ -206,6 +210,11 @@ def _case_line(room: ControlRoom, c) -> str:
              + (f" ({', '.join(c.vulnerable)})" if c.vulnerable else ""), loc]
     if c.water:
         parts.append(f"water {c.water}")
+    if c.refuge:
+        parts.append(c.refuge.replace("_", " "))
+    if c.dispatchable:
+        d = room.danger_at(c)
+        parts.append(f"at risk by {city.clock(d)}" if d is not None else "no danger expected today")
     parts.append(f"waiting {room.t - c.created} min")
     if c.assigned:
         parts.append("crew: " + ", ".join(c.assigned))
@@ -214,7 +223,7 @@ def _case_line(room: ControlRoom, c) -> str:
                       if r.kind != "helicopter" and r.status != "offline" and not r.phantom)
         parts.append("ETA " + ", ".join(f"{rid} {m}m" for m, rid in etas[:3]))
         heli = next((r for r in room.w.resources.values() if r.kind == "helicopter"), None)
-        if heli and (heli.sorties or 0) > 0 and c.priority in ("critical", "high"):
+        if heli and room.w.sorties_left(heli) > 0 and c.priority in ("critical", "high"):
             pending = any(a["case_id"] == c.id and a["status"] == "pending" for a in room.approvals)
             parts.append(f"helicopter ETA {room.w.eta(heli, p['x'], p['y'])}m" + (" (request pending)" if pending else " (needs approval)"))
     if c.searched_empty:
@@ -249,6 +258,8 @@ def _message_block(room: ControlRoom, mid: str) -> str:
             facts.append(", ".join(read["vulnerable"]))
         if read.get("water"):
             facts.append(f"water {read['water']}")
+        if read.get("refuge"):
+            facts.append(read["refuge"].replace("_", " "))
         if read.get("is_forward"):
             facts.append("FORWARD")
         if read.get("location"):
@@ -317,7 +328,7 @@ def build_report(room: ControlRoom, new_ids: list[str], turn: int, total: int) -
     lines += [_message_block(room, mid) for mid in new_ids] or ["none"]
     sugg = room.suggestions()
     if sugg:
-        lines += ["", "SUGGESTED BY THE DISPATCH PLANNER (simple rules: nearest free crew to the highest score). Follow them "
+        lines += ["", "SUGGESTED BY THE DISPATCH PLANNER (simple rules: nearest free crew to the case at risk soonest). Follow them "
                       "unless the messages tell you better: a duplicate, people already safe, a doubtful location, a wrong priority."]
         lines += [f"- {x['tool']}({', '.join(f'{k}={v!r}' for k, v in x['args'].items())})  because {x['why']}" for x in sugg]
     alerts = w.alerts_so_far()

@@ -13,6 +13,8 @@ def offline(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "RUNS_DIR", tmp_path / "runtime" / "runs")
     monkeypatch.setattr(config, "EVAL_RESULTS_DIR", tmp_path / "eval")
     monkeypatch.setattr(config, "API_KEY", "test-key")
+    # the control-room tests were written on the original message templates; the realistic wording has its own tests
+    monkeypatch.setattr(config, "MESSAGES", "templates")
     monkeypatch.setattr(llm, "_unsupported", set())
     fake = FakeModel()
     llm.set_backend(fake)

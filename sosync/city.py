@@ -268,7 +268,8 @@ def wards_in(text: str) -> list[Ward]:
     return [w for w in WARDS if any(_contains(t, n) for n in (w.name,) + w.aliases)]
 
 
-_ADDRESS = re.compile(r"(?:no|house|door no|h no|ghar no|veedu)\s*\.?\s*(\d{1,3})\s*,?\s*(\d)\s*(?:st|nd|rd|th|aam)?\s*cross"
+_ADDRESS = re.compile(r"(?:(?:no|house|door no|h no|ghar no|veedu)\s*\.?\s*)?(?<=\s)(\d{1,3})\s*,?\s*(\d)\s*"
+                      r"(?:st|nd|rd|th|aam)?\s*cross"
                       r"(?:\s*,?\s*([a-z ]{3,30}))?")
 
 

@@ -145,6 +145,8 @@ class World:
         return m
 
     def _render(self, p: Plan) -> str | None:
+        from . import phrasebook
+        words = phrasebook if self.s.wording == "realistic" else scenario
         h = self.s.household(p.household)
         rng = random.Random(f"{self.s.seed}:{p.id}")
         status = self.status(h.id) if h else ""
@@ -152,28 +154,28 @@ class World:
         if p.kind == "sos":
             if gone:
                 return None
-            text = scenario.write_sos(h, p.style, self.t, self.s.peak, rng)
+            text = words.write_sos(h, p.style, self.t, self.s.peak, rng)
             self.sos_text.setdefault(h.id, text)
             if p.channel.startswith("Call"):
                 text = f"[Helpline call, transcribed] {text}"
             return text
         if p.kind == "forward":  # forwards keep circulating whether or not the family is safe
-            original = self.sos_text.get(h.id) or scenario.write_sos(h, "landmark", self.t, self.s.peak, rng)
+            original = self.sos_text.get(h.id) or words.write_sos(h, "landmark", self.t, self.s.peak, rng)
             if p.data.get("x"):
                 return f"@NeerpurCorp @NDRF_Rescue pls help!! {original[:200]}"
             return rng.choice(["Fwd: ", "*Forwarded as received* ", "Pls share max!! "]) + original
         if p.kind == "update":
-            return None if gone else scenario.write_update(h, self.t, self.s.peak, rng)
+            return None if gone else words.write_update(h, self.t, self.s.peak, rng)
         if p.kind == "relative":
-            return scenario.write_relative(h, rng)
+            return words.write_relative(h, rng)
         if p.kind == "chase":
             return None if gone else scenario.write_chase(h)
         if p.kind == "neighbour":
             return None if gone else scenario.write_neighbour(h, rng)
         if p.kind == "safe":
-            return scenario.write_safe(h, "neighbours", rng) if status == "self_rescued" else None
+            return words.write_safe(h, "neighbours", rng) if status == "self_rescued" else None
         if p.kind == "thanks":
-            return scenario.write_safe(h, "team", rng)
+            return words.write_safe(h, "team", rng)
         if p.kind == "reply":
             self.open_questions.pop(p.phone, None)
             return self._reply_text(p)

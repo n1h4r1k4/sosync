@@ -76,7 +76,10 @@ MAX_AGENT_STEPS = _env("MAX_STEPS", 3)     # model calls per control-room turn, 
 READ_BATCH_SIZE = _env("READ_BATCH", 25)   # messages per reading call
 
 # --- Simulation --------------------------------------------------------------------
-TICK_MINUTES = _env("TICK_MINUTES", 20)    # the control room meets every N simulated minutes
+TICK_MINUTES = _env("TICK_MINUTES", 20)
+# How the floods' messages are worded: "realistic" (8 languages and scripts, new phrasings, typos, voice notes; see
+# phrasebook.py) or "templates" (the first version's English/Hinglish/Tanglish templates the keyword rules were written on).
+MESSAGES = os.environ.get("SOSYNC_MESSAGES", "realistic").strip().lower()    # the control room meets every N simulated minutes
 DEFAULT_SEED = _env("SEED", 1)
 
 

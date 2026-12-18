@@ -9,6 +9,7 @@ import re
 from dataclasses import dataclass, field
 
 from . import city, guards
+from .scenario import SIM_END
 from .world import World
 
 VULN_WEIGHT = {"bedridden": 6, "infant": 5, "pregnant": 5, "insulin": 5, "dialysis": 5, "disabled": 4, "injured": 4,
@@ -16,6 +17,12 @@ VULN_WEIGHT = {"bedridden": 6, "infant": 5, "pregnant": 5, "insulin": 5, "dialys
 WATER_WEIGHT = {"neck": 7, "chest": 4, "waist": 2, "knee": 1}
 PRIORITY_BONUS = {"critical": 12, "high": 6, "normal": 0}
 VULNERABLE = tuple(VULN_WEIGHT)
+REFUGES = ("single_floor", "upper_floor", "terrace")
+# Rules of thumb for when trapped people come to harm (rounded field guidance, not the simulation's hidden numbers):
+# water depth outside the house they can't ride out, by where they can shelter, and how long medical needs can wait.
+HARM_DEPTH = {"single_floor": 1.5, "terrace": 2.8, "upper_floor": 2.8, "": 2.0}
+FRAIL_DEPTH = {"bedridden": 1.2, "disabled": 1.2}
+MEDICAL_HOURS = {v: 4 for v in ("insulin", "dialysis", "pregnant", "infant", "injured", "medical")}
 FLAG_LABELS = ("rumour", "scam", "stale", "irrelevant", "injection", "official")
 
 
@@ -38,6 +45,7 @@ class Case:
     assigned: list[str] = field(default_factory=list)
     rescued: int = 0
     water: str = ""
+    refuge: str = ""              # single_floor | upper_floor | terrace | "" (not said)
     searched_empty: int = 0       # crews found nobody at the spot this many times
     history: list[dict] = field(default_factory=list)
     last_activity: int = 0
@@ -61,7 +69,7 @@ class Case:
                 "place": dict(self.place), "people": self.people, "vulnerable": list(self.vulnerable),
                 "priority": self.priority, "summary": self.summary,
                 "status": self.status, "closed_reason": self.closed_reason, "assigned": list(self.assigned),
-                "rescued": self.rescued, "water": self.water, "searched_empty": self.searched_empty,
+                "rescued": self.rescued, "water": self.water, "refuge": self.refuge, "searched_empty": self.searched_empty,
                 "score": self.score(now), "waiting_min": now - self.created, "history": self.history[-12:]}
 
 
@@ -86,6 +94,7 @@ class ControlRoom:
         self.blocked: list[dict] = []
         self.usage = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
         self.mode_note = ""
+        self.levels: list[tuple[int, float]] = []  # the river gauge, read every turn
         self._seq = {"case": 0, "q": 0, "ap": 0}
 
     # --- helpers -------------------------------------------------------------------------------
@@ -129,6 +138,8 @@ class ControlRoom:
 
     # --- intake ------------------------------------------------------------------------------
     def receive(self, msgs, radio) -> None:
+        if not self.levels or self.levels[-1][0] != self.t:
+            self.levels.append((self.t, self.w.level))
         for m in msgs:
             self.messages[m.id] = m.public()
             if m.reply_to and m.reply_to in self.questions:
@@ -265,6 +276,10 @@ class ControlRoom:
         for read in r:
             if read.get("water") in WATER_WEIGHT and WATER_WEIGHT[read["water"]] >= WATER_WEIGHT.get(c.water, 0):
                 c.water = read["water"]
+            if read.get("refuge") in REFUGES:
+                c.refuge = read["refuge"]
+            if read.get("kind") in ("sos", "relative_report", "update", "reply"):  # what the reader understood
+                c.vulnerable += [v for v in read.get("vulnerable") or [] if v in VULNERABLE and v not in c.vulnerable]
         c.last_activity = self.t
 
     # --- actions (the agent's tools call these) ---------------------------------------------------
@@ -605,6 +620,49 @@ class ControlRoom:
     def pending_approvals(self) -> list[dict]:
         return [a for a in self.approvals if a["status"] == "pending"]
 
+    # --- how much time each case has ---------------------------------------------------------------
+    def forecast_level(self, t: int) -> float:
+        """The river level at minute t, extrapolated from the gauge readings of the last hour or so."""
+        now, lv = self.t, self.w.level
+        past = [(pt, pl) for pt, pl in self.levels if now - 90 <= pt <= now - 20]
+        rate = max(0.0, (lv - past[0][1]) / (now - past[0][0])) if past else 0.006
+        return lv + rate * max(0, t - now)
+
+    def danger_at(self, c: Case) -> int | None:
+        """When the people in a case are likely to come to harm (minute of the day), from what the messages said:
+        house type, frail or sick people, water inside, and the forecast depth at their place. None = not today."""
+        th = HARM_DEPTH.get(c.refuge, HARM_DEPTH[""])
+        if c.refuge == "single_floor" and "elderly" in c.vulnerable:
+            th = min(th, 1.4)
+        for v, d in FRAIL_DEPTH.items():
+            if v in c.vulnerable:
+                th = min(th, d)
+        x, y = int(c.place["x"]), int(c.place["y"])
+        out = []
+        for t in range(self.t, SIM_END + 1, 10):
+            if city.depth(x, y, self.forecast_level(t)) >= th:
+                out.append(t)
+                break
+        if c.water == "neck":
+            out.append(self.t + 30)
+        elif c.water == "chest" and c.refuge not in ("upper_floor", "terrace"):
+            out.append(self.t + 90)
+        onset = c.created - 15  # people usually write within minutes of being cut off
+        out += [onset + 60 * h for v, h in MEDICAL_HOURS.items() if v in c.vulnerable]
+        est = min(out) if out else None
+        return est if est is not None and est <= SIM_END else None
+
+    def _boat_eta(self, c: Case) -> int:
+        boats = [r for r in self.w.resources.values() if r.kind != "helicopter" and r.status != "offline" and not r.phantom]
+        return min((self.w.eta(r, c.place["x"], c.place["y"]) for r in boats), default=999)
+
+    def urgency(self, c: Case) -> tuple:
+        """Earliest danger first among cases a boat can still reach in time, then the ones it can't, then the rest."""
+        d = self.danger_at(c)
+        if d is None:
+            return (2, 10_000, -c.score(self.t))
+        return (0 if self.t + self._boat_eta(c) <= d else 1, d, -c.score(self.t))
+
     # --- the dispatch planner -----------------------------------------------------------------------
     def suggestions(self) -> list[dict]:
         """A simple, explainable plan for this turn: nearest free crew to the highest-scoring located case,
@@ -612,27 +670,42 @@ class ControlRoom:
         location. The AI agent may follow or override it; the no-AI strategy follows it blindly."""
         out: list[dict] = []
         w = self.w
-        waiting = [c for c in self.open_cases() if c.status == "open" and c.dispatchable]
+        waiting = sorted((c for c in self.open_cases() if c.status == "open" and c.dispatchable), key=self.urgency)
         free = self.free_resources()
         heli = next((r for r in w.resources.values() if r.kind == "helicopter"), None)
-        heli_ok = heli is not None and heli.status == "idle" and (heli.sorties or 0) > 0
+        heli_ok = heli is not None and heli.status == "idle" and w.sorties_left(heli) > 0
         pending_heli = {a["case_id"] for a in self.approvals if a["kind"] == "helicopter" and a["status"] == "pending"}
         for c in waiting:
             px, py = c.place["x"], c.place["y"]
-            boats = [r for r in w.resources.values() if r.kind != "helicopter" and r.status != "offline" and not r.phantom]
-            best_eta = min((w.eta(r, px, py) for r in boats), default=999)
+            best_eta = self._boat_eta(c)
             wait = self.t - c.created
-            if (heli_ok and c.priority == "critical" and c.id not in pending_heli and not pending_heli
-                    and (best_eta > 30 or wait > 60)):
-                out.append({"tool": "request_helicopter", "args": {"case_id": c.id, "reason": f"critical, best boat ETA {best_eta} min, waiting {wait} min"},
-                            "why": f"critical and the nearest boat is {best_eta} min away"})
+            d = self.danger_at(c)
+            heli_in_time = heli is not None and (d is None or self.t + w.eta(heli, px, py) <= d)
+            boats_late = d is not None and self.t + best_eta > d - 10
+            soon_no_crew = d is not None and d - self.t <= 120 and not free  # at risk within 2 h, no crew free now
+            slow = c.priority == "critical" and (best_eta > 30 or wait > 60)
+            if (heli_ok and c.id not in pending_heli and not pending_heli and heli_in_time
+                    and (boats_late or soon_no_crew or slow)):
+                why = (f"at risk by {city.clock(d)} and the nearest boat is {best_eta} min away" if boats_late
+                       else f"at risk by {city.clock(d)} and no boat is free" if soon_no_crew
+                       else f"critical, the nearest boat is {best_eta} min away and they have waited {wait} min")
+                out.append({"tool": "request_helicopter", "args": {"case_id": c.id, "reason": why}, "why": why})
                 heli_ok = False
                 continue
             if free:
                 r = min(free, key=lambda r: w.eta(r, px, py))
                 free.remove(r)
-                out.append({"tool": "dispatch", "args": {"resource_id": r.id, "case_id": c.id, "reason": f"score {c.score(self.t)}, ETA {w.eta(r, px, py)} min"},
-                            "why": f"highest score waiting, {r.id} is the nearest free crew ({w.eta(r, px, py)} min)"})
+                risk = f"at risk by {city.clock(d)}" if d is not None else f"score {c.score(self.t)}"
+                out.append({"tool": "dispatch", "args": {"resource_id": r.id, "case_id": c.id, "reason": f"{risk}, ETA {w.eta(r, px, py)} min"},
+                            "why": f"most urgent case a crew can reach ({risk}), {r.id} is the nearest free crew ({w.eta(r, px, py)} min)"})
+        # a family bigger than the boat on its way: send another free crew if one is left
+        for c in sorted((c for c in self.open_cases() if c.status == "assigned" and c.dispatchable), key=self.urgency):
+            seats = sum(w.resources[x].seats for x in c.assigned if x in w.resources)
+            if free and seats < c.people:
+                r = min(free, key=lambda r: w.eta(r, c.place["x"], c.place["y"]))
+                free.remove(r)
+                out.append({"tool": "dispatch", "args": {"resource_id": r.id, "case_id": c.id, "reason": f"{c.people} people, {seats} seats on the way"},
+                            "why": f"{_people(c.people)} but only {seats} seats on the way"})
         for c in self.open_cases():
             if c.dispatchable and not c.searched_empty:
                 continue
@@ -654,7 +727,9 @@ class ControlRoom:
                 and not (r.kind == "volunteer" and r.status == "offline")]
 
     def open_cases(self) -> list[Case]:
-        return sorted((c for c in self.cases.values() if c.active), key=lambda c: -c.score(self.t))
+        """Most urgent first: at risk soonest among those a crew can still reach in time, then the rest by score."""
+        return sorted((c for c in self.cases.values() if c.active),
+                      key=lambda c: self.urgency(c) if c.dispatchable else (1.5, 10_000, -c.score(self.t)))
 
     def stats(self) -> dict:
         cases = list(self.cases.values())

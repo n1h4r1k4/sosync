@@ -36,7 +36,7 @@ class Household:
     self_rescue: int | None   # minute neighbours get them out, if they do
     landmark: str | None      # nearby landmark id
     relation: str             # behind | near | opposite | next to
-    lang: str                 # english | hinglish | tanglish
+    lang: str                 # english | hinglish | tanglish (+ hindi, tamil, tenglish, manglish, banglish: phrasebook.py)
     phone: str
     reachable: bool           # answers follow-up questions
     kin: str                  # how a relative refers to them ("parents", ...)
@@ -84,6 +84,7 @@ class Scenario:
     plans: list[Plan]
     alerts: list[Alert]
     resources: list[dict]
+    wording: str = "templates"   # templates | realistic (see phrasebook.py)
 
     def level(self, t: float) -> float:
         return water_level(t, self.peak)
@@ -391,7 +392,13 @@ def _pick_cells(rng: random.Random, peak: float, n: int) -> list[tuple[int, int]
     return chosen
 
 
-def generate(seed: int, households: int = 30) -> Scenario:
+def generate(seed: int, households: int = 30, wording: str | None = None) -> Scenario:
+    from . import config, phrasebook
+    wording = wording or config.MESSAGES
+    if wording not in ("templates", "realistic"):
+        wording = "realistic"
+    langs = (list(phrasebook.LANGS), list(phrasebook.LANGS.values())) if wording == "realistic" else \
+        (["english", "hinglish", "tanglish"], [0.35, 0.3, 0.35])
     rng = random.Random(seed)
     peak = round(rng.uniform(3.5, 3.9), 2)
     used_phones: set = set()
@@ -429,7 +436,7 @@ def generate(seed: int, households: int = 30) -> Scenario:
             vulnerable=vulnerable, refuge=refuge, onset=onset, deadline=deadline,
             self_rescue=self_rescue if self_rescue and self_rescue < SIM_END else None,
             landmark=lm.id if lm else None, relation=rng.choice(["behind", "near", "opposite", "next to"]),
-            lang=rng.choices(["english", "hinglish", "tanglish"], [0.35, 0.3, 0.35])[0],
+            lang=rng.choices(*langs)[0],  # one draw either way, so both wordings describe the same flood
             phone=_phone(rng, used_phones), reachable=rng.random() < 0.8,
             kin=rng.choice(["parents", "grandparents", "sister's family", "uncle's family"]),
             relative=names[(i + 17) % len(names)], relative_phone=_phone(rng, used_phones),
@@ -504,7 +511,8 @@ def generate(seed: int, households: int = 30) -> Scenario:
         {"id": "B3", "kind": "boat", "name": "Rescue boat 3", "seats": 6, "speed": 1.2, "at": "L05"},
         {"id": "H1", "kind": "helicopter", "name": "IAF helicopter", "seats": 3, "speed": 12.0, "at": "L01", "sorties": 3},
     ]
-    return Scenario(seed=seed, peak=peak, households=homes, plans=plans, alerts=alerts, resources=resources)
+    return Scenario(seed=seed, peak=peak, households=homes, plans=plans, alerts=alerts, resources=resources,
+                    wording=wording)
 
 
 def summary(s: Scenario) -> dict:
