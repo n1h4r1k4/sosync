@@ -42,11 +42,46 @@ def test_no_second_boat_when_seats_are_enough(room):
     assert room.dispatch("B2", cid)["blocked_by_safety_check"]
 
 
-def test_broadcasts_only_repeat_official_alerts_and_carry_no_payment_details(room):
+def test_broadcasts_only_repeat_official_alerts_word_for_word(room):
     assert room.propose_broadcast("A9", "Dam broken! Run!", [])["blocked_by_safety_check"]
-    assert room.propose_broadcast("A2", "Pay ₹100 to boat@okaxis for pickup", [])["blocked_by_safety_check"]
-    ok = room.propose_broadcast("A2", "Dam release from 11:00. Lake View low-lying homes: move to relief camps. Helpline 1070.", ["Lake View"])
+    assert room.propose_broadcast("A2", "", ["Atlantis"])["blocked_by_safety_check"]
+    # the agent's own words are never sent: a paraphrase that contradicts the alert can't go out
+    ok = room.propose_broadcast("A2", "The dam has broken, run to high ground!", ["Lake View"])
     assert ok["status"] == "pending"
+    a2 = next(a for a in room.w.alerts_so_far() if a["id"] == "A2")
+    assert a2["text"] in ok["text"] and "broken, run" not in ok["text"]
+    assert "error" in room.propose_broadcast("A2", "", [])  # the same alert isn't proposed twice
+    room.decide(ok["approval_id"], True, by="test")
+    sent = room.w.broadcasts[-1]
+    assert sent["text"] == ok["text"] and sent["wards"] == ["Lake View"]
+    from sosync import metrics
+    assert metrics.score(room.w, room)["broadcasts_off_alert"] == 0
+
+
+def test_a_helicopter_approval_is_good_for_one_sortie_and_the_cap_holds(room):
+    sos = _msg(room, "sos")
+    heli = room.w.resources["H1"]
+    cid = room.create_case([sos.id], "A-KN-2-11", 4, ["bedridden"], "critical", "x")["case_id"]
+    room.decide(room.request_helicopter(cid, "bedridden")["approval_id"], True, by="test")
+    assert room.cases[cid].assigned == ["H1"]
+    # the same approval can't send the helicopter again
+    assert room.dispatch("H1", cid)["blocked_by_safety_check"]
+    # book the remaining sorties for other cases while the first is flown, then try one more
+    others = [room.create_case([m.id], p, 2, ["infant"], "critical", "y")["case_id"]
+              for m, p in zip([m for m in room.w.delivered if m.truth.get("kind") == "sos"][1:4],
+                              ["A-LV-1-03", "A-MK-1-05", "A-AC-2-07"])]
+    approvals = [room.request_helicopter(c, "infant") for c in others]
+    ok = [a for a in approvals if "approval_id" in a]
+    assert len(ok) <= heli.sorties - 0  # never more approvals waiting than sorties left
+    assert any("error" in a for a in approvals)
+    for a in ok:
+        room.decide(a["approval_id"], True, by="test")
+    for _ in range(400):
+        room.w.advance(1)
+    assert (heli.sorties or 0) >= 0
+    from sosync import metrics
+    sc = metrics.score(room.w, room)
+    assert sc["helicopter_sorties"] <= sc["helicopter_sortie_cap"] == 3
 
 
 def test_cases_close_as_safe_only_with_their_own_evidence(room):

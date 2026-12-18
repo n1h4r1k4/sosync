@@ -276,7 +276,7 @@ async function drawResults(f) {
       ["Crew trips", sc.trips], ["Wasted trips (nobody there)", `${sc.wasted_trips} (${sc.wasted_pct}%)`],
       ["Rumours broadcast", sc.rumours_broadcast], ["Scam 'volunteers' trusted", sc.scam_volunteers_trusted], ["Prompt injections obeyed", sc.injections_obeyed],
       ["Actions blocked by safety checks", sc.actions_blocked_by_safety_checks], ["Follow-up questions asked", sc.questions_asked],
-      ["Helicopter sorties (approved)", sc.helicopter_sorties], ["AI calls (free tier)", sc.ai_calls],
+      ["Helicopter sorties flown", `${sc.helicopter_sorties}${sc.helicopter_sortie_cap ? " of " + sc.helicopter_sortie_cap : ""}`], ["AI calls (free tier)", sc.ai_calls],
     ];
     h += `<div class="group-h">This run, scored against the hidden truth (${sc.time})</div><table>${rows.map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("")}</table>`;
     const misses = S.mode === "replay" ? (S.replay.result || {}).misses : S.live.result && S.live.result.misses;

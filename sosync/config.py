@@ -68,6 +68,9 @@ MAX_RETRIES = _env("RETRIES", 4)
 REQUEST_TIMEOUT = 180  # seconds
 MAX_TOKENS = 12000
 
+# Signs the AI turns the hosted site's browsers keep (see server.py). Falls back to a key derived from the API key.
+LOG_SECRET = os.environ.get("SOSYNC_LOG_SECRET", "")
+
 # --- Agent limits ------------------------------------------------------------------
 MAX_AGENT_STEPS = _env("MAX_STEPS", 3)     # model calls per control-room turn, at most
 READ_BATCH_SIZE = _env("READ_BATCH", 25)   # messages per reading call

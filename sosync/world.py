@@ -271,7 +271,7 @@ class World:
             r.status = "offline"
             self._report(r, case_id, "no_answer", f"{r.name} did not answer the dispatch call.")
             return {"error": f"{rid} is not answering."}
-        if r.kind == "helicopter" and (r.sorties or 0) <= 0 and r.status == "idle":
+        if r.kind == "helicopter" and self.sorties_left(r) <= 0:
             return {"error": "The helicopter has no sorties left today."}
         if r.status == "idle":
             self._start(r, job)
@@ -294,8 +294,15 @@ class World:
             r.status, r.case_id, r.target, r.expect = "idle", None, None, set()
         r.queue.clear()
 
+    def sorties_left(self, r: Resource) -> int:
+        """Helicopter sorties not yet flown or booked (a queued job is a booked sortie)."""
+        return (r.sorties or 0) - len(r.queue) if r.kind == "helicopter" else 1
+
     def _start(self, r: Resource, job: dict) -> None:
         if r.kind == "helicopter":
+            if (r.sorties or 0) <= 0:  # never fly past the cap, whatever was queued
+                self._report(r, job["case_id"], "no_answer", f"{r.name} has no sorties left today.")
+                return
             r.sorties = (r.sorties or 0) - 1
         r.status, r.case_id, r.target, r.expect = "to_case", job["case_id"], (job["x"], job["y"]), job["expect"]
 

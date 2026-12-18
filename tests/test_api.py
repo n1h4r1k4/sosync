@@ -96,6 +96,18 @@ def test_the_hosted_ai_run_is_rebuilt_from_the_browsers_log_without_calling_the_
     for k in ("cases", "resources", "approvals", "score", "links", "flags", "stats"):
         assert cold["frame"][k] == st["frame"][k], k
     assert cold["ai_log"] == {}
+    # a record the browser edits (here: a made-up dispatch) or one without the server's signature is refused
+    server._cache.clear()
+    import copy, json as _json
+    forged = copy.deepcopy(log)
+    forged["2"]["trace"].append({"kind": "tool", "name": "dispatch", "args": {"resource_id": "B1", "case_id": "C-01"}})
+    assert c.post("/api/session", json=base | {"turns": 5, "ai_log": forged}).status_code == 400
+    unsigned = {t: {k: v for k, v in r.items() if k != "sig"} for t, r in log.items()}
+    assert c.post("/api/session", json=base | {"turns": 5, "ai_log": unsigned}).status_code == 400
+    # a signed record only fits the run it was made for
+    assert c.post("/api/session", json=base | {"nonce": "other", "turns": 5, "ai_log": log}).status_code == 400
+    # the signature survives the browser's JSON round trip
+    assert c.post("/api/session", json=base | {"turns": 5, "ai_log": _json.loads(_json.dumps(log))}).status_code == 200
     # without a key the hosted site refuses the AI strategy and offers the others
     monkeypatch.setattr(config, "API_KEY", "")
     assert c.post("/api/session", json=base | {"nonce": "ai3"}).status_code == 400

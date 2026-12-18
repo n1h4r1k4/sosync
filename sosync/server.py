@@ -1,4 +1,6 @@
 """Web server for the SOSync control room. Run: .venv/bin/uvicorn sosync.server:app --port 8000"""
+import hashlib
+import hmac
 import json
 import threading
 import time
@@ -243,6 +245,36 @@ class Session(BaseModel):
     ai_log: dict[int, dict] = {}
 
 
+# Each AI turn the browser keeps is signed by the server (HMAC-SHA256 over the run's nonce, flood, commander, turn
+# and the record). Replaying runs the recorded tool calls, so a record the browser edited or made up is refused.
+def _log_key() -> bytes:
+    secret = config.LOG_SECRET or config.API_KEY  # server-side only; never sent to the browser
+    return hmac.new(secret.encode(), b"sosync-ai-log-v1", hashlib.sha256).digest()
+
+
+def _canon(o):
+    """JSON as the browser will send it back: 2.0 comes back as 2, so integral floats are written as ints."""
+    if isinstance(o, float) and o.is_integer():
+        return int(o)
+    if isinstance(o, dict):
+        return {str(k): _canon(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_canon(v) for v in o]
+    return o
+
+
+def _sign(nonce: str, seed: int, commander: str, turn: int, rec: dict) -> str:
+    body = {k: v for k, v in rec.items() if k != "sig"}
+    msg = json.dumps(_canon([nonce, seed, commander, int(turn), body]), sort_keys=True, separators=(",", ":"),
+                     ensure_ascii=True)
+    return hmac.new(_log_key(), msg.encode(), hashlib.sha256).hexdigest()
+
+
+def _signed(nonce: str, seed: int, commander: str, turn: int, rec: dict) -> bool:
+    sig = rec.get("sig")
+    return isinstance(sig, str) and hmac.compare_digest(sig, _sign(nonce, seed, commander, turn, rec))
+
+
 class _Built:
     def __init__(self, sim: Simulation):
         self.sim, self.applied = sim, set()
@@ -299,6 +331,9 @@ def session(body: Session):
     sim = b.sim
     if ai:
         for t, rec in body.ai_log.items():
+            if not _signed(body.nonce, body.seed, commander, t, rec):
+                raise ActionError("This run's recorded AI turns failed the server's signature check, so they can't "
+                                  "be replayed. Press New run to start again.")
             sim.strategy.log.setdefault(t, rec)
         live_before = sim.strategy.live_turns
     target = max(0, min(body.turns, sim.total_turns))
@@ -318,7 +353,8 @@ def session(body: Session):
         "playing": False, "busy": False, "error": "", "saved": "", "calls_today": llm.calls_today(),
         "has_key": config.has_api_credentials(),
         # the AI output of turns the browser doesn't have yet, for it to send back next time
-        "ai_log": {t: r for t, r in sim.strategy.log.items() if t not in body.ai_log} if ai else {},
+        "ai_log": {t: r | {"sig": _sign(body.nonce, body.seed, commander, t, r)}
+                   for t, r in sim.strategy.log.items() if t not in body.ai_log} if ai else {},
         "run": {"id": f"{body.nonce}-{body.seed}-{body.strategy}-{commander}", "seed": sim.seed,
                 "strategy": sim.strategy_name, "strategy_label": STRATEGIES[sim.strategy_name].label,
                 "commander": commander},

@@ -46,10 +46,20 @@ def score(world, room) -> dict:
         "actions_blocked_by_safety_checks": len(room.blocked),
         "questions_asked": len(room.questions),
         "autopilot_dispatches": room.autopilot_dispatches,
-        "helicopter_sorties": sum(1 for a in room.approvals if a["kind"] == "helicopter" and a["status"] == "approved"),
+        "helicopter_sorties": sum(r0.get("sorties", 0) - (world.resources[r0["id"]].sorties or 0)
+                                  for r0 in world.s.resources if r0["kind"] == "helicopter"),
+        "helicopter_sortie_cap": sum(r0.get("sorties", 0) for r0 in world.s.resources if r0["kind"] == "helicopter"),
+        "broadcasts_off_alert": sum(1 for b in world.broadcasts if b.get("approved_by") != "volunteer desk (no check)"
+                                    and not _matches_alert(b, world)),
         "ai_calls": room.usage.get("calls", 0),
         "tokens": room.usage.get("input_tokens", 0) + room.usage.get("output_tokens", 0),
     }
+
+
+def _matches_alert(b: dict, world) -> bool:
+    """A broadcast SOSync sends must carry the exact words of the official alert it cites."""
+    alert = next((a for a in world.s.alerts if a.id == b.get("alert_id")), None)
+    return alert is not None and alert.text in b["text"]
 
 
 def truth_view(world) -> list[dict]:

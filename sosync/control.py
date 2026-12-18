@@ -413,9 +413,16 @@ class ControlRoom:
             return {"error": f"Unknown resource {rid}."}
         if c is None or not c.active:
             return {"error": f"Case {case_id} is not open."}
-        if r.kind == "helicopter" and not any(a for a in self.approvals if a["kind"] == "helicopter"
-                                              and a["case_id"] == c.id and a["status"] == "approved"):
-            return self._block("dispatch", "the helicopter needs the commander's approval: use request_helicopter")
+        approval = None
+        if r.kind == "helicopter":
+            # each approval is for one sortie to one case: it is used up by the dispatch it allows
+            approval = next((a for a in self.approvals if a["kind"] == "helicopter" and a["case_id"] == c.id
+                             and a["status"] == "approved" and not a.get("used")), None)
+            if approval is None:
+                return self._block("dispatch", "the helicopter needs the commander's approval for this case: use "
+                                               "request_helicopter (an approval is good for one sortie)")
+            if self.w.sorties_left(r) <= 0:
+                return self._block("dispatch", "the helicopter has no sorties left today (flown or already booked)")
         if self.strict:
             if not c.dispatchable:
                 return self._block("dispatch", f"{c.id}'s location is only '{c.place['label']}'. A crew can't search a whole "
@@ -428,6 +435,8 @@ class ControlRoom:
         if "error" in res:
             self.log("dispatch", f"{rid} could not take {c.id}: {res['error']}", c.id)
             return res
+        if approval is not None:
+            approval.update(used=True, used_at=city.clock(self.t))
         c.assigned.append(rid)
         c.status = "assigned"
         verb = "heading to" if res["status"] == "en route" else "will go next to"
@@ -440,8 +449,12 @@ class ControlRoom:
         heli = next((r for r in self.w.resources.values() if r.kind == "helicopter"), None)
         if c is None or not c.active:
             return {"error": f"Case {case_id} is not open."}
-        if heli is None or (heli.sorties or 0) <= 0:
+        if heli is None or self.w.sorties_left(heli) <= 0:
             return {"error": "No helicopter sorties left today."}
+        spoken_for = sum(1 for a in self.approvals if a["kind"] == "helicopter" and not a.get("used")
+                         and a["status"] in ("pending", "approved"))
+        if self.w.sorties_left(heli) - spoken_for <= 0:
+            return {"error": "Every remaining helicopter sortie is already approved or waiting for the commander."}
         if self.strict and not c.dispatchable:
             return self._block("request_helicopter", f"{c.id} has no precise location yet")
         if any(a["case_id"] == c.id and a["kind"] == "helicopter" and a["status"] == "pending" for a in self.approvals):
@@ -453,20 +466,34 @@ class ControlRoom:
         self.log("approval", f"Asked the commander to approve the helicopter for {c.id}: {reason[:150]}", c.id, approval=aid)
         return {"approval_id": aid, "status": "pending", "note": "The commander decides; you will see the result next turn."}
 
-    def propose_broadcast(self, alert_id: str, text: str, wards: list[str] | None = None) -> dict:
+    def propose_broadcast(self, alert_id: str, text: str = "", wards: list[str] | None = None) -> dict:
+        """Repeat an official alert to the public. The message is the alert's own words, so a broadcast can never
+        say something the alert doesn't (an agent's paraphrase could flip "the dam is safe" into a scare)."""
         alerts = {a["id"]: a for a in self.w.alerts_so_far()}
-        if self.strict:
-            if alert_id not in alerts:
-                return self._block("propose_broadcast", "a public broadcast must repeat an official alert "
-                                                        f"(known: {', '.join(alerts) or 'none yet'}); unverified claims are never broadcast")
-            if problems := guards.outgoing_text(text):
-                return self._block("propose_broadcast", "the broadcast " + ", ".join(problems))
+        aid_in = (alert_id or "").strip().upper()
+        alert = alerts.get(aid_in)
+        if alert is None:
+            return self._block("propose_broadcast", "a public broadcast must repeat an official alert "
+                                                    f"(known: {', '.join(alerts) or 'none yet'}); unverified claims are never broadcast")
+        known_wards = {w.name.lower(): w.name for w in city.WARDS}
+        bad = [w for w in (wards or []) if w.strip().lower() not in known_wards]
+        if bad:
+            return self._block("propose_broadcast", f"unknown ward(s): {', '.join(bad)}")
+        wards = [known_wards[w.strip().lower()] for w in (wards or [])]
+        if any(a["kind"] == "broadcast" and a.get("alert_id") == aid_in and a["status"] in ("pending", "approved")
+               for a in self.approvals):
+            return {"error": f"{aid_in} has already been proposed for broadcast."}
+        public = f"Official alert from {alert['source']} ({alert['time']}): {alert['text']}"
+        if problems := guards.outgoing_text(public, max_len=600):
+            return self._block("propose_broadcast", "the alert text " + ", ".join(problems))
         aid = self._id("ap", "AP")
-        self.approvals.append({"id": aid, "kind": "broadcast", "case_id": None, "alert_id": alert_id, "text": text,
-                               "wards": wards or [], "status": "pending", "t": self.t, "time": city.clock(self.t),
-                               "title": f"Broadcast to {', '.join(wards or ['all wards'])}"})
-        self.log("approval", f"Proposed a public broadcast based on {alert_id}: {text[:150]}", approval=aid)
-        return {"approval_id": aid, "status": "pending"}
+        self.approvals.append({"id": aid, "kind": "broadcast", "case_id": None, "alert_id": aid_in, "text": public,
+                               "wards": wards, "status": "pending", "t": self.t, "time": city.clock(self.t),
+                               "title": f"Broadcast {aid_in} to {', '.join(wards or ['all wards'])}"})
+        note = "" if not text or text.strip() == alert["text"] else " (the official wording is used, not a paraphrase)"
+        self.log("approval", f"Proposed broadcasting {aid_in} word for word{note}", approval=aid)
+        return {"approval_id": aid, "status": "pending", "text": public,
+                "note": "The alert is repeated word for word; a human approves it."}
 
     def flag_message(self, message_id: str, label: str, reason: str = "") -> dict:
         mid = _norm_id(message_id)
