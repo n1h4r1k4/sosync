@@ -148,6 +148,14 @@ def get_eval():
     return {"available": True, **json.loads(path.read_text())}
 
 
+@app.get("/api/eval/reading")
+def get_reading_eval():
+    path = config.EVAL_RESULTS_DIR / "reading.json"
+    if not path.exists():
+        return {"available": False}
+    return {"available": True, **json.loads(path.read_text())}
+
+
 # --- act -------------------------------------------------------------------------------------------
 
 class NewRun(BaseModel):

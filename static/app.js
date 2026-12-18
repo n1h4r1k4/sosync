@@ -158,6 +158,7 @@ function drawFeed(f) {
       r.people ? `<span class="chip">${ppl(r.people)}</span>` : "",
       ...(r.vulnerable || []).map((v) => `<span class="chip v">${v}</span>`),
       r.water ? `<span class="chip">water: ${r.water}</span>` : "",
+      r.refuge ? `<span class="chip">${r.refuge.replace("_", " ")}</span>` : "",
       r.is_forward ? `<span class="chip">forward</span>` : "",
       r.by === "ai" ? `<span class="chip ai" title="Read by the AI">AI read</span>` : "",
       cid ? `<span class="chip case" data-case="${cid}">→ ${cid}</span>` : "",
@@ -167,7 +168,7 @@ function drawFeed(f) {
     return `<div class="msg${flag && flag !== "official" ? " flagged" : ""}${isNew && S.mode === "live" ? " new" : ""}${S.selMsg === m.id ? " sel" : ""}" data-msg="${m.id}">
       <div class="meta"><time>${m.time}</time><span>${ch}</span><b>${esc(m.sender)}</b><span>${esc(m.phone)}</span><span>${m.id}</span></div>
       ${m.reply_to ? `<div class="meta">↩ answer to ${m.reply_to}</div>` : ""}
-      <div class="text">${esc(m.text)}</div><div class="chips">${chips}</div></div>`;
+      <div class="text">${esc(m.text)}</div>${r.by === "ai" && r.english && !/^[\x00-\x7F]*$/.test(m.text.slice(0, 60)) || r.by === "ai" && r.english && m.text.startsWith("[Voice") ? `<div class="gloss" title="What the AI understood">↳ ${esc(r.english)}</div>` : ""}<div class="chips">${chips}</div></div>`;
   }).join("") || `<p class="muted" style="padding:12px">No messages yet.</p>`;
 }
 
@@ -306,6 +307,17 @@ async function drawResults(f) {
       }
       h += `<p class="note">${esc(ev.note || "")} Generated ${esc(ev.generated)}.</p>`;
     } else h += `<p class="note">No evaluation results yet. Run <code>python -m evals.run_eval</code>.</p>`;
+    const rd = await api("/api/eval/reading");
+    if (rd.available && rd.results.ai) {
+      const langs = Object.keys(rd.results.keywords).filter((l) => l !== "all").concat(["all"]);
+      const cols = [["understood", "Understood"], ["located", "Located"], ["head_count", "Head count"], ["vulnerable", "Vulnerable"]];
+      const cell = (v) => (v == null ? "–" : v + "%");
+      h += `<div class="group-h">Reading test: ${rd.messages} messages in 8 languages, AI vs keyword rules</div>` +
+        `<table><tr><th>Language</th>${cols.map(([, l]) => `<th>${l}<br><small>AI · keywords</small></th>`).join("")}</tr>` +
+        langs.map((l) => `<tr${l === "all" ? ' class="total"' : ""}><td>${l === "all" ? "<b>All</b>" : esc(l)}</td>${cols.map(([k]) =>
+          `<td><b>${cell(rd.results.ai[l][k])}</b> · ${cell(rd.results.keywords[l][k])}</td>`).join("")}</tr>`).join("") + `</table>` +
+        `<p class="note">Held-out messages: Hindi and Tamil in their own scripts, Hinglish, Tanglish, Telugu, Malayalam and Bengali in Roman letters, SMS shorthand, typos and voice notes. The keyword rules were written for the original templates. Generated ${esc(rd.generated)}.</p>`;
+    }
   } catch (e) { h += `<p class="note">${esc(e.message)}</p>`; }
   $("#tab-results").innerHTML = `<div class="results">${h}</div>`;
 }

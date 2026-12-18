@@ -98,7 +98,7 @@ class Simulation:
 
 
 def _short_read(r: dict) -> dict:
-    return {k: r[k] for k in ("kind", "people", "vulnerable", "water", "is_forward", "english", "by") if k in r}
+    return {k: r[k] for k in ("kind", "people", "vulnerable", "water", "refuge", "is_forward", "english", "by") if k in r}
 
 
 def list_runs() -> list[dict]:
