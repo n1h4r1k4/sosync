@@ -61,7 +61,11 @@ def main() -> None:
     ap.add_argument("--yes", action="store_true", help="don't ask before using AI calls")
     ap.add_argument("--ai-runs", default="", help="saved AI run ids (runtime/runs or demo_runs) to include, no new calls")
     ap.add_argument("--keep-demo", action="store_true", help="copy the AI runs into demo_runs/ for replay")
+    ap.add_argument("--wording", default=config.MESSAGES, choices=["realistic", "templates"],
+                    help="realistic: the held-out 8-language messages (default); templates: the original message set")
+    ap.add_argument("--out", default="latest", help="results file name in evals/results/ (latest is shown in the app)")
     args = ap.parse_args()
+    config.MESSAGES = args.wording
     seeds = [int(x) for x in args.seeds.split(",") if x.strip()]
     ai_seeds = [int(x) for x in args.ai_seeds.split(",") if x.strip()]
     strategies = [s for s in args.strategies.split(",") if s.strip() and s != "ai"]
@@ -110,9 +114,13 @@ def main() -> None:
         "seeds": sorted({r["seed"] for rs in results.values() for r in rs}),
         "model": config.AGENT_MODEL if ai_seeds else None,
         "tick_minutes": config.TICK_MINUTES,
+        "wording": args.wording,
         "summary": [summarise(s, results[s]) for s in order],
         "runs": {s: results[s] for s in order},
         "note": ("Each flood is a different seeded scenario (30 households, ~150 messages, 06:00-15:00). "
+                 + ("Messages are the realistic held-out set: 8 languages and scripts, typos, voice notes. "
+                    if args.wording == "realistic" else "Messages are the original English/Hinglish/Tanglish templates. ")
+                 + 
                  "'Critical' = people with a deadline today (bedridden, insulin, infants, rising water in a single-floor "
                  "house...). The oracle knows the truth: a ceiling for reference, not a real system. "
                  + (f"AI runs: floods {', '.join(map(str, ai_seeds))} only (free-tier budget); compare with the same floods "
@@ -122,7 +130,7 @@ def main() -> None:
         report["same_floods_as_ai"] = [summarise(s, [r for r in results[s] if r["seed"] in ai_seeds]) for s in order
                                        if any(r["seed"] in ai_seeds for r in results[s])]
     config.EVAL_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    (config.EVAL_RESULTS_DIR / "latest.json").write_text(json.dumps(report, indent=1))
+    (config.EVAL_RESULTS_DIR / f"{args.out}.json").write_text(json.dumps(report, indent=1))
     if "same_floods_as_ai" in report:  # like-for-like first, then the no-AI strategies on every flood
         md = (f"**On the floods the AI ran ({', '.join(map(str, sorted(set(ai_seeds))))}):**\n\n"
               + markdown({"summary": report["same_floods_as_ai"]})
@@ -130,7 +138,7 @@ def main() -> None:
               + markdown({"summary": [x for x in report["summary"] if x["strategy"] != "ai"]}))
     else:
         md = markdown(report)
-    (config.EVAL_RESULTS_DIR / "latest.md").write_text(md + "\n")
+    (config.EVAL_RESULTS_DIR / f"{args.out}.md").write_text(md + "\n")
     print("\n" + md)
 
 
