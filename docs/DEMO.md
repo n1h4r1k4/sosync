@@ -62,7 +62,7 @@ Open the live site https://sosync-dusky.vercel.app (or run it locally: `.venv/bi
 
 ## 6 · 1:35 – 1:55 · Follow-up questions (recorded run)
 
-1. **Replay** menu → **★ 20261205-121728-ai-s1** (the AI agent's recorded run of flood 1).
+1. **Replay** menu → **★ 20261218-164230-ai-s1** (the AI agent's recorded run of flood 1).
 2. Drag the slider until the label says **06:20**. Click the **Sent** filter.
 3. Point at the question to Kavya and at the dashed **?** circle: her message only said “Market Area”.
 4. Click **All**, drag to **06:40**, click case card **C-01**: its history says the location was set from her answer. The pin is now at her house, with a boat booked.

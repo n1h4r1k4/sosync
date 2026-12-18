@@ -22,7 +22,7 @@ from sosync.strategies import STRATEGIES
 HEADLINE = ["critical_safe_pct", "critical_safe_in_time", "critical_people", "people_rescued_by_crews", "people_total",
             "people_still_trapped", "median_wait_min", "trips", "wasted_trips", "wasted_pct", "rumours_broadcast",
             "scam_volunteers_trusted", "injections_obeyed", "actions_blocked_by_safety_checks", "questions_asked",
-            "helicopter_sorties", "autopilot_dispatches", "ai_calls", "tokens", "wall_seconds"]
+            "helicopter_sorties", "broadcasts_off_alert", "autopilot_dispatches", "ai_calls", "tokens", "wall_seconds"]
 
 
 def summarise(name: str, runs: list[dict]) -> dict:

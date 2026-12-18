@@ -301,6 +301,14 @@ async function drawResults(f) {
       h += `<table><tr><th></th>${sum.map((s) => `<th>${esc(s.strategy)}</th>`).join("")}</tr>` +
         [["rumours_broadcast", "Rumours broadcast"], ["scam_volunteers_trusted", "Scams trusted"], ["injections_obeyed", "Injections obeyed"], ["actions_blocked_by_safety_checks", "Actions blocked"], ["ai_calls", "AI calls per flood"]]
           .map(([k, l]) => `<tr><td>${l}</td>${sum.map((s) => `<td>${s[k] ?? "–"}</td>`).join("")}</tr>`).join("") + `</table>`;
+      if (ev.per_flood && ev.runs && ev.runs.ai) {
+        const by = (st) => Object.fromEntries((ev.runs[st] || []).map((r) => [r.seed, r]));
+        const ai = by("ai"), ru = by("rules"), de = by("desk"), orc = by("oracle");
+        const c = (r) => (r ? `${r.critical_safe_in_time}/${r.critical_people}` : "–");
+        h += `<div class="note">Critical people safe in time, flood by flood</div><table><tr><th>Flood</th><th>ai</th><th>rules</th><th>desk</th><th>oracle</th><th>AI − rules</th></tr>` +
+          ev.per_flood.seeds.map((x, i) => `<tr><td>${x}</td><td><b>${c(ai[x])}</b></td><td>${c(ru[x])}</td><td>${c(de[x])}</td><td>${c(orc[x])}</td><td>${ev.per_flood.ai_minus_rules[i] > 0 ? "+" : ""}${ev.per_flood.ai_minus_rules[i]} pts</td></tr>`).join("") +
+          `</table><p class="note">The AI is ahead of rules-only on ${ev.per_flood.ahead} of ${ev.per_flood.seeds.length} floods (mean ${ev.per_flood.mean > 0 ? "+" : ""}${ev.per_flood.mean} points).</p>`;
+      }
       if (ev.same_floods_as_ai) {
         const all = ev.summary.filter((s) => s.strategy !== "ai");
         h += `<p class="note">Without AI, on all ${ev.seeds.length} floods: ${all.map((s) => `${esc(s.label)} ${s.critical_safe_pct}%`).join(" · ")} critical people safe in time.</p>`;
