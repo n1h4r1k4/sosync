@@ -53,6 +53,33 @@ def markdown(report: dict) -> str:
     return "\n".join(lines)
 
 
+def paired(results: dict, seeds: list[int]) -> dict:
+    """AI minus rules-only, flood by flood (critical people safe in time, percentage points)."""
+    by = {s: {r["seed"]: r for r in rs} for s, rs in results.items()}
+    diffs = [by["ai"][x]["critical_safe_pct"] - by["rules"][x]["critical_safe_pct"] for x in seeds
+             if x in by["ai"] and x in by["rules"]]
+    return {"seeds": seeds, "ai_minus_rules": [round(d, 1) for d in diffs],
+            "mean": round(mean(diffs), 1) if diffs else None, "ahead": sum(d > 0 for d in diffs),
+            "level": sum(d == 0 for d in diffs), "behind": sum(d < 0 for d in diffs)}
+
+
+def per_flood(results: dict, seeds: list[int]) -> str:
+    order = [s for s in ("ai", "rules", "desk", "oracle") if s in results]
+    by = {s: {r["seed"]: r for r in results[s]} for s in order}
+    lines = ["| Flood | " + " | ".join(STRATEGIES[s].label for s in order) + " | AI − rules |",
+             "|---|" + "---|" * (len(order) + 1)]
+    for x in seeds:
+        cells = [f"{by[s][x]['critical_safe_in_time']}/{by[s][x]['critical_people']} ({by[s][x]['critical_safe_pct']:g}%)"
+                 if x in by[s] else "–" for s in order]
+        d = by["ai"][x]["critical_safe_pct"] - by["rules"][x]["critical_safe_pct"] if x in by["rules"] else None
+        lines.append(f"| {x} | " + " | ".join(cells) + f" | {'–' if d is None else f'{d:+.1f}'} |")
+    p = paired(results, seeds)
+    lines.append(f"\nCritical people safe in time, flood by flood. The AI is ahead of rules-only on {p['ahead']} of "
+                 f"{len(p['ai_minus_rules'])} floods, level on {p['level']}, behind on {p['behind']}; mean difference "
+                 f"{p['mean']:+.1f} points.")
+    return "\n".join(lines)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seeds", default="1,2,3,4,5", help="floods for the no-AI strategies")
@@ -138,6 +165,10 @@ def main() -> None:
               + markdown({"summary": [x for x in report["summary"] if x["strategy"] != "ai"]}))
     else:
         md = markdown(report)
+    if "ai" in results and "rules" in results:  # flood by flood, so a mean can't hide a bad flood
+        md += "\n\n" + per_flood(results, sorted(set(ai_seeds)))
+        report["per_flood"] = paired(results, sorted(set(ai_seeds)))
+        (config.EVAL_RESULTS_DIR / f"{args.out}.json").write_text(json.dumps(report, indent=1))
     (config.EVAL_RESULTS_DIR / f"{args.out}.md").write_text(md + "\n")
     print("\n" + md)
 
