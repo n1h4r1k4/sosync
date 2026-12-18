@@ -319,11 +319,11 @@ async function drawResults(f) {
     if (rd.available && rd.results.ai) {
       const langs = Object.keys(rd.results.keywords).filter((l) => l !== "all").concat(["all"]);
       const cols = [["understood", "Understood"], ["located", "Located"], ["head_count", "Head count"], ["vulnerable", "Vulnerable"]];
-      const cell = (v) => (v == null ? "–" : v + "%");
+      const cell = (v) => (v == null ? "–" : Math.round(v));
       h += `<div class="group-h">Reading test: ${rd.messages} messages in 8 languages, AI vs keyword rules</div>` +
-        `<table><tr><th>Language</th>${cols.map(([, l]) => `<th>${l}<br><small>AI · keywords</small></th>`).join("")}</tr>` +
-        langs.map((l) => `<tr${l === "all" ? ' class="total"' : ""}><td>${l === "all" ? "<b>All</b>" : esc(l)}</td>${cols.map(([k]) =>
-          `<td><b>${cell(rd.results.ai[l][k])}</b> · ${cell(rd.results.keywords[l][k])}</td>`).join("")}</tr>`).join("") + `</table>` +
+        `<table><tr><th>% read right<br><small>AI / keywords</small></th>${cols.map(([, l]) => `<th>${l}</th>`).join("")}</tr>` +
+        langs.map((l) => `<tr${l === "all" ? ' class="total"' : ""}><td>${l === "all" ? "<b>All</b>" : esc(l[0].toUpperCase() + l.slice(1))}</td>${cols.map(([k]) =>
+          `<td style="white-space:nowrap"><b>${cell(rd.results.ai[l][k])}</b> <span class="muted">/ ${cell(rd.results.keywords[l][k])}</span></td>`).join("")}</tr>`).join("") + `</table>` +
         `<p class="note">Held-out messages: Hindi and Tamil in their own scripts, Hinglish, Tanglish, Telugu, Malayalam and Bengali in Roman letters, SMS shorthand, typos and voice notes. The keyword rules were written for the original templates. Generated ${esc(rd.generated)}.</p>`;
     }
   } catch (e) { h += `<p class="note">${esc(e.message)}</p>`; }
