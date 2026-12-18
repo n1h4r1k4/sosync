@@ -215,9 +215,10 @@ What the numbers say:
 - **Conservative for the AI**: the free API was not always there. In flood 1 Google returned "model busy" (503) on
   7 of 27 turns, and in flood 2 the network dropped for 6 turns; those turns ran on rules, as SOSync is designed to,
   and are counted in the AI's score. (A seventh flood ran out of the day's free quota and is not counted.)
-- **The gap to the reference (96.9%)**: of the critical families the AI missed, most were reached after their
-  deadline (three boats and one helicopter can't be everywhere) and a few were never located. The Results tab
-  lists every miss and its reason.
+- **The gap to the reference (96.9%)**: of the 143 critical people the AI missed across the six floods, 91 were
+  reached after their deadline (three boats and one helicopter can't be everywhere), 18 were in families too big
+  for one boat in time, and 34 were never pinned to an exact house (only a ward, or the wrong place). The Results
+  tab lists every miss and its reason.
 
 Run it yourself: `python -m evals.run_eval` (no-AI strategies, instant), `python -m evals.reading_eval --no-ai`, or
 `python -m evals.run_eval --ai-seeds 1,2` (adds the AI agent; about 51 free calls per flood).
