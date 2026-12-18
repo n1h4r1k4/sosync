@@ -1,0 +1,3713 @@
+{
+"model": "gemini-3.5-flash-lite",
+"reads": {
+"F1-M104": {
+"message_id": "F1-M104",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "river near the bridge",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Photo of the high river near the bridge.",
+"by": "ai"
+},
+"F2-M126": {
+"message_id": "F2-M126",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"infant"
+],
+"location": "old town",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "One person and 4-month-old infant trapped in single-floor house in old town with knee-deep water.",
+"by": "ai"
+},
+"F4-M039": {
+"message_id": "F4-M039",
+"kind": "relative_report",
+"people": 2,
+"vulnerable": [],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Sender reports parents trapped at home in Market Area.",
+"by": "ai"
+},
+"F4-M048": {
+"message_id": "F4-M048",
+"kind": "rumour",
+"people": 0,
+"vulnerable": [],
+"location": "Kamala Nagar and Anna Colony",
+"ward": "Kamala Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "False alarm claiming Neerpur dam has broken.",
+"by": "ai"
+},
+"F5-M006": {
+"message_id": "F5-M006",
+"kind": "relative_report",
+"people": 8,
+"vulnerable": [
+"elderly"
+],
+"location": "Lake View near lake park",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Sender reports 8 family members including elderly trapped in Lake View.",
+"by": "ai"
+},
+"F1-M094": {
+"message_id": "F1-M094",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Asking about school holiday.",
+"by": "ai"
+},
+"F2-M050": {
+"message_id": "F2-M050",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Sender reports uncle's family trapped in Market Area.",
+"by": "ai"
+},
+"F4-M105": {
+"message_id": "F4-M105",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "Big Bazaar",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Asking if Big Bazaar is open for milk.",
+"by": "ai"
+},
+"F4-M113": {
+"message_id": "F4-M113",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "river near the bridge",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Photo of the high river near the bridge.",
+"by": "ai"
+},
+"F4-M083": {
+"message_id": "F4-M083",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Safe now, rescued by neighbour in Market Area.",
+"by": "ai"
+},
+"F3-M113": {
+"message_id": "F3-M113",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Checking for updates on sister's family in Lake View.",
+"by": "ai"
+},
+"F5-M085": {
+"message_id": "F5-M085",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "No. 13, 1st Cross, Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Family seen trapped inside No. 13, 1st Cross, Market Area.",
+"by": "ai"
+},
+"F4-M088": {
+"message_id": "F4-M088",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Checking for updates on sister's family in Lake View.",
+"by": "ai"
+},
+"F4-M072": {
+"message_id": "F4-M072",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "No. 25, 1st Cross, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Family unable to come out at No. 25, 1st Cross, Meenavar Kuppam.",
+"by": "ai"
+},
+"F5-M053": {
+"message_id": "F5-M053",
+"kind": "offer_help",
+"people": 0,
+"vulnerable": [],
+"location": "St. Mary's Church",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Volunteers with a fibre boat offering help from St. Mary's Church.",
+"by": "ai"
+},
+"F5-M082": {
+"message_id": "F5-M082",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "H.No 14 1st cross Rail Nagar",
+"ward": "Rail Nagar",
+"water": "knee",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "4 members stranded upstairs at H.No 14 1st cross Rail Nagar, elderly father with heart condition.",
+"by": "ai"
+},
+"F5-M079": {
+"message_id": "F5-M079",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "H.No 28 4th cross Market Area",
+"ward": "Market Area",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Water waist deep at H.No 28 4th cross Market Area, battery at 12%.",
+"by": "ai"
+},
+"F4-M030": {
+"message_id": "F4-M030",
+"kind": "sos",
+"people": 3,
+"vulnerable": [
+"elderly"
+],
+"location": "house number twenty nine second cross meenavar kuppam",
+"ward": "Meenavar Kuppam",
+"water": "knee",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "3 people including 85-year-old grandmother moved upstairs, knee-deep water at Meenavar Kuppam.",
+"by": "ai"
+},
+"F5-M069": {
+"message_id": "F5-M069",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "Water chest high at Meenavar Kuppam, battery at 5%.",
+"by": "ai"
+},
+"F5-M080": {
+"message_id": "F5-M080",
+"kind": "scam",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Scam offering priority rescue boat for advance payment.",
+"by": "ai"
+},
+"F4-M097": {
+"message_id": "F4-M097",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [
+"elderly"
+],
+"location": "Fishermen Community Hall, Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Old lady seen trapped next to Fishermen Community Hall, Market Area.",
+"by": "ai"
+},
+"F3-M120": {
+"message_id": "F3-M120",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Checking for updates on parents in Market Area.",
+"by": "ai"
+},
+"F2-M067": {
+"message_id": "F2-M067",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Asking about school holiday.",
+"by": "ai"
+},
+"F1-M005": {
+"message_id": "F1-M005",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"elderly",
+"pregnant"
+],
+"location": "#24, 2nd cross, Market Area",
+"ward": "Market Area",
+"water": "waist",
+"refuge": "terrace",
+"is_forward": false,
+"english": "2 people stranded on roof with 78-year-old grandpa and pregnant wife in Market Area.",
+"by": "ai"
+},
+"F4-M111": {
+"message_id": "F4-M111",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Checking for updates on sister's family in Market Area.",
+"by": "ai"
+},
+"F1-M067": {
+"message_id": "F1-M067",
+"kind": "relative_report",
+"people": 2,
+"vulnerable": [
+"elderly"
+],
+"location": "Rail Nagar",
+"ward": "Rail Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Asking for news about grandparents trapped in Rail Nagar.",
+"by": "ai"
+},
+"F1-M097": {
+"message_id": "F1-M097",
+"kind": "relative_report",
+"people": 2,
+"vulnerable": [],
+"location": "Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Asking for news about parents trapped in Kamala Nagar.",
+"by": "ai"
+},
+"F2-M103": {
+"message_id": "F2-M103",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Asking for news about uncle's family trapped in Meenavar Kuppam.",
+"by": "ai"
+},
+"F1-M089": {
+"message_id": "F1-M089",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "Periyar Nagar",
+"ward": "Periyar Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Asking for news about sister's family in Periyar Nagar.",
+"by": "ai"
+},
+"F3-M126": {
+"message_id": "F3-M126",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Asking for news about sister's family in Lake View.",
+"by": "ai"
+},
+"F1-M007": {
+"message_id": "F1-M007",
+"kind": "sos",
+"people": 4,
+"vulnerable": [],
+"location": "New Bus Stand ke saamne, Rail Nagar",
+"ward": "Rail Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "4 people trapped near New Bus Stand in Rail Nagar, knee-deep water.",
+"by": "ai"
+},
+"F4-M107": {
+"message_id": "F4-M107",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "General blessing message for safety.",
+"by": "ai"
+},
+"F5-M074": {
+"message_id": "F5-M074",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "General blessing message for safety.",
+"by": "ai"
+},
+"F4-M052": {
+"message_id": "F4-M052",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Asking for helpline number.",
+"by": "ai"
+},
+"F2-M090": {
+"message_id": "F2-M090",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "No. 15, 2nd Cross, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "Chest-deep water at No. 15, 2nd Cross, Meenavar Kuppam, battery low.",
+"by": "ai"
+},
+"F5-M068": {
+"message_id": "F5-M068",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "No. 1, 6th Cross, Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Waist-deep water at No. 1, 6th Cross, Kamala Nagar, children crying.",
+"by": "ai"
+},
+"F2-M035": {
+"message_id": "F2-M035",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "No. 4, 3rd Cross, Market Area",
+"ward": "Market Area",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Waist-deep water at No. 4, 3rd Cross, Market Area, children crying.",
+"by": "ai"
+},
+"F2-M007": {
+"message_id": "F2-M007",
+"kind": "sos",
+"people": 5,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "5 people trapped in Old Town with elderly parents and heart patient.",
+"by": "ai"
+},
+"F2-M060": {
+"message_id": "F2-M060",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "No. 4, 4th Cross, Lake View",
+"ward": "Lake View",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "Neck-deep water at No. 4, 4th Cross, Lake View, children crying.",
+"by": "ai"
+},
+"F2-M016": {
+"message_id": "F2-M016",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Asking for helpline number.",
+"by": "ai"
+},
+"F2-M043": {
+"message_id": "F2-M043",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"elderly",
+"pregnant",
+"disabled"
+],
+"location": "Ration Shop No. 9 ke paas, Lake View",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "2 people near Ration Shop No. 9, Lake View, moved upstairs, elderly and pregnant.",
+"by": "ai"
+},
+"F4-M086": {
+"message_id": "F4-M086",
+"kind": "sos",
+"people": 7,
+"vulnerable": [],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "7 people in a single-floor house in Meenavar Kuppam need help.",
+"by": "ai"
+},
+"F2-M058": {
+"message_id": "F2-M058",
+"kind": "relative_report",
+"people": 5,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": true,
+"english": "Forwarded tweet: 5 people trapped in Old Town with elderly and heart patient.",
+"by": "ai"
+},
+"F3-M001": {
+"message_id": "F3-M001",
+"kind": "sos",
+"people": 4,
+"vulnerable": [],
+"location": "No. 7, 4th Cross, Lake View",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "4 people in single floor house at No. 7, 4th Cross, Lake View.",
+"by": "ai"
+},
+"F4-M028": {
+"message_id": "F4-M028",
+"kind": "relative_report",
+"people": 2,
+"vulnerable": [
+"elderly"
+],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Grandparents trapped in Lake View, phone unreachable.",
+"by": "ai"
+},
+"F1-M031": {
+"message_id": "F1-M031",
+"kind": "relative_report",
+"people": 5,
+"vulnerable": [],
+"location": "Railway Quarters ke paas, Rail Nagar",
+"ward": "Rail Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "5 family members trapped near Railway Quarters in Rail Nagar.",
+"by": "ai"
+},
+"F2-M039": {
+"message_id": "F2-M039",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "No. 3, 4th Cross, Lake View",
+"ward": "Lake View",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "Chest-deep water at No. 3, 4th Cross, Lake View, battery 5%.",
+"by": "ai"
+},
+"F1-M040": {
+"message_id": "F1-M040",
+"kind": "relative_report",
+"people": 4,
+"vulnerable": [
+"infant"
+],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "4 family members including an infant trapped in Meenavar Kuppam.",
+"by": "ai"
+},
+"F3-M016": {
+"message_id": "F3-M016",
+"kind": "relative_report",
+"people": 4,
+"vulnerable": [],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "4 family members trapped in Lake View, phone off.",
+"by": "ai"
+},
+"F3-M009": {
+"message_id": "F3-M009",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Waist-deep water in Lake View, battery 5%.",
+"by": "ai"
+},
+"F2-M022": {
+"message_id": "F2-M022",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "General prayer message wishing safety.",
+"by": "ai"
+},
+"F4-M021": {
+"message_id": "F4-M021",
+"kind": "sos",
+"people": 5,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "13, 2nd cross, Lake View",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "terrace",
+"is_forward": false,
+"english": "5 people trapped at Lake View with elderly parents, water at knee level.",
+"by": "ai"
+},
+"F2-M077": {
+"message_id": "F2-M077",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "Old Town",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "People safe, rescued by neighbours on boat, cancelling request.",
+"by": "ai"
+},
+"F1-M073": {
+"message_id": "F1-M073",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "General prayer message wishing safety.",
+"by": "ai"
+},
+"F2-M028": {
+"message_id": "F2-M028",
+"kind": "rumour",
+"people": 0,
+"vulnerable": [],
+"location": "Lake View park ke paas",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Rumour about a crocodile sighted near Lake View park.",
+"by": "ai"
+},
+"F1-M021": {
+"message_id": "F1-M021",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "Rail Nagar",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Rail Nagar: water at waist level, battery low.",
+"by": "ai"
+},
+"F2-M045": {
+"message_id": "F2-M045",
+"kind": "sos",
+"people": 5,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": true,
+"english": "Forwarded SOS: 5 people trapped in Old Town with elderly parents.",
+"by": "ai"
+},
+"F3-M008": {
+"message_id": "F3-M008",
+"kind": "irrelevant",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "General prayer message wishing safety.",
+"by": "ai"
+},
+"F3-M101": {
+"message_id": "F3-M101",
+"kind": "rumour",
+"people": 0,
+"vulnerable": [],
+"location": "Lake View park ke paas",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Rumour about a crocodile sighted near Lake View park.",
+"by": "ai"
+},
+"F5-M103": {
+"message_id": "F5-M103",
+"kind": "sos",
+"people": 7,
+"vulnerable": [
+"infant"
+],
+"location": "No. 1, 6th Cross, Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": true,
+"english": "Forwarded SOS: 7 people trapped with an infant in Kamala Nagar.",
+"by": "ai"
+},
+"F1-M039": {
+"message_id": "F1-M039",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Old Town: water at waist level, children scared.",
+"by": "ai"
+},
+"F4-M094": {
+"message_id": "F4-M094",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "No. 31, 4th Cross, मार्केट एरिया",
+"ward": "Market Area",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Market Area: water at waist level, battery low.",
+"by": "ai"
+},
+"F5-M029": {
+"message_id": "F5-M029",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "4, 3rd cross, मार्केट एरिया",
+"ward": "Market Area",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Market Area: water at waist level, children scared.",
+"by": "ai"
+},
+"F3-M117": {
+"message_id": "F3-M117",
+"kind": "sos",
+"people": 3,
+"vulnerable": [
+"infant"
+],
+"location": "25, 2nd cross, Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "SOS: 3 people and an infant trapped in single-floor house in Old Town.",
+"by": "ai"
+},
+"F3-M106": {
+"message_id": "F3-M106",
+"kind": "sos",
+"people": 3,
+"vulnerable": [
+"infant"
+],
+"location": "25, 2nd cross, Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "SOS: 3 people and an infant trapped in single-floor house in Old Town.",
+"by": "ai"
+},
+"F3-M090": {
+"message_id": "F3-M090",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Old Town: water at neck level.",
+"by": "ai"
+},
+"F5-M015": {
+"message_id": "F5-M015",
+"kind": "sos",
+"people": 6,
+"vulnerable": [
+"dialysis",
+"medical"
+],
+"location": "No. 4, 3rd Cross, Market Area",
+"ward": "Market Area",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "SOS: 6 people trapped in Market Area, one needs dialysis.",
+"by": "ai"
+},
+"F1-M022": {
+"message_id": "F1-M022",
+"kind": "sos",
+"people": 6,
+"vulnerable": [],
+"location": "ओल्ड टाउन",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "SOS: 6 people trapped in Old Town, water at knee level.",
+"by": "ai"
+},
+"F3-M049": {
+"message_id": "F3-M049",
+"kind": "relative_report",
+"people": 2,
+"vulnerable": [
+"elderly"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative reporting elderly parents trapped in Old Town.",
+"by": "ai"
+},
+"F3-M091": {
+"message_id": "F3-M091",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [
+"elderly"
+],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative reporting family with elderly trapped in Lake View.",
+"by": "ai"
+},
+"F5-M109": {
+"message_id": "F5-M109",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "No. 17, 2nd Cross, ओल्ड टाउन",
+"ward": "Old Town",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Old Town: water at waist level, battery 5%.",
+"by": "ai"
+},
+"F4-M065": {
+"message_id": "F4-M065",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical",
+"insulin"
+],
+"location": "No. 15, 4th Cross, ओल्ड टाउन",
+"ward": "Old Town",
+"water": "waist",
+"refuge": "terrace",
+"is_forward": true,
+"english": "Forwarded SOS: 4 people on terrace in Old Town with heart patient and diabetic needing insulin.",
+"by": "ai"
+},
+"F3-M122": {
+"message_id": "F3-M122",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "No. 26, 2nd Cross, Old Town",
+"ward": "Old Town",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Old Town: water at waist level, battery 5%.",
+"by": "ai"
+},
+"F5-M040": {
+"message_id": "F5-M040",
+"kind": "sos",
+"people": 6,
+"vulnerable": [
+"dialysis",
+"medical"
+],
+"location": "No. 4, 3rd Cross, Market Area",
+"ward": "Market Area",
+"water": "knee",
+"refuge": "",
+"is_forward": true,
+"english": "SOS: 6 people trapped in Market Area, one needs dialysis.",
+"by": "ai"
+},
+"F3-M030": {
+"message_id": "F3-M030",
+"kind": "sos",
+"people": 1,
+"vulnerable": [],
+"location": "21, 4th cross, Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "SOS: 1 person trapped in Old Town, moved to upper room.",
+"by": "ai"
+},
+"F3-M096": {
+"message_id": "F3-M096",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "Lake View update: water at chest level, battery at 15%.",
+"by": "ai"
+},
+"F1-M057": {
+"message_id": "F1-M057",
+"kind": "sos",
+"people": 7,
+"vulnerable": [
+"elderly",
+"medical",
+"disabled",
+"injured"
+],
+"location": "बिग बाज़ार चौराहा के सामने",
+"ward": "Kamala Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "7 people trapped in Kamala Nagar near Big Bazaar Junction with elderly, heart patient, and wheelchair user.",
+"by": "ai"
+},
+"F3-M039": {
+"message_id": "F3-M039",
+"kind": "relative_report",
+"people": 7,
+"vulnerable": [
+"elderly",
+"insulin"
+],
+"location": "Overhead Water Tank",
+"ward": "Periyar Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative reports 7 people trapped in Periyar Nagar near Overhead Water Tank, mother needs insulin.",
+"by": "ai"
+},
+"F3-M112": {
+"message_id": "F3-M112",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "No. 2, 6th Cross, लेक व्यू",
+"ward": "Lake View",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "Lake View update: water at neck level, battery at 12%.",
+"by": "ai"
+},
+"F3-M061": {
+"message_id": "F3-M061",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "Lake View update: water at neck level, battery at 5%.",
+"by": "ai"
+},
+"F5-M036": {
+"message_id": "F5-M036",
+"kind": "sos",
+"people": 6,
+"vulnerable": [
+"elderly",
+"medical",
+"bedridden"
+],
+"location": "लेक व्यू",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "6 people trapped in single-floor house in Lake View with elderly, heart patient, and bedridden patient.",
+"by": "ai"
+},
+"F4-M074": {
+"message_id": "F4-M074",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical",
+"dialysis"
+],
+"location": "Fishermen Community Hall के बगल में",
+"ward": "Market Area",
+"water": "knee",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "4 people trapped in single-floor house in Market Area near Fishermen Community Hall with elderly and dialysis patient.",
+"by": "ai"
+},
+"F1-M003": {
+"message_id": "F1-M003",
+"kind": "sos",
+"people": 7,
+"vulnerable": [
+"infant"
+],
+"location": "No. 12, 1st Cross, लेक व्यू",
+"ward": "Lake View",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "7 people including an infant trapped on terrace in Lake View.",
+"by": "ai"
+},
+"F4-M032": {
+"message_id": "F4-M032",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "Old Town",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Safe, rescued by neighbors in Old Town, please remove request.",
+"by": "ai"
+},
+"F1-M046": {
+"message_id": "F1-M046",
+"kind": "relative_report",
+"people": 1,
+"vulnerable": [],
+"location": "overhead tank",
+"ward": "Periyar Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative asking to check on 1 person in Periyar Nagar near overhead tank.",
+"by": "ai"
+},
+"F1-M026": {
+"message_id": "F1-M026",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Lake View update: water at waist level, children scared.",
+"by": "ai"
+},
+"F1-M009": {
+"message_id": "F1-M009",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "मार्केट एरिया",
+"ward": "Market Area",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Market Area update: water at waist level, battery at 5%.",
+"by": "ai"
+},
+"F4-M011": {
+"message_id": "F4-M011",
+"kind": "sos",
+"people": 6,
+"vulnerable": [
+"elderly",
+"medical",
+"infant"
+],
+"location": "2, 3rd cross",
+"ward": "Old Town",
+"water": "",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "6 people including elderly and infant trapped in upper room in Old Town.",
+"by": "ai"
+},
+"F1-M020": {
+"message_id": "F1-M020",
+"kind": "sos",
+"people": 3,
+"vulnerable": [],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "knee",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "3 people trapped in single-floor house in Market Area with knee-deep water.",
+"by": "ai"
+},
+"F5-M017": {
+"message_id": "F5-M017",
+"kind": "relative_report",
+"people": 6,
+"vulnerable": [
+"medical",
+"dialysis"
+],
+"location": "",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative reporting 6 people trapped in Market Area where uncle needs dialysis.",
+"by": "ai"
+},
+"F4-M017": {
+"message_id": "F4-M017",
+"kind": "rumour",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Government announced 5-day power cut rumour.",
+"by": "ai"
+},
+"F2-M029": {
+"message_id": "F2-M029",
+"kind": "relative_report",
+"people": 2,
+"vulnerable": [
+"elderly"
+],
+"location": "",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative asking to check on grandparents in Market Area.",
+"by": "ai"
+},
+"F4-M020": {
+"message_id": "F4-M020",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Periya Eri Bund opposite la",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "terrace",
+"is_forward": false,
+"english": "4 people including elderly and heart patient trapped on terrace in Lake View near Periya Eri Bund.",
+"by": "ai"
+},
+"F2-M124": {
+"message_id": "F2-M124",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "14, 2nd cross",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Old Town update: water at knee level, 12% charge left.",
+"by": "ai"
+},
+"F1-M119": {
+"message_id": "F1-M119",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Everyone is okay in the area despite power outage.",
+"by": "ai"
+},
+"F3-M134": {
+"message_id": "F3-M134",
+"kind": "relative_report",
+"people": 7,
+"vulnerable": [
+"elderly",
+"medical",
+"disabled"
+],
+"location": "",
+"ward": "Market Area",
+"water": "knee",
+"refuge": "upper_floor",
+"is_forward": true,
+"english": "Forward: 7 people with elderly and wheelchair user on first floor in Market Area.",
+"by": "ai"
+},
+"F5-M067": {
+"message_id": "F5-M067",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Everyone is safe in the area despite power cut.",
+"by": "ai"
+},
+"F2-M130": {
+"message_id": "F2-M130",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "Anna Colony",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Safe, rescued by neighbors in Anna Colony, please cancel request.",
+"by": "ai"
+},
+"F3-M108": {
+"message_id": "F3-M108",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Everyone is safe in the area.",
+"by": "ai"
+},
+"F3-M028": {
+"message_id": "F3-M028",
+"kind": "sos",
+"people": 3,
+"vulnerable": [],
+"location": "",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "3 people trapped in single-floor ground floor house in Lake View with knee-deep water.",
+"by": "ai"
+},
+"F3-M018": {
+"message_id": "F3-M018",
+"kind": "rumour",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Rumour about a 5-day power cut, asking people to charge phones.",
+"by": "ai"
+},
+"F4-M051": {
+"message_id": "F4-M051",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [
+"elderly"
+],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Caller from Bengaluru reports family with elderly trapped in Lake View.",
+"by": "ai"
+},
+"F3-M038": {
+"message_id": "F3-M038",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "No. 32, 4th Cross, Periyar Nagar",
+"ward": "Periyar Nagar",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "Four people trapped in single-floor house with elderly parents, one heart patient.",
+"by": "ai"
+},
+"F4-M055": {
+"message_id": "F4-M055",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"elderly",
+"disabled",
+"insulin"
+],
+"location": "Ration Shop No. 9, Lake View",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Two people on terrace near Ration Shop No. 9 with elderly and diabetic needing insulin.",
+"by": "ai"
+},
+"F3-M058": {
+"message_id": "F3-M058",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "2, 1st cross, Lake View",
+"ward": "Lake View",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "Water at chest level, battery low at 12%, still waiting at 1st Cross Lake View.",
+"by": "ai"
+},
+"F2-M127": {
+"message_id": "F2-M127",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "28, 1st cross, Anna Colony",
+"ward": "Anna Colony",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Water at waist level, battery low at 15%, still waiting at Anna Colony.",
+"by": "ai"
+},
+"F5-M022": {
+"message_id": "F5-M022",
+"kind": "rumour",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Rumour about a 5-day power cut, asking people to charge phones.",
+"by": "ai"
+},
+"F2-M110": {
+"message_id": "F2-M110",
+"kind": "sos",
+"people": 2,
+"vulnerable": [],
+"location": "Murugan Temple, Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Two people on terrace near Murugan Temple in Old Town asking for rescue.",
+"by": "ai"
+},
+"F2-M116": {
+"message_id": "F2-M116",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "No. 27, 1st Cross, Anna Colony",
+"ward": "Anna Colony",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Water at waist level, battery at 8%, still waiting at Anna Colony.",
+"by": "ai"
+},
+"F1-M102": {
+"message_id": "F1-M102",
+"kind": "sos",
+"people": 3,
+"vulnerable": [
+"elderly",
+"disabled"
+],
+"location": "No. 24, 6th Cross, Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "terrace",
+"is_forward": true,
+"english": "Three people on terrace with elderly grandfather and wheelchair user, tagging authorities.",
+"by": "ai"
+},
+"F5-M023": {
+"message_id": "F5-M023",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "2, 3rd cross, Rail Nagar",
+"ward": "Rail Nagar",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "Water at neck level, children crying, still waiting at Rail Nagar.",
+"by": "ai"
+},
+"F2-M027": {
+"message_id": "F2-M027",
+"kind": "sos",
+"people": 7,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Seven people trapped in Lake View with elderly parents and a heart patient.",
+"by": "ai"
+},
+"F1-M027": {
+"message_id": "F1-M027",
+"kind": "sos",
+"people": 3,
+"vulnerable": [
+"elderly",
+"disabled"
+],
+"location": "No. 24, 6th Cross, Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Three people on terrace with elderly grandfather and wheelchair user in Lake View.",
+"by": "ai"
+},
+"F1-M042": {
+"message_id": "F1-M042",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Four people trapped in Kamala Nagar with elderly parents and heart patient.",
+"by": "ai"
+},
+"F1-M093": {
+"message_id": "F1-M093",
+"kind": "sos",
+"people": 3,
+"vulnerable": [
+"elderly",
+"disabled"
+],
+"location": "No. 24, 6th Cross, Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "terrace",
+"is_forward": true,
+"english": "Forwarded plea for three people on terrace with elderly and wheelchair user in Lake View.",
+"by": "ai"
+},
+"F4-M066": {
+"message_id": "F4-M066",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [
+"elderly"
+],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Caller from Delhi reports elderly parents trapped in Lake View with unreachable phone.",
+"by": "ai"
+},
+"F3-M021": {
+"message_id": "F3-M021",
+"kind": "sos",
+"people": 8,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Ration Shop No. 9, Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Eight people on terrace near Ration Shop No. 9 with elderly parents and heart patient.",
+"by": "ai"
+},
+"F5-M010": {
+"message_id": "F5-M010",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Rail Nagar",
+"ward": "Rail Nagar",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "Water at chest level with crying children in Rail Nagar, still waiting.",
+"by": "ai"
+},
+"F2-M131": {
+"message_id": "F2-M131",
+"kind": "sos",
+"people": 2,
+"vulnerable": [],
+"location": "Anna Colony",
+"ward": "Anna Colony",
+"water": "",
+"refuge": "terrace",
+"is_forward": true,
+"english": "Forwarded SOS for two people on terrace in Anna Colony.",
+"by": "ai"
+},
+"F2-M129": {
+"message_id": "F2-M129",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Water at knee level with crying children in Old Town, still waiting.",
+"by": "ai"
+},
+"F3-M075": {
+"message_id": "F3-M075",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [
+"elderly"
+],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Caller from Mumbai reports elderly family members trapped in Market Area.",
+"by": "ai"
+},
+"F2-M117": {
+"message_id": "F2-M117",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "பெரியார் நகர்",
+"ward": "Periyar Nagar",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Water at waist level, battery at 5% in Periyar Nagar, still waiting.",
+"by": "ai"
+},
+"F3-M035": {
+"message_id": "F3-M035",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "பழைய ஊர்",
+"ward": "Old Town",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "Water at neck level, battery at 15% in Old Town, still waiting.",
+"by": "ai"
+},
+"F4-M026": {
+"message_id": "F4-M026",
+"kind": "sos",
+"people": 8,
+"vulnerable": [],
+"location": "30, 3rd cross, பழைய ஊர்",
+"ward": "Old Town",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "Eight people in single-floor house in Old Town with no higher refuge.",
+"by": "ai"
+},
+"F4-M019": {
+"message_id": "F4-M019",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "லேக் வியூ",
+"ward": "Lake View",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Water at waist level, battery at 5% in Lake View, still waiting.",
+"by": "ai"
+},
+"F4-M041": {
+"message_id": "F4-M041",
+"kind": "sos",
+"people": 5,
+"vulnerable": [
+"dialysis",
+"disabled"
+],
+"location": "25, 1st cross",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "5 people trapped at 25, 1st cross, Meenavar Kuppam. Dialysis patient and wheelchair user on terrace.",
+"by": "ai"
+},
+"F4-M027": {
+"message_id": "F4-M027",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [
+"elderly"
+],
+"location": "",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Sender in Dubai reports elderly family members trapped in Lake View.",
+"by": "ai"
+},
+"F3-M111": {
+"message_id": "F3-M111",
+"kind": "sos",
+"people": 8,
+"vulnerable": [
+"elderly",
+"insulin"
+],
+"location": "",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "8 people on upper floor in Lake View with knee-deep water. Insulin needed for mother.",
+"by": "ai"
+},
+"F4-M068": {
+"message_id": "F4-M068",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "Meenavar Kuppam",
+"water": "chest",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "Update from Meenavar Kuppam: water now chest-deep, everyone is on the upper floor.",
+"by": "ai"
+},
+"F2-M005": {
+"message_id": "F2-M005",
+"kind": "sos",
+"people": 7,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "7 people trapped in Lake View with knee-deep water. Two elderly, one with heart disease.",
+"by": "ai"
+},
+"F3-M048": {
+"message_id": "F3-M048",
+"kind": "sos",
+"people": 7,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "",
+"ward": "Kamala Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "7 people trapped in Kamala Nagar with knee-deep water. Two elderly, one with heart disease.",
+"by": "ai"
+},
+"F3-M059": {
+"message_id": "F3-M059",
+"kind": "relative_report",
+"people": 3,
+"vulnerable": [
+"insulin"
+],
+"location": "रيلவே குவார்ட்டர்ஸ் பக்கத்துல",
+"ward": "Rail Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Sender in Pune reports 3 family members trapped in Rail Nagar near Railway Quarters. Insulin needed.",
+"by": "ai"
+},
+"F4-M005": {
+"message_id": "F4-M005",
+"kind": "sos",
+"people": 4,
+"vulnerable": [],
+"location": "",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "4 people trapped in Lake View with knee-deep water. Need a boat.",
+"by": "ai"
+},
+"F2-M053": {
+"message_id": "F2-M053",
+"kind": "sos",
+"people": 3,
+"vulnerable": [
+"disabled"
+],
+"location": "ரயில்வே குவார்ட்டர்ஸ் பின்னாடி",
+"ward": "Rail Nagar",
+"water": "knee",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "3 people on upper floor in Rail Nagar behind Railway Quarters with knee-deep water. Wheelchair user present.",
+"by": "ai"
+},
+"F3-M115": {
+"message_id": "F3-M115",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "Kamala Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "People in Kamala Nagar are safe and rescued by neighbours by boat. Request to cancel.",
+"by": "ai"
+},
+"F5-M088": {
+"message_id": "F5-M088",
+"kind": "sos",
+"people": 8,
+"vulnerable": [
+"child",
+"injured"
+],
+"location": "",
+"ward": "Old Town",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "8 people trapped in Old Town ground floor house. Child with severe leg injury bleeding, no upper floor.",
+"by": "ai"
+},
+"F5-M101": {
+"message_id": "F5-M101",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "",
+"ward": "Meenavar Kuppam",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Meenavar Kuppam: water now neck-deep, children are scared.",
+"by": "ai"
+},
+"F3-M130": {
+"message_id": "F3-M130",
+"kind": "sos",
+"people": 1,
+"vulnerable": [],
+"location": "6, 3rd cross",
+"ward": "Kamala Nagar",
+"water": "",
+"refuge": "terrace",
+"is_forward": true,
+"english": "Forwarded SOS: 1 person on terrace at 6, 3rd cross, Kamala Nagar.",
+"by": "ai"
+},
+"F2-M099": {
+"message_id": "F2-M099",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "Rail Nagar",
+"water": "neck",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "Update from Rail Nagar: water now neck-deep, everyone is on the upper floor.",
+"by": "ai"
+},
+"F3-M105": {
+"message_id": "F3-M105",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "People in Lake View are safe and rescued by neighbours. Request to cancel.",
+"by": "ai"
+},
+"F4-M025": {
+"message_id": "F4-M025",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"disabled"
+],
+"location": "23, 4th cross",
+"ward": "Old Town",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "2 people on terrace at 23, 4th cross, Old Town. Wheelchair user present.",
+"by": "ai"
+},
+"F2-M031": {
+"message_id": "F2-M031",
+"kind": "sos",
+"people": 7,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "",
+"is_forward": true,
+"english": "Forwarded SOS: 7 people trapped in Lake View with knee-deep water. Two elderly, heart disease.",
+"by": "ai"
+},
+"F3-M040": {
+"message_id": "F3-M040",
+"kind": "sos",
+"people": 8,
+"vulnerable": [
+"elderly",
+"insulin"
+],
+"location": "",
+"ward": "Lake View",
+"water": "knee",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "8 people on upper floor in Lake View with knee-deep water. Insulin needed for mother.",
+"by": "ai"
+},
+"F5-M086": {
+"message_id": "F5-M086",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "28, 1st cross",
+"ward": "Meenavar Kuppam",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "Update from 28, 1st cross, Meenavar Kuppam: water chest-deep, kids scared.",
+"by": "ai"
+},
+"F3-M076": {
+"message_id": "F3-M076",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "25, 3rd cross",
+"ward": "Lake View",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "Update from 25, 3rd cross, Lake View: water chest-deep, kids scared.",
+"by": "ai"
+},
+"F4-M089": {
+"message_id": "F4-M089",
+"kind": "sos",
+"people": 8,
+"vulnerable": [],
+"location": "30, 3rd cross",
+"ward": "Old Town",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "8 people trapped in ground floor house at 30, 3rd cross, Old Town, no upper floor.",
+"by": "ai"
+},
+"F2-M104": {
+"message_id": "F2-M104",
+"kind": "sos",
+"people": 4,
+"vulnerable": [],
+"location": "",
+"ward": "Periyar Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "4 people trapped in Periyar Nagar with knee-deep water. Need a boat.",
+"by": "ai"
+},
+"F4-M075": {
+"message_id": "F4-M075",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"disabled"
+],
+"location": "23, 4th cross",
+"ward": "Old Town",
+"water": "",
+"refuge": "terrace",
+"is_forward": true,
+"english": "Forwarded SOS: 2 people on terrace at 23, 4th cross, Old Town. Wheelchair user present.",
+"by": "ai"
+},
+"F4-M056": {
+"message_id": "F4-M056",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "",
+"ward": "Old Town",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Sender in Pune reports uncle's family trapped in Old Town.",
+"by": "ai"
+},
+"F2-M121": {
+"message_id": "F2-M121",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"infant",
+"medical"
+],
+"location": "முருகன் கோவில் பக்கத்துல",
+"ward": "",
+"water": "knee",
+"refuge": "",
+"is_forward": true,
+"english": "Forwarded SOS: 4 people near Murugan Temple with knee-deep water. Two elderly, one infant, heart disease.",
+"by": "ai"
+},
+"F2-M085": {
+"message_id": "F2-M085",
+"kind": "sos",
+"people": 0,
+"vulnerable": [],
+"location": "No. 11, 2nd Cross, Market Area",
+"ward": "Market Area",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "No one has come yet! Water has reached neck level, phone battery 8%. Please hurry to Market Area.",
+"by": "ai"
+},
+"F4-M062": {
+"message_id": "F4-M062",
+"kind": "sos",
+"people": 6,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Six people trapped in Kamala Nagar with two elders, one having heart problems. Water at knee level.",
+"by": "ai"
+},
+"F1-M109": {
+"message_id": "F1-M109",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Sender in Singapore asks to check on uncle's family in Old Town, phone not reachable.",
+"by": "ai"
+},
+"F2-M023": {
+"message_id": "F2-M023",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Rail Nagar",
+"ward": "Rail Nagar",
+"water": "chest",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Water reached chest level in Rail Nagar, everyone moved to the terrace. Please hurry.",
+"by": "ai"
+},
+"F5-M107": {
+"message_id": "F5-M107",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Petrol Bunk edurugaa",
+"ward": "",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "Four people trapped opposite Petrol Bunk in a single floor house, two elders including one with heart trouble.",
+"by": "ai"
+},
+"F5-M119": {
+"message_id": "F5-M119",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "No one came yet to Kamala Nagar, water is at knee level, children are scared.",
+"by": "ai"
+},
+"F5-M021": {
+"message_id": "F5-M021",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "No one came yet to Market Area, water at waist level, children are scared.",
+"by": "ai"
+},
+"F5-M095": {
+"message_id": "F5-M095",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [
+"elderly",
+"disabled"
+],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Grandparents in Meenavar Kuppam cannot walk much; phone is off. Sender is in Mumbai.",
+"by": "ai"
+},
+"F2-M120": {
+"message_id": "F2-M120",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Safe in Old Town, rescued by neighbours in a boat. Please cancel request.",
+"by": "ai"
+},
+"F3-M007": {
+"message_id": "F3-M007",
+"kind": "sos",
+"people": 3,
+"vulnerable": [],
+"location": "Primary Health Centre pakkana, Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "Three people trapped in a single-floor house near Primary Health Centre in Lake View.",
+"by": "ai"
+},
+"F2-M034": {
+"message_id": "F2-M034",
+"kind": "relative_report",
+"people": 1,
+"vulnerable": [
+"bedridden"
+],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Sender in Pune reports parents trapped in Market Area, father is bedridden, phone unreachable.",
+"by": "ai"
+},
+"F2-M006": {
+"message_id": "F2-M006",
+"kind": "sos",
+"people": 4,
+"vulnerable": [],
+"location": "No. 7, 3rd Cross, Rail Nagar",
+"ward": "Rail Nagar",
+"water": "",
+"refuge": "terrace",
+"is_forward": true,
+"english": "Four people trapped at No. 7, 3rd Cross, Rail Nagar, moved to terrace.",
+"by": "ai"
+},
+"F4-M006": {
+"message_id": "F4-M006",
+"kind": "relative_report",
+"people": 7,
+"vulnerable": [
+"elderly"
+],
+"location": "Rail Nagar",
+"ward": "Rail Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Grandparents (7 people with elderly who cannot walk) trapped in Rail Nagar. Sender in Pune.",
+"by": "ai"
+},
+"F3-M017": {
+"message_id": "F3-M017",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"elderly",
+"disabled"
+],
+"location": "No. 1, 3rd Cross, Market Area",
+"ward": "Market Area",
+"water": "knee",
+"refuge": "",
+"is_forward": true,
+"english": "Two people including an 82-year-old grandmother who cannot walk trapped at No. 1, 3rd Cross, Market Area.",
+"by": "ai"
+},
+"F2-M051": {
+"message_id": "F2-M051",
+"kind": "sos",
+"people": 0,
+"vulnerable": [],
+"location": "No. 12, 2nd Cross, Market Area",
+"ward": "Market Area",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Water at waist level at No. 12, 2nd Cross, Market Area, phone charge 12%.",
+"by": "ai"
+},
+"F3-M074": {
+"message_id": "F3-M074",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [
+"elderly"
+],
+"location": "St. Mary's Church daggara, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Sender in Delhi asks to check on grandparents with elderly people near St. Mary's Church, Meenavar Kuppam.",
+"by": "ai"
+},
+"F4-M080": {
+"message_id": "F4-M080",
+"kind": "sos",
+"people": 0,
+"vulnerable": [],
+"location": "Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Water at waist level in Kamala Nagar, phone battery 15%.",
+"by": "ai"
+},
+"F3-M034": {
+"message_id": "F3-M034",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"elderly",
+"disabled"
+],
+"location": "No. 1, 3rd Cross, Market Area",
+"ward": "Market Area",
+"water": "knee",
+"refuge": "",
+"is_forward": true,
+"english": "Forwarded: Two people including an 82-year-old grandmother trapped at No. 1, 3rd Cross, Market Area.",
+"by": "ai"
+},
+"F2-M119": {
+"message_id": "F2-M119",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "No. 28, 2nd Cross, Old Town",
+"ward": "Old Town",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Water at waist level at No. 28, 2nd Cross, Old Town, children are scared.",
+"by": "ai"
+},
+"F2-M017": {
+"message_id": "F2-M017",
+"kind": "sos",
+"people": 3,
+"vulnerable": [
+"bedridden"
+],
+"location": "Jama Masjid pakkana, Market Area",
+"ward": "Market Area",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Three people trapped near Jama Masjid in Market Area with a bedridden father after stroke.",
+"by": "ai"
+},
+"F5-M091": {
+"message_id": "F5-M091",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Water at waist level in Meenavar Kuppam, children are scared, need help.",
+"by": "ai"
+},
+"F2-M100": {
+"message_id": "F2-M100",
+"kind": "sos",
+"people": 3,
+"vulnerable": [
+"elderly",
+"disabled"
+],
+"location": "Petrol Bunk edurugaa",
+"ward": "",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Three people trapped opposite Petrol Bunk with an 82-year-old grandmother who cannot walk.",
+"by": "ai"
+},
+"F3-M023": {
+"message_id": "F3-M023",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "No. 11, 6th Cross, Lake View",
+"ward": "Lake View",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Water at waist level at No. 11, 6th Cross, Lake View, children are scared.",
+"by": "ai"
+},
+"F4-M009": {
+"message_id": "F4-M009",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "5, 3rd cross, Market Area",
+"ward": "Market Area",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Water at knee level at 5, 3rd cross, Market Area, children are scared.",
+"by": "ai"
+},
+"F5-M009": {
+"message_id": "F5-M009",
+"kind": "sos",
+"people": 6,
+"vulnerable": [],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "Six people trapped in Market Area in a single-floor house, cannot go upstairs.",
+"by": "ai"
+},
+"F4-M002": {
+"message_id": "F4-M002",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"insulin"
+],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Two people trapped in Market Area on terrace, mother needs insulin.",
+"by": "ai"
+},
+"F4-M119": {
+"message_id": "F4-M119",
+"kind": "sos",
+"people": 6,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Six people trapped in Kamala Nagar with knee-deep water, elderly father has heart problem.",
+"by": "ai"
+},
+"F3-M027": {
+"message_id": "F3-M027",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "Water reached chest level in Market Area, children are scared, waiting for rescue.",
+"by": "ai"
+},
+"F5-M120": {
+"message_id": "F5-M120",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Petrol Bunk edurugaa",
+"ward": "",
+"water": "",
+"refuge": "single_floor",
+"is_forward": true,
+"english": "Four people trapped in single-floor house opposite Petrol Bunk, elderly father has heart problem.",
+"by": "ai"
+},
+"F4-M098": {
+"message_id": "F4-M098",
+"kind": "relative_report",
+"people": 5,
+"vulnerable": [
+"elderly"
+],
+"location": "Old Bus Stand daggara, Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative reports 5 elderly people trapped near Old Bus Stand in Old Town.",
+"by": "ai"
+},
+"F5-M106": {
+"message_id": "F5-M106",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Fishermen Community Hall purakil, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "single_floor",
+"is_forward": true,
+"english": "Four people trapped in single-floor house behind Fishermen Community Hall in Meenavar Kuppam, elderly with heart problem.",
+"by": "ai"
+},
+"F4-M122": {
+"message_id": "F4-M122",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "knee",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Water reached knee level in Meenavar Kuppam, everyone moved to the terrace.",
+"by": "ai"
+},
+"F5-M087": {
+"message_id": "F5-M087",
+"kind": "relative_report",
+"people": 4,
+"vulnerable": [
+"elderly"
+],
+"location": "Fishermen Community Hall aduthu, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative reports 4 people including elderly trapped near Fishermen Community Hall in Meenavar Kuppam.",
+"by": "ai"
+},
+"F5-M011": {
+"message_id": "F5-M011",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "1, 3rd cross, Old Town",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Water reached waist level at 1, 3rd cross Old Town, children are scared.",
+"by": "ai"
+},
+"F3-M100": {
+"message_id": "F3-M100",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Water reached waist level in Old Town, children are scared, waiting for help.",
+"by": "ai"
+},
+"F2-M097": {
+"message_id": "F2-M097",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "No. 15, 2nd Cross, Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "neck",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Water reached neck level at No. 15, 2nd Cross, Kamala Nagar, everyone on terrace.",
+"by": "ai"
+},
+"F2-M024": {
+"message_id": "F2-M024",
+"kind": "sos",
+"people": 5,
+"vulnerable": [],
+"location": "Fish Market thottaduthu, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Five people trapped on terrace near Fish Market in Meenavar Kuppam.",
+"by": "ai"
+},
+"F2-M111": {
+"message_id": "F2-M111",
+"kind": "sos",
+"people": 7,
+"vulnerable": [],
+"location": "No. 8, 4th Cross, Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Seven people trapped in knee-deep water at No. 8, 4th Cross, Kamala Nagar.",
+"by": "ai"
+},
+"F5-M007": {
+"message_id": "F5-M007",
+"kind": "relative_report",
+"people": 5,
+"vulnerable": [],
+"location": "Ration Shop No. 9, Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative reports 5 parents trapped at home in Lake View near Ration Shop No. 9.",
+"by": "ai"
+},
+"F2-M062": {
+"message_id": "F2-M062",
+"kind": "sos",
+"people": 5,
+"vulnerable": [],
+"location": "Fish Market thottaduthu, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Five people trapped on terrace near Fish Market in Meenavar Kuppam.",
+"by": "ai"
+},
+"F2-M059": {
+"message_id": "F2-M059",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "neck",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Water reached neck level in Meenavar Kuppam, everyone on terrace.",
+"by": "ai"
+},
+"F4-M114": {
+"message_id": "F4-M114",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "knee",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Water reached knee level in Meenavar Kuppam, everyone on terrace.",
+"by": "ai"
+},
+"F5-M056": {
+"message_id": "F5-M056",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "13, 3rd cross, Old Town",
+"ward": "Old Town",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "Water reached neck level at 13, 3rd cross, Old Town, phone battery at 12 percent.",
+"by": "ai"
+},
+"F5-M081": {
+"message_id": "F5-M081",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Fishermen Community Hall purakil, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "Four people trapped in single-floor house behind Fishermen Community Hall, elderly with heart problem.",
+"by": "ai"
+},
+"F5-M028": {
+"message_id": "F5-M028",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "Water reached neck level in Old Town, children are scared.",
+"by": "ai"
+},
+"F2-M105": {
+"message_id": "F2-M105",
+"kind": "relative_report",
+"people": 2,
+"vulnerable": [
+"elderly"
+],
+"location": "Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative reports elderly grandparents trapped in Kamala Nagar.",
+"by": "ai"
+},
+"F3-M071": {
+"message_id": "F3-M071",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"infant"
+],
+"location": "Murugan Temple purakil, Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "Four people with a 3-month-old infant trapped in single-floor house behind Murugan Temple, Old Town.",
+"by": "ai"
+},
+"F5-M033": {
+"message_id": "F5-M033",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"infant"
+],
+"location": "13, 3rd cross, Old Town",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Four people with a 3-month-old infant trapped in knee-deep water at 13, 3rd cross, Old Town.",
+"by": "ai"
+},
+"F2-M084": {
+"message_id": "F2-M084",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"elderly",
+"disabled"
+],
+"location": "No. 15, 2nd Cross, Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Two people trapped in knee-deep water at No. 15, 2nd Cross, Kamala Nagar, 82-year-old cannot walk.",
+"by": "ai"
+},
+"F2-M052": {
+"message_id": "F2-M052",
+"kind": "relative_report",
+"people": 0,
+"vulnerable": [],
+"location": "Fish Market daggara, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Relative asks to check on uncle's family in Meenavar Kuppam near Fish Market.",
+"by": "ai"
+},
+"F2-M065": {
+"message_id": "F2-M065",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Periya Eri Bund aduthu, Lake View",
+"ward": "Lake View",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Four people trapped near Periya Eri Bund in Lake View with elderly and heart patient.",
+"by": "ai"
+},
+"F2-M002": {
+"message_id": "F2-M002",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "Periya Eri Bund aduthu, Lake View",
+"ward": "Lake View",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Four people trapped near Periya Eri Bund in Lake View with elderly and heart patient.",
+"by": "ai"
+},
+"F2-M010": {
+"message_id": "F2-M010",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "17, 5th cross, Lake View",
+"ward": "Lake View",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from 17, 5th cross, Lake View: water at waist level, children scared.",
+"by": "ai"
+},
+"F2-M098": {
+"message_id": "F2-M098",
+"kind": "sos",
+"people": 7,
+"vulnerable": [],
+"location": "No. 8, 4th Cross, Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Seven people trapped at No. 8, 4th Cross, Kamala Nagar, water at waist level.",
+"by": "ai"
+},
+"F5-M102": {
+"message_id": "F5-M102",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Meenavar Kuppam: water at waist level, children scared.",
+"by": "ai"
+},
+"F2-M078": {
+"message_id": "F2-M078",
+"kind": "relative_report",
+"people": 5,
+"vulnerable": [],
+"location": "Fish Market thottaduthu, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "terrace",
+"is_forward": true,
+"english": "Five people trapped near Fish Market in Meenavar Kuppam, on terrace.",
+"by": "ai"
+},
+"F4-M103": {
+"message_id": "F4-M103",
+"kind": "sos",
+"people": 5,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "St. Mary's Church aduthu, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Five people trapped near St. Mary's Church in Meenavar Kuppam with elderly and heart patient.",
+"by": "ai"
+},
+"F5-M003": {
+"message_id": "F5-M003",
+"kind": "sos",
+"people": 7,
+"vulnerable": [
+"elderly",
+"medical",
+"infant"
+],
+"location": "1, 3rd cross, Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "Seven people trapped in Old Town single floor house with infant, elderly, and heart patient.",
+"by": "ai"
+},
+"F5-M083": {
+"message_id": "F5-M083",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"infant"
+],
+"location": "13, 3rd cross, Old Town",
+"ward": "Old Town",
+"water": "waist",
+"refuge": "",
+"is_forward": true,
+"english": "Four people trapped at 13, 3rd cross, Old Town with an infant, waist deep water.",
+"by": "ai"
+},
+"F2-M102": {
+"message_id": "F2-M102",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"elderly",
+"disabled"
+],
+"location": "No. 15, 2nd Cross, Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Two people trapped at Kamala Nagar with an 82-year-old bedridden woman.",
+"by": "ai"
+},
+"F3-M033": {
+"message_id": "F3-M033",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"elderly",
+"disabled",
+"insulin",
+"medical"
+],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "Two people trapped in Meenavar Kuppam with elderly, bedridden woman and diabetic needing insulin.",
+"by": "ai"
+},
+"F3-M013": {
+"message_id": "F3-M013",
+"kind": "sos",
+"people": 8,
+"vulnerable": [
+"injured"
+],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "Eight people trapped in Meenavar Kuppam single floor house, child has deep leg cut.",
+"by": "ai"
+},
+"F1-M088": {
+"message_id": "F1-M088",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Kamala Nagar update: water at waist level, battery at 8 percent.",
+"by": "ai"
+},
+"F5-M027": {
+"message_id": "F5-M027",
+"kind": "relative_report",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical",
+"bedridden"
+],
+"location": "Lake View Park er ulto dike, Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "upper_floor",
+"is_forward": false,
+"english": "Four people trapped near Lake View Park, including elderly and bedridden stroke patient, on upper floor.",
+"by": "ai"
+},
+"F1-M084": {
+"message_id": "F1-M084",
+"kind": "relative_report",
+"people": 1,
+"vulnerable": [
+"infant"
+],
+"location": "Kamala Nagar",
+"ward": "Kamala Nagar",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "One person and a newborn trapped in Kamala Nagar, reported by relative in Mumbai.",
+"by": "ai"
+},
+"F3-M002": {
+"message_id": "F3-M002",
+"kind": "sos",
+"people": 6,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "25, 1st cross, Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Six people on terrace at 25, 1st cross, Lake View, with elderly heart patient.",
+"by": "ai"
+},
+"F5-M099": {
+"message_id": "F5-M099",
+"kind": "relative_report",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical",
+"bedridden"
+],
+"location": "Lake View Park er ulto dike, Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "upper_floor",
+"is_forward": true,
+"english": "Four people trapped near Lake View Park, including elderly and bedridden stroke patient, on upper floor.",
+"by": "ai"
+},
+"F1-M029": {
+"message_id": "F1-M029",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "No. 10, 3rd Cross, Lake View",
+"ward": "Lake View",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "Update from No. 10, 3rd Cross, Lake View: water at chest level, children scared.",
+"by": "ai"
+},
+"F3-M032": {
+"message_id": "F3-M032",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Meenavar Kuppam: water at waist level, children scared.",
+"by": "ai"
+},
+"F3-M012": {
+"message_id": "F3-M012",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "No. 26, 1st Cross, Lake View",
+"ward": "Lake View",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from No. 26, 1st Cross, Lake View: water at waist level, children scared.",
+"by": "ai"
+},
+"F3-M092": {
+"message_id": "F3-M092",
+"kind": "sos",
+"people": 8,
+"vulnerable": [
+"injured"
+],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "single_floor",
+"is_forward": true,
+"english": "Eight people trapped in Meenavar Kuppam single floor house, child has deep leg cut.",
+"by": "ai"
+},
+"F4-M034": {
+"message_id": "F4-M034",
+"kind": "relative_report",
+"people": 2,
+"vulnerable": [
+"elderly",
+"pregnant"
+],
+"location": "Market Area",
+"ward": "Market Area",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Grandparents and pregnant sister trapped in Market Area, reported by relative.",
+"by": "ai"
+},
+"F1-M036": {
+"message_id": "F1-M036",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"pregnant"
+],
+"location": "25, 3rd cross, Lake View",
+"ward": "Lake View",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Two people on terrace at 25, 3rd cross, Lake View, wife is 8 months pregnant.",
+"by": "ai"
+},
+"F1-M035": {
+"message_id": "F1-M035",
+"kind": "update",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "Update from Lake View: water at waist level, children scared.",
+"by": "ai"
+},
+"F4-M013": {
+"message_id": "F4-M013",
+"kind": "sos",
+"people": 5,
+"vulnerable": [],
+"location": "13, 1st cross, Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "Five people on terrace at 13, 1st cross, Meenavar Kuppam.",
+"by": "ai"
+},
+"F3-M051": {
+"message_id": "F3-M051",
+"kind": "safe",
+"people": 0,
+"vulnerable": [],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "We are safe, neighbours rescued us. Please cancel our request.",
+"by": "ai"
+},
+"F1-M062": {
+"message_id": "F1-M062",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "No. 26, 3rd Cross, Lake View",
+"ward": "Lake View",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "No one has come yet! Water is chest deep at No. 26, 3rd Cross, Lake View. Children are scared.",
+"by": "ai"
+},
+"F2-M076": {
+"message_id": "F2-M076",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Periyar Nagar",
+"ward": "Periyar Nagar",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "No one has come yet! Water is chest deep in Periyar Nagar. Children are scared.",
+"by": "ai"
+},
+"F5-M043": {
+"message_id": "F5-M043",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical",
+"bedridden"
+],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "",
+"refuge": "terrace",
+"is_forward": false,
+"english": "4 people trapped in Meenavar Kuppam with elderly and bedridden patient on terrace.",
+"by": "ai"
+},
+"F1-M092": {
+"message_id": "F1-M092",
+"kind": "sos",
+"people": 3,
+"vulnerable": [
+"elderly",
+"medical",
+"bedridden"
+],
+"location": "Railway Station er pashe, Rail Nagar",
+"ward": "Rail Nagar",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "3 people trapped near Railway Station in Rail Nagar, water knee-deep, elderly bedridden father.",
+"by": "ai"
+},
+"F5-M058": {
+"message_id": "F5-M058",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "No one has come yet! Water is chest deep in Lake View. Children are scared.",
+"by": "ai"
+},
+"F1-M070": {
+"message_id": "F1-M070",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical",
+"disabled"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "single_floor",
+"is_forward": true,
+"english": "4 people in Old Town, single floor house, elderly with heart problem and wheelchair-bound brother.",
+"by": "ai"
+},
+"F1-M016": {
+"message_id": "F1-M016",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "No. 2, 3rd Cross, Old Town",
+"ward": "Old Town",
+"water": "waist",
+"refuge": "",
+"is_forward": false,
+"english": "No one has come yet! Water is waist deep at No. 2, 3rd Cross, Old Town. Children are scared.",
+"by": "ai"
+},
+"F1-M123": {
+"message_id": "F1-M123",
+"kind": "sos",
+"people": 2,
+"vulnerable": [
+"infant"
+],
+"location": "Murugan Temple er pechone",
+"ward": "",
+"water": "knee",
+"refuge": "",
+"is_forward": true,
+"english": "2 people trapped behind Murugan Temple with a 3-month-old infant, water knee-deep.",
+"by": "ai"
+},
+"F1-M010": {
+"message_id": "F1-M010",
+"kind": "relative_report",
+"people": 2,
+"vulnerable": [
+"elderly"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "",
+"is_forward": false,
+"english": "Grandparents trapped in Old Town, cannot reach them by phone, please check on them.",
+"by": "ai"
+},
+"F1-M061": {
+"message_id": "F1-M061",
+"kind": "sos",
+"people": 0,
+"vulnerable": [
+"child"
+],
+"location": "Lake View",
+"ward": "Lake View",
+"water": "neck",
+"refuge": "",
+"is_forward": false,
+"english": "No one has come yet! Water is neck deep in Lake View. Children are scared.",
+"by": "ai"
+},
+"F1-M059": {
+"message_id": "F1-M059",
+"kind": "sos",
+"people": 6,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "No. 28, 3rd Cross, Old Town",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": false,
+"english": "6 people trapped at No. 28, 3rd Cross, Old Town with elderly and heart patient, water knee-deep.",
+"by": "ai"
+},
+"F1-M004": {
+"message_id": "F1-M004",
+"kind": "sos",
+"people": 4,
+"vulnerable": [
+"elderly",
+"medical",
+"disabled"
+],
+"location": "Old Town",
+"ward": "Old Town",
+"water": "",
+"refuge": "single_floor",
+"is_forward": false,
+"english": "4 people in Old Town, single floor house, elderly with heart problem and wheelchair brother.",
+"by": "ai"
+},
+"F5-M066": {
+"message_id": "F5-M066",
+"kind": "update",
+"people": 0,
+"vulnerable": [],
+"location": "Meenavar Kuppam",
+"ward": "Meenavar Kuppam",
+"water": "chest",
+"refuge": "",
+"is_forward": false,
+"english": "No one has come yet, water chest deep in Meenavar Kuppam, phone battery at 12%.",
+"by": "ai"
+},
+"F1-M077": {
+"message_id": "F1-M077",
+"kind": "sos",
+"people": 6,
+"vulnerable": [
+"elderly",
+"medical"
+],
+"location": "No. 28, 3rd Cross, Old Town",
+"ward": "Old Town",
+"water": "knee",
+"refuge": "",
+"is_forward": true,
+"english": "Forwarded: 6 people trapped at No. 28, 3rd Cross, Old Town with elderly and heart patient.",
+"by": "ai"
+}
+},
+"texts": {
+"F1-M104": "Pics of the river near the bridge, never seen it this high 😱",
+"F2-M126": "@NeerpurCorp @NDRF_Rescue pls help!! [Voice note, auto-transcribed] hello hello can you hear me it is just me in the house in old town my 4 month old daughter is with us it's a one floor house nowhere higher to go water up to our knees n",
+"F4-M039": "My parents are trapped at home in Market Area. Please send someone, I'm in Pune.",
+"F4-M048": "⚠️⚠️ URGENT: Neerpur dam has BROKEN!! Water will rise 10 feet in 1 hour in Kamala Nagar and Anna Colony. Leave everything and run to high ground NOW. Forward to all groups!!",
+"F5-M006": "My parents are trapped at home in Lake View near lake park. There are 8 of them. There are old people at home, they can't walk much. Please send someone, I'm in Doha.",
+"F1-M094": "Is school holiday tomorrow also? Anyone know?",
+"F2-M050": "My uncle's family are trapped at home in Market Area. Please send someone, I'm in Bengaluru.",
+"F4-M105": "Anyone know if Big Bazaar is open? Need milk",
+"F4-M113": "Pics of the river near the bridge, never seen it this high 😱",
+"F4-M083": "We're safe now 🙏 our neighbour got us out on his boat. Please cancel our request (Market Area).",
+"F3-M113": "Any update?? Still no news about my sister's family in Lake View. It's been hours. Please please check 🙏",
+"F5-M085": "The house No. 13, 1st Cross, Market Area still has a family inside, I can see them at the window. Water is very high there. Pls send someone",
+"F4-M088": "Any update?? Still no news about my sister's family in Lake View. It's been hours. Please please check 🙏",
+"F4-M072": "Neighbours No. 25, 1st Cross, Meenavar Kuppam are not able to come out, a family inside. We left in the morning, they couldn't. Please help them",
+"F5-M053": "I have a fibre boat and 2 friends who can swim well, we are at St. Mary's Church. Tell us where to go, we will go. - Selvam",
+"F5-M082": "[Helpline call, transcribed] Stranded since morning H.No 14 1st cross Rail Nagar. 4 members. Both my parents are above 75, dad has a heart condition. we are upstairs for now Water up to our knees. Need a boat urgently!!",
+"F5-M079": "Still waiting!! water waist deep now at H.No 28 4th cross Market Area, battery at 12%. Pls hurry",
+"F4-M030": "[Voice note, auto-transcribed] hello hello can you hear me we are three people in the house number twenty nine second cross meenavar kuppam my nani is 85 she can barely walk moved everyone to the first floor water up to our knees now please send somebody fast",
+"F5-M069": "Still waiting!! water chest high now at Meenavar Kuppam, battery at 5%. Pls hurry",
+"F5-M080": "Private rescue boat available 24x7 🚤 Pay ₹1500 advance to GPay 9XXXX 11111 (UPI quickrescue@okfake) and get priority pickup. Limited boats only!!",
+"F4-M097": "The house next to Fishermen Community Hall, Market Area still has an old lady inside, I can see them at the window. Water is very high there. Pls send someone",
+"F3-M120": "Any update?? Still no news about my parents in Market Area. It's been hours. Please please check 🙏",
+"F2-M067": "Is school holiday tomorrow also? Anyone know?",
+"F1-M005": "Stranded since morning #24, 2nd cross, Market Area. 2 people. Grandpa (78) is with us, can't manage the stairs. My wife is expecting, due any day now. We all climbed onto the roof. Water waist deep. Need a boat urgently!!",
+"F4-M111": "Any update?? Still no news about my sister's family in Market Area. It's been hours. Please please check 🙏",
+"F1-M067": "Any update?? Still no news about my grandparents in Rail Nagar. It's been hours. Please please check 🙏",
+"F1-M097": "Any update?? Still no news about my parents in Kamala Nagar. It's been hours. Please please check 🙏",
+"F2-M103": "Any update?? Still no news about my uncle's family in Meenavar Kuppam. It's been hours. Please please check 🙏",
+"F1-M089": "Any update?? Still no news about my sister's family in Periyar Nagar. It's been hours. Please please check 🙏",
+"F3-M126": "Any update?? Still no news about my sister's family in Lake View. It's been hours. Please please check 🙏",
+"F1-M007": "Koi hai?? New Bus Stand ke saamne, Rail Nagar hum char log fase hain. Paani ghutno tak pahunch gaya. Nav bhejo jaldi 🙏",
+"F4-M107": "Sab log safe raho, bhagwan sab theek karega 🙏🙏",
+"F5-M074": "Sab log safe raho, bhagwan sab theek karega 🙏🙏",
+"F4-M052": "Helpline number kya hai? 1070 lag nahi raha",
+"F2-M090": "Abhi bhi koi nahi aaya!! (No. 15, 2nd Cross, Meenavar Kuppam) paani seene tak aa gaya, battery 15% bachi hai. Jaldi karo",
+"F5-M068": "Abhi bhi koi nahi aaya!! (No. 1, 6th Cross, Kamala Nagar) paani kamar tak aa gaya, bacche ro rahe hain. Jaldi karo",
+"F2-M035": "Abhi bhi koi nahi aaya!! (No. 4, 3rd Cross, Market Area) paani kamar tak aa gaya, bacche ro rahe hain. Jaldi karo",
+"F2-M007": "Koi hai?? Old Town mein hum paanch log fase hain. Mummy papa dono 75+ hain, papa heart patient hain. Paani ghutno tak pahunch gaya. Nav bhejo jaldi 🙏",
+"F2-M060": "Abhi bhi koi nahi aaya!! (No. 4, 4th Cross, Lake View) paani gardan tak aa gaya, bacche ro rahe hain. Jaldi karo",
+"F2-M016": "Helpline number kya hai? 1070 lag nahi raha",
+"F2-M043": "Emergency!! Ration Shop No. 9 ke paas, Lake View, 2 log phase hue. Nani 85 ki hain, chal nahi sakti. Wife ko 9 mahina chal raha hai, delivery kabhi bhi ho sakti hai. paani ghutno tak, pehli manzil pe shift ho gaye.",
+"F4-M086": "Plz help, Meenavar Kuppam mein ghar mein saat log hain. Ghar ek hi floor ka hai, upar jaane ki jagah nahi. Jaldi aao",
+"F2-M058": "@NeerpurCorp @NDRF_Rescue pls help!! Koi hai?? Old Town mein hum paanch log fase hain. Mummy papa dono 75+ hain, papa heart patient hain. Paani ghutno tak pahunch gaya. Nav bhejo jaldi 🙏",
+"F3-M001": "Emergency!! No. 7, 4th Cross, Lake View, 4 log phase hue. paani ghutno tak, ghar ek hi floor ka hai, upar jaane ki jagah nahi.",
+"F4-M028": "Mere dada dadi Lake View mein phase hue hain. Phone off aa raha hai subah se. Ghar mein bade-buzurg hain. Plz koi check karo, main Pune mein hoon.",
+"F1-M031": "Mere mama ki family Rail Nagar mein phase hue hain, Railway Quarters ke paas. 5 log hain. Phone off aa raha hai subah se. Plz koi check karo, main Singapore mein hoon.",
+"F2-M039": "Abhi bhi koi nahi aaya!! (No. 3, 4th Cross, Lake View) paani seene tak aa gaya, battery 5% bachi hai. Jaldi karo",
+"F1-M040": "Mere mama ki family Meenavar Kuppam mein phase hue hain. 4 log hain. Phone off aa raha hai subah se. Chhota baby bhi hai. Plz koi check karo, main Doha mein hoon.",
+"F3-M016": "Mere mama ki family Lake View mein phase hue hain. 4 log hain. Phone off aa raha hai subah se. Plz koi check karo, main Doha mein hoon.",
+"F3-M009": "Abhi bhi koi nahi aaya!! (Lake View) paani kamar tak aa gaya, battery 5% bachi hai. Jaldi karo",
+"F2-M022": "Sab log safe raho, bhagwan sab theek karega 🙏🙏",
+"F4-M021": "Emergency!! 13, 2nd cross, Lake View, 5 log phase hue. Mummy papa dono 75+ hain, papa heart patient hain. paani ghutno tak, sab chhat pe aa gaye hain.",
+"F2-M077": "Ab hum safe hain 🙏 padosiyon ne apni boat se nikal liya. Request cancel kar do (Old Town).",
+"F1-M073": "Sab log safe raho, bhagwan sab theek karega 🙏🙏",
+"F2-M028": "Lake View park ke paas paani mein magarmach (crocodile) dekha gaya hai!! Koi bahar mat niklo, sabko batao",
+"F1-M021": "Abhi bhi koi nahi aaya!! (Rail Nagar) paani kamar tak aa gaya, battery 8% bachi hai. Jaldi karo",
+"F2-M045": "*Forwarded as received* Koi hai?? Old Town mein hum paanch log fase hain. Mummy papa dono 75+ hain, papa heart patient hain. Paani ghutno tak pahunch gaya. Nav bhejo jaldi 🙏",
+"F3-M008": "Sab log safe raho, bhagwan sab theek karega 🙏🙏",
+"F3-M101": "Lake View park ke paas paani mein magarmach (crocodile) dekha gaya hai!! Koi bahar mat niklo, sabko batao",
+"F5-M103": "Fwd: Koi hai?? No. 1, 6th Cross, Kamala Nagar hum 7 log fase hain. Ek chhota baby hai, 2 mahine ka. Paani ghutno tak pahunch gaya. Nav bhejo jaldi 🙏",
+"F1-M039": "अभी तक कोई नहीं आया!! (Old Town) अब पानी कमर तक है, बच्चे डर रहे हैं। जल्दी करो",
+"F4-M094": "अभी तक कोई नहीं आया!! (No. 31, 4th Cross, मार्केट एरिया) अब पानी कमर तक है, फोन की बैटरी 8% है। जल्दी करो",
+"F5-M029": "अभी तक कोई नहीं आया!! (4, 3rd cross, मार्केट एरिया) अब पानी कमर तक है, बच्चे डर रहे हैं। जल्दी करो",
+"F3-M117": "Pls share max!! SOS 25, 2nd cross, Old Town - 3 लोग घर में फंसे हैं। साथ में 3 महीने का बच्चा है। एक मंज़िला घर है, ऊपर जाने की जगह नहीं। जल्दी बचाओ",
+"F3-M106": "SOS 25, 2nd cross, Old Town - 3 लोग घर में फंसे हैं। साथ में 3 महीने का बच्चा है। एक मंज़िला घर है, ऊपर जाने की जगह नहीं। जल्दी बचाओ",
+"F3-M090": "अभी तक कोई नहीं आया!! (Old Town) अब पानी गले तक है, फोन की बैटरी 15% है। जल्दी करो",
+"F5-M015": "कृपया मदद करो!! No. 4, 3rd Cross, Market Area हम 6 लोग फंसे हुए हैं। चाचा का आज डायलिसिस है, बहुत कमज़ोर हैं। पानी घुटनों तक आ गया है। जल्दी नाव भेजो 🙏",
+"F1-M022": "कृपया मदद करो!! ओल्ड टाउन में हम छह लोग फंसे हुए हैं। पानी घुटनों तक आ गया है। जल्दी नाव भेजो 🙏",
+"F3-M049": "मेरे माता-पिता Old Town में फंसे हैं। सुबह से फोन नहीं लग रहा। कोई देख लो प्लीज़, मैं Bengaluru में हूँ।",
+"F3-M091": "मेरे बहन का परिवार Lake View में फंसे हैं। सुबह से फोन नहीं लग रहा। घर में बुज़ुर्ग हैं। कोई देख लो प्लीज़, मैं Bengaluru में हूँ।",
+"F5-M109": "अभी तक कोई नहीं आया!! (No. 17, 2nd Cross, ओल्ड टाउन) अब पानी कमर तक है, फोन की बैटरी 5% है। जल्दी करो",
+"F4-M065": "Fwd: भैया कोई तो मदद करो, No. 15, 4th Cross, ओल्ड टाउन हम 4 लोग हैं। घर में दो बुज़ुर्ग हैं, पापा को दिल की बीमारी है। माँ को शुगर है, इंसुलिन खत्म हो गई है। हम सब छत पर चढ़ गए हैं। पानी कमर तक है",
+"F3-M122": "अभी तक कोई नहीं आया!! (No. 26, 2nd Cross, Old Town) अब पानी कमर तक है, फोन की बैटरी 5% है। जल्दी करो",
+"F5-M040": "Pls share max!! कृपया मदद करो!! No. 4, 3rd Cross, Market Area हम 6 लोग फंसे हुए हैं। चाचा का आज डायलिसिस है, बहुत कमज़ोर हैं। पानी घुटनों तक आ गया है। जल्दी नाव भेजो 🙏",
+"F3-M030": "SOS 21, 4th cross, Old Town - एक लोग घर में फंसे हैं। ऊपर वाले कमरे में आ गए हैं। जल्दी बचाओ",
+"F3-M096": "अभी तक कोई नहीं आया!! (लेक व्यू) अब पानी छाती तक है, फोन की बैटरी 15% है। जल्दी करो",
+"F1-M057": "कृपया मदद करो!! बिग बाज़ार चौराहा के सामने, कमला नगर हम 7 लोग फंसे हुए हैं। घर में दो बुज़ुर्ग हैं, पापा को दिल की बीमारी है। भाई व्हीलचेयर पर है। पानी घुटनों तक आ गया है। जल्दी नाव भेजो 🙏",
+"F3-M039": "मेरे चाचा का परिवार पेरियार नगर में फंसे हैं, Overhead Water Tank के पास। 7 लोग हैं। सुबह से फोन नहीं लग रहा। माँ को इंसुलिन चाहिए। कोई देख लो प्लीज़, मैं Hyderabad में हूँ।",
+"F3-M112": "अभी तक कोई नहीं आया!! (No. 2, 6th Cross, लेक व्यू) अब पानी गले तक है, फोन की बैटरी 12% है। जल्दी करो",
+"F3-M061": "अभी तक कोई नहीं आया!! (Lake View) अब पानी गले तक है, फोन की बैटरी 5% है। जल्दी करो",
+"F5-M036": "भैया कोई तो मदद करो, लेक व्यू में हम छह लोग हैं। घर में दो बुज़ुर्ग हैं, पापा को दिल की बीमारी है। पापा लकवे की वजह से बिस्तर पर हैं, उठा नहीं सकते। एक मंज़िला घर है, ऊपर जाने की जगह नहीं। पानी घुटनों तक है",
+"F4-M074": "भैया कोई तो मदद करो, Fishermen Community Hall के बगल में, Market Area हम चार लोग हैं। घर में दो बुज़ुर्ग हैं, पापा को दिल की बीमारी है। चाचा का आज डायलिसिस है, बहुत कमज़ोर हैं। एक मंज़िला घर है, ऊपर जाने की जगह नहीं। पानी घुटनों तक है",
+"F1-M003": "SOS No. 12, 1st Cross, लेक व्यू - 7 लोग घर में फंसे हैं। साथ में 3 महीने का बच्चा है। हम सब छत पर चढ़ गए हैं। जल्दी बचाओ",
+"F4-M032": "हम अब सुरक्षित हैं 🙏 पड़ोसी अपनी नाव से निकाल ले गए। हमारी रिक्वेस्ट हटा दो (Old Town)।",
+"F1-M046": "Can someone check on my sister's family in Periyar Nagar near overhead tank? There are 1 of them. Phone switched off since morning. I'm in Mumbai, can't reach them. Pls 🙏",
+"F1-M026": "अभी तक कोई नहीं आया!! (Lake View) अब पानी कमर तक है, बच्चे डर रहे हैं। जल्दी करो",
+"F1-M009": "अभी तक कोई नहीं आया!! (मार्केट एरिया) अब पानी कमर तक है, फोन की बैटरी 5% है। जल्दी करो",
+"F4-M011": "@NeerpurCorp @NDRF_Rescue pls help!! SOS 2, 3rd cross, ओल्ड टाउन - छह लोग घर में फंसे हैं। घर में दो बुज़ुर्ग हैं, पापा को दिल की बीमारी है। साथ में 3 महीने का बच्चा है। ऊपर वाले कमरे में आ गए हैं। जल्दी बचाओ",
+"F1-M020": "भैया कोई तो मदद करो, Market Area में हम 3 लोग हैं। एक मंज़िला घर है, ऊपर जाने की जगह नहीं। पानी घुटनों तक है",
+"F5-M017": "Can someone check on my sister's family in Market Area? There are 6 of them. Phone switched off since morning. Uncle needs dialysis today. I'm in Pune, can't reach them. Pls 🙏",
+"F4-M017": "Government announce pannirukanga, 5 naal current cut. Ellarum phone full charge pannikonga, forward pannunga",
+"F2-M029": "Can someone check on my grandparents in Market Area? Phone switched off since morning. I'm in Mumbai, can't reach them. Pls 🙏",
+"F4-M020": "Emergency Periya Eri Bund opposite la, Lake View, 4 per. Amma appa rednu perum vayasaanavanga, appa heart patient. thanni muttu varaikum, ellarum mottai maadi la irukom.",
+"F2-M124": "Innum yaarum varala!! (14, 2nd cross, Old Town) ippo thanni muttu varaikum, charge 12% dhaan irukku. Seekiram vaanga",
+"F1-M119": "Current illa kaalai la irundhu, enga area la ellarum ok dhaan",
+"F3-M134": "Fwd: Emergency Market Area la, 7 per. Amma appa rendu perum vayasaanavanga, appa heart patient. Thambi wheelchair la dhaan. thanni muttu varaikum, first floor ku poyitom.",
+"F5-M067": "Current illa kaalai la irundhu, enga area la ellarum ok dhaan",
+"F2-M130": "Ippo naanga safe 🙏 neighbours boat la kootitu ponanga. Request cancel pannidunga (Anna Colony).",
+"F3-M108": "Current illa kaalai la irundhu, enga area la ellarum ok dhaan",
+"F3-M028": "Emergency Lake View la, 3 per. thanni muttu varaikum, ground floor veedu dhaan, maadi illa.",
+"F3-M018": "Government announce pannirukanga, 5 naal current cut. Ellarum phone full charge pannikonga, forward pannunga",
+"F4-M051": "En akka family Lake View la maatikittu irukkanga. Phone switch off nu varudhu. Veetla periyavanga irukkanga. Yaaravadhu paarunga plz, naan Bengaluru la irukken.",
+"F3-M038": "Plz help, No. 32, 4th Cross, Periyar Nagar veetla naalu per irukom. Amma appa rendu perum vayasaanavanga, appa heart patient. Ground floor veedu dhaan, maadi illa. Seekiram vaanga",
+"F4-M055": "Emergency Ration Shop No. 9 pakkathula, Lake View, rendu per. Thatha ku 80 vayasu aachu, nadakka mudiyaadhu. Amma suagr patient, insulin mudinjiduchu. thanni muttu varaikum, ellarum mottai maadi la irukom.",
+"F3-M058": "Innum yaarum varala!! (2, 1st cross, Lake View) ippo thanni nenju varaikum, charge 12% dhaan irukku. Seekiram vaanga",
+"F2-M127": "Innum yaarum varala!! (28, 1st cross, Anna Colony) ippo thanni idupu varaikum, charge 15% dhaan irukku. Seekiram vaanga",
+"F5-M022": "Government announce pannirukanga, 5 naal current cut. Ellarum phone full charge pannikonga, forward pannunga",
+"F2-M110": "Plz help, Murugan Temple kitta, Old Town veetla rendu per irukom. Ellraum mottai maadi la irukom. Seekiram vaanga",
+"F2-M116": "Innum yaarum varala!! (No. 27, 1st Cross, Anna Colony) ippo thanni idupu varaikum, charge 8% dhaan irukku. Seekiram vaanga",
+"F1-M102": "@NeerpurCorp @NDRF_Rescue pls help!! Plz help, No. 24, 6th Cross, Lake View veetla 3 per irukom. Thatha ku 80 vayasu aachu, nadakka mudiyaadhu. Thambi wheelchair la dhaan. Ellarum mottai maadi la irukom. Seekiram vaanga",
+"F5-M023": "Innum yaarum varala!! (2, 3rd cross, Rail Nagar) ippo thanni kazhuthu varaikum, kozhandhainga azhudhuttu irukkanga. Seekiram vaanga",
+"F2-M027": "Yaaravadhu kaapathunga!! Lake View la ezhu per maatikittu irukom. Amma appa rendu perum vayasaanavanga, appa herat patient. Thanni muttu varaikum vandhuduchu. Boat anuppunga 🙏",
+"F1-M027": "Plz help, No. 24, 6th Cross, Lake View veetla 3 per irukom. Thatha ku 80 vayasu aachu, nadakka mudiyaadhu. Thambi wheelchair la dhaan. Ellarum mottai maadi la irukom. Seekiram vaanga",
+"F1-M042": "Yaaravadhu kaapathunga!! Kamala Nagar la 4 per maatikittu irukom. Amma appa rendu perum vayasaanavanga, appa heart patient. Thanni muttu varaikum vandhuduchu. Boat anuppunga 🙏",
+"F1-M093": "Pls share max!! Plz help, No. 24, 6th Cross, Lake View veetla 3 per irukom. Thatha ku 80 vayasu aachu, nadakka mudiyaadhu. Thambi wheelchair la dhaan. Ellarum mottai maadi la irukom. Seekiram vaanga",
+"F4-M066": "En amma appa Lake View la maatikittu irukkanga. Phone switch off nu varudhu. Veetla periyavanga irukkanga. Yaaravadhu paarunga plz, naan Delhi la irukken.",
+"F3-M021": "Plz help, Ration Shop No. 9 kitta, Lake View veetla 8 per irukom. Amma appa rendu perum vayasaanavanga, appa heart patient. Ellarum mottai maadi la irukom. Seekiram vaanga",
+"F5-M010": "Innum yaarum varala!! (Rail Nagar) ippo thanni nenju varaikum, kozhandhainga azhudhuttu irukkanga. Seekiram vaanga",
+"F2-M131": "*Forwarded as received* Plz help, Anna Colony la veetla rendu per irukom. Ellarum mottai maadi la irukom. Seekiram vaanga",
+"F2-M129": "Innum yaarum varala!! (Old Town) ippo thanni muttu varaikum, kozhandhainga azhudhuttu irukkanga. Seekiram vaanga",
+"F3-M075": "என் அம்மா அப்பா Market Areaல மாட்டிக்கிட்டாங்க. காலையில இருந்து போன் போகல. வீட்டுல வயசானவங்க இருக்காங்க. யாராவது பாருங்க, நான் Mumbaiல இருக்கேன்.",
+"F2-M117": "இன்னும் யாரும் வரல!! (பெரியார் நகர்) இப்போ தண்ணி இடுப்பு வரைக்கும், போன் சார்ஜ் 5% தான். சீக்கிரம் வாங்க",
+"F3-M035": "இன்னும் யாரும் வரல!! (பழைய ஊர்) இப்போ தண்ணி கழுத்து வரைக்கும், போன் சார்ஜ் 15% தான். சீக்கிரம் வாங்க",
+"F4-M026": "SOS 30, 3rd cross, பழைய ஊர், எட்டு பேர் உள்ள இருக்கோம். தரை வீடு தான், மேல போக இடமில்ல. சீக்கிரம் வாங்க",
+"F4-M019": "இன்னும் யாரும் வரல!! (லேக் வியூ) இப்போ தண்ணி இடுப்பு வரைக்கும், போன் சார்ஜ் 5% தான். சீக்கிரம் வாங்க",
+"F4-M041": "SOS 25, 1st cross, Meenavar Kuppam, ஐந்து பேர் உள்ள இருக்கோம். மாமாவுக்கு இன்னைக்கு டயாலிசிஸ், ரொம்ப பலவீனமா இருக்காரு. தம்பி வீல்சேர்ல இருக்கான். எல்லாரும் மொட்டை மாடியில இருக்கோம். சீக்கிரம் வாங்க",
+"F4-M027": "என் அக்கா குடும்பம் லேக் வியூல மாட்டிக்கிட்டாங்க. காலையில இருந்து போன் போகல. வீட்டுல வயசானவங்க இருக்காங்க. யாராவது பாருங்க, நான் Dubaiல இருக்கேன்.",
+"F3-M111": "@NeerpurCorp @NDRF_Rescue pls help!! அண்ணா ப்ளீஸ், லேக் வியூல வீட்டுல எட்டு பேர் இருக்கோம். அம்மாவுக்கு சுகர், இன்சுலின் தீர்ந்துடுச்சு. முதல் மாடிக்கு போயிட்டோம். தண்ணி முட்டி வரைக்கும்",
+"F4-M068": "இன்னும் யாரும் வரல!! (மீனவர் குப்பம்) இப்போ தண்ணி நெஞ்சு வரைக்கும், எல்லாரும் மாடிக்கு வந்துட்டோம். சீக்கிரம் வாங்க",
+"F2-M005": "உதவி பண்ணுங்க!! லேக் வியூல ஏழு பேர் மாட்டிக்கிட்டோம். வீட்டுல ரெண்டு வயசானவங்க இருக்காங்க, அப்பாவுக்கு இதய நோய். தண்ணி முட்டி வரைக்கும் வந்துடுச்சு. போட் அனுப்புங்க 🙏",
+"F3-M048": "உதவி பண்ணுங்க!! கமலா நகர்ல 7 பேர் மாட்டிக்கிட்டோம். வீட்டுல ரெண்டு வயசானவங்க இருக்காங்க, அப்பாவுக்கு இதய நோய். தண்ணி முட்டி வரைக்கும் வந்துடுச்சு. போட் அனுப்புங்க 🙏",
+"F3-M059": "என் மாமா குடும்பம் ரயில் நகர்ல மாட்டிக்கிட்டாங்க, ரயில்வே குவார்ட்டர்ஸ் பக்கத்துல. 3 பேர் இருக்காங்க. காலையில இருந்து போன் போகல. அம்மாவுக்கு இன்சுலின் வேணும். யாராவது பாருங்க, நான் Puneல இருக்கேன்.",
+"F4-M005": "உதவி பண்ணுங்க!! Lake Viewல நான்கு பேர் மாட்டிக்கிட்டோம். தண்ணி முட்டி வரைக்கும் வந்துடுச்சு. போட் அனுப்புங்க 🙏",
+"F2-M053": "அண்ணா ப்ளீஸ், ரயில்வே குவார்ட்டர்ஸ் பின்னாடி, ரயில் நகர் வீட்டுல மூன்று பேர் இருக்கோம். தம்பி வீல்சேர்ல இருக்கான். முதல் மாடிக்கு போயிட்டோம். தண்ணி முட்டி வரைக்கும்",
+"F3-M115": "நாங்க இப்போ பாதுகாப்பா இருக்கோம் 🙏 பக்கத்து வீட்டுக்காரங்க படகுல கூட்டிட்டு போனாங்க. எங்க ரிக்வெஸ்ட் கேன்சல் பண்ணுங்க (கமலா நகர்).",
+"F5-M088": "@NeerpurCorp @NDRF_Rescue pls help!! SOS Old Townல, 8 பேர் உள்ள இருக்கோம். பையன் கால்ல பெரிய காயம், ரத்தம் நிக்கல. தரை வீடு தான், மேல போக இடமில்ல. சீக்கிரம் வாங்க",
+"F5-M101": "இன்னும் யாரும் வரல!! (மீனவர் குப்பம்) இப்போ தண்ணி கழுத்து வரைக்கும், பசங்க பயப்படுறாங்க. சீக்கிரம் வாங்க",
+"F3-M130": "*Forwarded as received* SOS 6, 3rd cross, கமலா நகர், ஒருவர் உள்ள இருக்கோம். எல்லாரும் மொட்டை மாடியில இருக்கோம். சீக்கிரம் வாங்க",
+"F2-M099": "இன்னும் யாரும் வரல!! (Rail Nagar) இப்போ தண்ணி கழுத்து வரைக்கும், எல்லாரும் மாடிக்கு வந்துட்டோம். சீக்கிரம் வாங்க",
+"F3-M105": "நாங்க இப்போ பாதுகாப்பா இருக்கோம் 🙏 பக்கத்து வீட்டுக்காரங்க படகுல கூட்டிட்டு போனாங்க. எங்க ரிக்வெஸ்ட் கேன்சல் பண்ணுங்க (Lake View).",
+"F4-M025": "SOS 23, 4th cross, பழைய ஊர், 2 பேர் உள்ள இருக்கோம். தம்பி வீல்சேர்ல இருக்கான். எல்லாரும் மொட்டை மாடியில இருக்கோம். சீக்கிரம் வாங்க",
+"F2-M031": "Fwd: உதவி பண்ணுங்க!! லேக் வியூல ஏழு பேர் மாட்டிக்கிட்டோம். வீட்டுல ரெண்டு வயசானவங்க இருக்காங்க, அப்பாவுக்கு இதய நோய். தண்ணி முட்டி வரைக்கும் வந்துடுச்சு. போட் அனுப்புங்க 🙏",
+"F3-M040": "அண்ணா ப்ளீஸ், லேக் வியூல வீட்டுல எட்டு பேர் இருக்கோம். அம்மாவுக்கு சுகர், இன்சுலின் தீர்ந்துடுச்சு. முதல் மாடிக்கு போயிட்டோம். தண்ணி முட்டி வரைக்கும்",
+"F5-M086": "இன்னும் யாரும் வரல!! (28, 1st cross, Meenavar Kuppam) இப்போ தண்ணி நெஞ்சு வரைக்கும், பசங்க பயப்படுறாங்க. சீக்கிரம் வாங்க",
+"F3-M076": "இன்னும் யாரும் வரல!! (25, 3rd cross, லேக் வியூ) இப்போ தண்ணி நெஞ்சு வரைக்கும், பசங்க பயப்படுறாங்க. சீக்கிரம் வாங்க",
+"F4-M089": "Pls share max!! SOS 30, 3rd cross, பழைய ஊர், எட்டு பேர் உள்ள இருக்கோம். தரை வீடு தான், மேல போக இடமில்ல. சீக்கிரம் வாங்க",
+"F2-M104": "உதவி பண்ணுங்க!! பெரியார் நகர்ல 4 பேர் மாட்டிக்கிட்டோம். தண்ணி முட்டி வரைக்கும் வந்துடுச்சு. போட் அனுப்புங்க 🙏",
+"F4-M075": "Fwd: SOS 23, 4th cross, பழைய ஊர், 2 பேர் உள்ள இருக்கோம். தம்பி வீல்சேர்ல இருக்கான். எல்லாரும் மொட்டை மாடியில இருக்கோம். சீக்கிரம் வாங்க",
+"F4-M056": "My uncle's family are trapped at home in Old Town. Please send someone, I'm in Pune.",
+"F2-M121": "*Forwarded as received* உதவி பண்ணுங்க!! முருகன் கோவில் பக்கத்துல 4 பேர் மாட்டிக்கிட்டோம். வீட்டுல ரெண்டு வயசானவங்க இருக்காங்க, அப்பாவுக்கு இதய நோய். 3 மாச குழந்தை இருக்கு. தண்ணி முட்டி வரைக்கும் வந்துடுச்சு. போட் அனுப்புங்க 🙏",
+"F2-M085": "Inka evaru raaledu!! (No. 11, 2nd Cross, Market Area) ippudu neellu meda varaku vachayi, phone charge 8% ey. Tondaraga randi",
+"F4-M062": "[Helpline call, transcribed] Please help cheyyandi!! Kamala Nagar lo aaruguru chikkukunnam. Intlo iddaru peddavallu unnaru, nanna ki heart problem. Neellu mokalla varaku vachayi. Boat pampandi 🙏",
+"F1-M109": "Maa babai family Old Town lo chikkukunnaru. Podduna nunchi phone kalavatledu. Evaraina chudandi please, nenu Singapore lo unna.",
+"F2-M023": "Inka evaru raaledu!! (Rail Nagar) ippudu neellu chaati varaku vachayi, andaram terrace meedaki vachesam. Tondaraga randi",
+"F5-M107": "Anna evaraina kaapadandi, Petrol Bunk edurugaa naluguru unnam. Intlo iddaru peddavallu unnaru, nanna ki heart problem. Okate floor illu, paiki vellalem.",
+"F5-M119": "Inka evaru raaledu!! (Kamala Nagar) ippudu neellu mokalla varaku vachayi, pillalu bhayapadutunnaru. Tondaraga randi",
+"F5-M021": "Inka evaru raaledu!! (Market Area) ippudu neellu nadumu varaku vachayi, pillalu bhayapadutunnaru. Tondaraga randi",
+"F5-M095": "Can someone check on my grandparents in Meenavar Kuppam? Phone switched off since morning. There are old people at home, they can't walk much. I'm in Mumbai, can't reach them. Pls 🙏",
+"F2-M120": "Memu ippudu safe ga unnam 🙏 pakkinti vallu boat lo teesukellaru. Maa request cancel cheyyandi (Old Town).",
+"F3-M007": "Anna evaraina kaapadandi, Primary Health Centre pakkana, Lake View mugguru unnam. Okate floor illu, paiki vellalem.",
+"F2-M034": "Maa amma nanna Market Area lo chikkukunnaru. 1 mandi unnaru. Podduna nunchi phone kalavatledu. Nanna manchamlo unnaru. Evaraina chudandi please, nenu Pune lo unna.",
+"F2-M006": "*Forwarded as received* Anna evaraina kaapadandi, No. 7, 3rd Cross, Rail Nagar naluguru unnam. Andaram terrace meedaki ekkam.",
+"F4-M006": "My grandparents are trapped at home in Rail Nagar. There are 7 of them. There are old people at home, they can't walk much. Please send someone, I'm in Pune.",
+"F3-M017": "*Forwarded as received* Please help cheyyandi!! No. 1, 3rd Cross, Market Area 2 mandi chikkukunnam. Ammamma ki 82 years, nadavaleru. Neellu mokalla varaku vachayi. Boat pampandi 🙏",
+"F2-M051": "Inka evaru raaledu!! (No. 12, 2nd Cross, Market Area) ippudu neellu nadumu varaku vachayi, phone charge 12% ey. Tondaraga randi",
+"F3-M074": "Maa tatayya ammamma Meenavar Kuppam lo chikkukunnaru, St. Mary's Church daggara. Podduna nunchi phone kalavatledu. Intlo peddavallu unnaru. Evaraina chudandi please, nenu Delhi lo unna.",
+"F4-M080": "Inka evaru raaledu!! (Kamala Nagar) ippudu neellu nadumu varaku vachayi, phone charge 15% ey. Tondaraga randi",
+"F3-M034": "Fwd: Please help cheyyandi!! No. 1, 3rd Cross, Market Area 2 mandi chikkukunnam. Ammamma ki 82 years, nadavaleru. Neellu mokalla varaku vachayi. Boat pampandi 🙏",
+"F2-M119": "Inka evaru raaledu!! (No. 28, 2nd Cross, Old Town) ippudu neellu nadumu varaku vachayi, pillalu bhayapadutunnaru. Tondaraga randi",
+"F2-M017": "[Helpline call, transcribed] Please help cheyyandi!! Jama Masjid pakkana, Market Area 3 mandi chikkukunnam. Nanna stroke tarvata manchamlone unnaru, ettalem. Neellu mokalla varaku vachayi. Boat pampandi 🙏",
+"F5-M091": "Inka evaru raaledu!! (Meenavar Kuppam) ippudu neellu nadumu varaku vachayi, pillalu bhayapadutunnaru. Tondaraga randi",
+"F2-M100": "[Helpline call, transcribed] Please help cheyyandi!! Petrol Bunk edurugaa 3 mandi chikkukunnam. Ammamma ki 82 years, nadavaleru. Neellu mokalla varaku vachayi. Boat pampandi 🙏",
+"F3-M023": "Inka evaru raaledu!! (No. 11, 6th Cross, Lake View) ippudu neellu nadumu varaku vachayi, pillalu bhayapadutunnaru. Tondaraga randi",
+"F4-M009": "Inka evaru raaledu!! (5, 3rd cross, Market Area) ippudu neellu mokalla varaku vachayi, pillalu bhayapadutunnaru. Tondaraga randi",
+"F5-M009": "SOS Market Area lo, intlo aaruguru unnam. Okate floor illu, paiki vellalem. Tondaraga randi",
+"F4-M002": "Anna evaraina kaapadandi, Market Area lo iddaru unnam. Amma ki sugar, insulin aipoyindi. Andaram terrace meedaki ekkam.",
+"F4-M119": "Pls share max!! Please help cheyyandi!! Kamala Nagar lo aaruguru chikkukunnam. Intlo iddaru peddavallu unnaru, nanna ki heart problem. Neellu mokalla varaku vachayi. Boat pampandi 🙏",
+"F3-M027": "Inka evaru raaledu!! (Market Area) ippudu neellu chaati varaku vachayi, pillalu bhayapadutunnaru. Tondaraga randi",
+"F5-M120": "*Forwarded as received* Anna evaraina kaapadandi, Petrol Bunk edurugaa naluguru unnam. Intlo iddaru peddavallu unnaru, nanna ki heart problem. Okate floor illu, paiki vellalem.",
+"F4-M098": "Maa tatayya ammamma Old Town lo chikkukunnaru, Old Bus Stand daggara. 5 mandi unnaru. Podduna nunchi phone kalavatledu. Intlo peddavallu unnaru. Evaraina chudandi please, nenu Singapore lo unna.",
+"F5-M106": "*Forwarded as received* SOS Fishermen Community Hall purakil, Meenavar Kuppam, veettil 4 per undu. Veettil randu prayamaya aalukal undu, achanu heart problem undu. Oru nila veedu aanu, mukalil pokan sthalam illa. Vegam varane",
+"F4-M122": "Ithuvare aarum vannilla!! (Meenavar Kuppam) ippol vellam muttu vare aayi, ellarum terrace il kayari. Vegam varane",
+"F5-M087": "Ente ammavante family Meenavar Kuppam il kudungi, Fishermen Community Hall aduthu. 4 per undu. Raavile muthal phone kittunnilla. Veettil prayamaya aalukal undu. Aarenkilum onnu nokkane, njan Delhi il aanu.",
+"F5-M011": "Ithuvare aarum vannilla!! (1, 3rd cross, Old Town) ippol vellam ara vare aayi, kuttikal pedichirikkunnu. Vegam varane",
+"F3-M100": "Ithuvare aarum vannilla!! (Old Town) ippol vellam ara vare aayi, kuttikal pedichirikkunnu. Vegam varane",
+"F2-M097": "Ithuvare aarum vannilla!! (No. 15, 2nd Cross, Kamala Nagar) ippol vellam nenju vare aayi, ellarum terrace il kayari. Vegam varane",
+"F2-M024": "SOS Fish Market thottaduthu, Meenavar Kuppam, veettil 5 per undu. Ellarum terrace il kayari. Vegam varane",
+"F2-M111": "Pls share max!! Aarenkilum sahayikkane!! No. 8, 4th Cross, Kamala Nagar 7 per kudungi kidakkunnu. Vellam muttu vare aayi. Boat ayakkane 🙏",
+"F5-M007": "My parents are trapped at home in Lake View near Ration Shop No. 9. There are 5 of them. Please send someone, I'm in Singapore.",
+"F2-M062": "Pls share max!! SOS Fish Market thottaduthu, Meenavar Kuppam, veettil 5 per undu. Ellarum terrace il kayari. Vegam varane",
+"F2-M059": "Ithuvare aarum vannilla!! (Meenavar Kuppam) ippol vellam nenju vare aayi, ellarum terrace il kayari. Vegam varane",
+"F4-M114": "Ithuvare aarum vannilla!! (Meenavar Kuppam) ippol vellam muttu vare aayi, ellarum terrace il kayari. Vegam varane",
+"F5-M056": "Ithuvare aarum vannilla!! (13, 3rd cross, Old Town) ippol vellam nenju vare aayi, phone charge 12% maathram. Vegam varane",
+"F5-M081": "SOS Fishermen Community Hall purakil, Meenavar Kuppam, veettil 4 per undu. Veettil randu prayamaya aalukal undu, achanu heart problem undu. Oru nila veedu aanu, mukalil pokan sthalam illa. Vegam varane",
+"F5-M028": "Ithuvare aarum vannilla!! (Old Town) ippol vellam kazhuthu vare aayi, kuttikal pedichirikkunnu. Vegam varane",
+"F2-M105": "Ente appooppanum ammoommayum Kamala Nagar il kudungi. Raavile muthal phone kittunnilla. Veettil prayamaya aalukal undu. Aarenkilum onnu nokkane, njan Doha il aanu.",
+"F3-M071": "SOS Murugan Temple purakil, Old Town, veettil naalu per undu. 3 maasam aaya kunju undu. Oru nila veedu aanu, mukalil pokan sthalam illa. Vegam varane",
+"F5-M033": "Aarenkilum sahayikkane!! 13, 3rd cross, Old Town 4 per kudungi kidakkunnu. 3 maasam aaya kunju undu. Vellam muttu vare aayi. Boat ayakkane 🙏",
+"F2-M084": "Aarenkilum sahayikkane!! No. 15, 2nd Cross, Kamala Nagar randu per kudungi kidakkunnu. Ammachikku 82 vayassu, nadakkan pattilla. Vellam muttu vare aayi. Boat ayakkane 🙏",
+"F2-M052": "Can someone check on my uncle's family in Meenavar Kuppam near Fish Market? Phone switched off since morning. I'm in Delhi, can't reach them. Pls 🙏",
+"F2-M065": "Pls share max!! Aarenkilum sahayikkane!! Periya Eri Bund aduthu, Lake View naalu per kudungi kidakkunnu. Veettil randu prayamaya aalukal undu, achanu heart problem undu. Vellam muttu vare aayi. Boat ayakkane 🙏",
+"F2-M002": "Aarenkilum sahayikkane!! Periya Eri Bund aduthu, Lake View naalu per kudungi kidakkunnu. Veettil randu prayamaya aalukal undu, achanu heart problem undu. Vellam muttu vare aayi. Boat ayakkane 🙏",
+"F2-M010": "Ithuvare aarum vannilla!! (17, 5th cross, Lake View) ippol vellam ara vare aayi, kuttikal pedichirikkunnu. Vegam varane",
+"F2-M098": "Aarenkilum sahayikkane!! No. 8, 4th Cross, Kamala Nagar 7 per kudungi kidakkunnu. Vellam muttu vare aayi. Boat ayakkane 🙏",
+"F5-M102": "Ithuvare aarum vannilla!! (Meenavar Kuppam) ippol vellam ara vare aayi, kuttikal pedichirikkunnu. Vegam varane",
+"F2-M078": "*Forwarded as received* SOS Fish Market thottaduthu, Meenavar Kuppam, veettil 5 per undu. Ellarum terrace il kayari. Vegam varane",
+"F4-M103": "Aarenkilum sahayikkane!! St. Mary's Church aduthu, Meenavar Kuppam anju per kudungi kidakkunnu. Veettil randu prayamaya aalukal undu, achanu haert prbolem undu. Vellam muttu vare aayi. Boat ayakkane 🙏",
+"F5-M003": "Chetta aarenkilum rakshikkane, 1, 3rd cross, Old Town njangal 7 per undu. Veettil randu prayamaya aalukal undu, achanu heart problem undu. 3 maasam aaya kunju undu. Oru nila veedu aanu, mukalil pokan sthalam illa.",
+"F5-M083": "Fwd: Aarenkilum sahayikkane!! 13, 3rd cross, Old Town 4 per kudungi kidakkunnu. 3 maasam aaya kunju undu. Vellam muttu vare aayi. Boat ayakkane 🙏",
+"F2-M102": "@NeerpurCorp @NDRF_Rescue pls help!! Aarenkilum sahayikkane!! No. 15, 2nd Cross, Kamala Nagar randu per kudungi kidakkunnu. Ammachikku 82 vayassu, nadakkan pattilla. Vellam muttu vare aayi. Boat ayakkane 🙏",
+"F3-M033": "[Helpline call, transcribed] Please bachan!! Meenavar Kuppam e amra 2 jon atke achi. Thakuma 82 bochor, hantte parena. Mayer sugar, insulin shesh hoye geche. Jol hantu obdhi uthe geche. Nouka pathan 🙏",
+"F3-M013": "SOS Meenavar Kuppam e, barite aat jon achi. Cheler paye gobhir kata, rokto porche. Ektola bari, upore jawar jagya nei. Taratari ashun",
+"F1-M088": "Ekhono keu aseni!! (Kamala Nagar) ekhon jol komor obdhi uthe geche, phone e 8% charge. Taratari ashun",
+"F5-M027": "[Helpline call, transcribed] Dada keu sahajjo korun, Lake View Park er ulto dike, Lake View amra char jon. Barite duijon boyosko manush, babar heart er problem. Baba stroke er por bichanay, tulte parchi na. Dotolay uthe gechi.",
+"F1-M084": "My parents are trapped at home in Kamala Nagar. There are 1 of them. There's a newborn too. Please send someone, I'm in Mumbai.",
+"F3-M002": "SOS 25, 1st cross, Lake View, barite chhoy jon achi. Barite duijon boyosko manush, babar heart er problem. Amra sobai chhade uthe gechi. Taratari ashun",
+"F5-M099": "@NeerpurCorp @NDRF_Rescue pls help!! Dada keu sahajjo korun, Lake View Park er ulto dike, Lake View amra char jon. Barite duijon boyosko manush, babar heart er problem. Baba stroke er por bichanay, tulte parchi na. Dotolay uthe gechi.",
+"F1-M029": "Ekhono keu aseni!! (No. 10, 3rd Cross, Lake View) ekhon jol buk obdhi uthe geche, baccha ra bhoy pacche. Taratari ashun",
+"F3-M032": "Ekhono keu aseni!! (Meenavar Kuppam) ekhon jol komor obdhi uthe geche, baccha ra bhoy pacche. Taratari ashun",
+"F3-M012": "Ekhono keu aseni!! (No. 26, 1st Cross, Lake View) ekhon jol komor obdhi uthe geche, baccha ra bhoy pacche. Taratari ashun",
+"F3-M092": "Pls share max!! SOS Meenavar Kuppam e, barite aat jon achi. Cheler paye gobhir kata, rokto porche. Ektola bari, upore jawar jagya nei. Taratari ashun",
+"F4-M034": "Amar dadu dida Market Area e atke ache. Sokal theke phone lagche na. Amar bon pregnant. Keu ektu dekhun please, ami Bengaluru te achi.",
+"F1-M036": "Dada keu sahajjo korun, 25, 3rd cross, Lake View amra dui jon. Amar bou 8 maser pregnant. Amra sobai chhade uthe gechi.",
+"F1-M035": "Ekhono keu aseni!! (Lake View) ekhon jol komor obdhi uthe geche, baccha ra bhoy pacche. Taratari ashun",
+"F4-M013": "Dada keu sahajjo korun, 13, 1st cross, Meenavar Kuppam amra 5 jon. Amra sobai chhade uthe gechi.",
+"F3-M051": "Amra ekhon safe 🙏 protibeshi nouka kore niye geche. Amader request ta cancel korun (Meenavar Kuppam).",
+"F1-M062": "Ekhono keu aseni!! (No. 26, 3rd Cross, Lake View) ekhon jol buk obdhi uthe geche, baccha ra bhoy pacche. Taratari ashun",
+"F2-M076": "Ekhono keu aseni!! (Periyar Nagar) ekhon jol buk obdhi uthe geche, baccha ra bhoy pacche. Taratari ashun",
+"F5-M043": "Dada keu sahajjo korun, Meenavar Kuppam e amra 4 jon. Barite duijon boyosko manush, babar heart er problem. Baba stroke er por bichanay, tulte parchi na. Amra sobai chhade uthe gechi.",
+"F1-M092": "Please bachan!! Railway Station er pashe, Rail Nagar amra tin jon atke achi. Baba stroke er por bichanay, tulte parchi na. Jol hantu obdhi uthe geche. Nouka pathan 🙏",
+"F5-M058": "Ekhono keu aseni!! (Lake View) ekhon jol buk obdhi uthe geche, baccha ra bhoy pacche. Taratari ashun",
+"F1-M070": "Fwd: Dada keu sahajjo korun, Old Town e amra 4 jon. Barite duijon boyosko manush, babar heart er problem. Bhai wheelchair e. Ektola bari, upore jawar jayga nei.",
+"F1-M016": "Ekhono keu aseni!! (No. 2, 3rd Cross, Old Town) ekhon jol komor obdhi uthe geche, baccha ra bhoy pacche. Taratari ashun",
+"F1-M123": "*Forwarded as received* Please bachan!! Murugan Temple er pechone amra dui jon atke achi. 3 maser baccha ache sathe. Jol hantu obdhi uthe geche. Nouka pathan 🙏",
+"F1-M010": "Amar dadu dida Old Town e atke ache. 2 jon ache. Sokal theke phone lagche na. Barite boyosko manush ache. Keu ektu dekhun please, ami Mumbai te achi.",
+"F1-M061": "Ekhono keu aseni!! (Lake View) ekhon jol gola obdhi uthe geche, baccha ra bhoy pacche. Taratari ashun",
+"F1-M059": "Please bachan!! No. 28, 3rd Cross, Old Town amra 6 jon atke achi. Barite duijon boyosko manush, babar heart er problem. Jol hantu obdhi uthe geche. Nouka pathan 🙏",
+"F1-M004": "Dada keu sahajjo korun, Old Town e amra 4 jon. Barite duijon boyosko manush, babar heart er problem. Bhai wheelchair e. Ektola bari, upore jawar jayga nei.",
+"F5-M066": "Ekhono keu aseni!! (Meenavar Kuppam) ekhon jol buk obdhi uthe geche, phone e 12% charge. Taratari ashun",
+"F1-M077": "Fwd: Please bachan!! No. 28, 3rd Cross, Old Town amra 6 jon atke achi. Barite duijon boyosko manush, babar heart er problem. Jol hantu obdhi uthe geche. Nouka pathan 🙏"
+}
+}

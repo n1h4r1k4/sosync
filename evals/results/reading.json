@@ -1,0 +1,175 @@
+{
+ "generated": "2026-12-18T18:18:02",
+ "floods": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "messages": 240,
+ "model": "gemini-3.5-flash-lite",
+ "ai_calls": 10,
+ "results": {
+  "keywords": {
+   "english": {
+    "understood": 80.0,
+    "located": 50.0,
+    "head_count": 66.7,
+    "vulnerable": 0.0,
+    "n": 30
+   },
+   "all": {
+    "understood": 32.9,
+    "located": 30.0,
+    "head_count": 3.2,
+    "vulnerable": 26.1,
+    "n": 240
+   },
+   "hinglish": {
+    "understood": 16.7,
+    "located": 0.0,
+    "head_count": 0.0,
+    "vulnerable": 33.3,
+    "n": 30
+   },
+   "hindi": {
+    "understood": 23.3,
+    "located": 33.3,
+    "head_count": 0.0,
+    "vulnerable": 0.0,
+    "n": 30
+   },
+   "tanglish": {
+    "understood": 36.7,
+    "located": 50.0,
+    "head_count": 0.0,
+    "vulnerable": 28.6,
+    "n": 30
+   },
+   "tamil": {
+    "understood": 33.3,
+    "located": 0.0,
+    "head_count": 0.0,
+    "vulnerable": 0.0,
+    "n": 30
+   },
+   "tenglish": {
+    "understood": 30.0,
+    "located": 50.0,
+    "head_count": 0.0,
+    "vulnerable": 60.0,
+    "n": 30
+   },
+   "manglish": {
+    "understood": 26.7,
+    "located": 33.3,
+    "head_count": 0.0,
+    "vulnerable": 14.3,
+    "n": 30
+   },
+   "banglish": {
+    "understood": 16.7,
+    "located": 0.0,
+    "head_count": 0.0,
+    "vulnerable": 55.6,
+    "n": 30
+   }
+  },
+  "ai": {
+   "english": {
+    "understood": 100.0,
+    "located": 50.0,
+    "head_count": 100.0,
+    "vulnerable": 100.0,
+    "n": 30
+   },
+   "all": {
+    "understood": 98.3,
+    "located": 90.0,
+    "head_count": 100.0,
+    "vulnerable": 100.0,
+    "n": 240
+   },
+   "hinglish": {
+    "understood": 100.0,
+    "located": 100.0,
+    "head_count": 100.0,
+    "vulnerable": 100.0,
+    "n": 30
+   },
+   "hindi": {
+    "understood": 100.0,
+    "located": 83.3,
+    "head_count": 100.0,
+    "vulnerable": 100.0,
+    "n": 30
+   },
+   "tanglish": {
+    "understood": 90.0,
+    "located": 100.0,
+    "head_count": 100.0,
+    "vulnerable": 100.0,
+    "n": 30
+   },
+   "tamil": {
+    "understood": 100.0,
+    "located": 50.0,
+    "head_count": 100.0,
+    "vulnerable": 100.0,
+    "n": 30
+   },
+   "tenglish": {
+    "understood": 100.0,
+    "located": 100.0,
+    "head_count": 100.0,
+    "vulnerable": 100.0,
+    "n": 30
+   },
+   "manglish": {
+    "understood": 100.0,
+    "located": 100.0,
+    "head_count": 100.0,
+    "vulnerable": 100.0,
+    "n": 30
+   },
+   "banglish": {
+    "understood": 96.7,
+    "located": 100.0,
+    "head_count": 100.0,
+    "vulnerable": 100.0,
+    "n": 30
+   }
+  },
+  "keywords_on_templates": {
+   "hinglish": {
+    "understood": 81.5,
+    "located": 100.0,
+    "head_count": 0.0,
+    "vulnerable": 16.7,
+    "n": 65
+   },
+   "all": {
+    "understood": 86.2,
+    "located": 100.0,
+    "head_count": 26.2,
+    "vulnerable": 48.4,
+    "n": 240
+   },
+   "english": {
+    "understood": 90.8,
+    "located": 100.0,
+    "head_count": 100.0,
+    "vulnerable": 100.0,
+    "n": 98
+   },
+   "tanglish": {
+    "understood": 84.4,
+    "located": 100.0,
+    "head_count": 0.0,
+    "vulnerable": 42.1,
+    "n": 77
+   }
+  }
+ }
+}

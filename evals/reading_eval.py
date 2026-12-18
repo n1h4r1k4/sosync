@@ -41,6 +41,7 @@ def messages(floods: list[int], wording: str) -> list[tuple]:
         w.advance(scenario.SIM_END)
         for m in w.delivered:
             if m.truth.get("kind") in EXPECT:
+                m.id = f"F{seed}-{m.id}"  # message ids restart in every flood: keep them unique across floods
                 out.append((m, s.household(m.truth.get("household")), styles.get(m.truth.get("plan"))))
     return out
 
@@ -96,7 +97,11 @@ def main() -> None:
     if not args.no_ai:
         if not config.has_api_credentials():
             sys.exit(config.missing_key_message())
+        cache = config.EVAL_RESULTS_DIR / "reading_ai_reads.json"  # the AI's reads, so scoring can be re-run free
         readers["ai"] = intake.llm_read([m.public() for m, _, _ in sample], usage)
+        config.EVAL_RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps({"model": config.READ_MODEL, "reads": readers["ai"],
+                                     "texts": {m.id: m.text for m, _, _ in sample}}, ensure_ascii=False, indent=0))
         fallback = sum(1 for r in readers["ai"].values() if r.get("by") != "ai")
         print(f"AI reader: {usage.get('calls', 0)} calls, {fallback} messages fell back to keywords")
     results = {name: score(sample, reads) for name, reads in readers.items()}
